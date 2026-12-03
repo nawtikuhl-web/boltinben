@@ -70,10 +70,10 @@ function packEmail(first) {
     '<table role="presentation" cellpadding="0" cellspacing="0" width="100%">' + rows + '</table></td></tr>' +
     '<tr><td height="12" style="font-size:0;line-height:0">&nbsp;</td></tr>' +
     '<tr><td bgcolor="#F5E215" style="padding:26px 24px;border-radius:18px">' +
-    '<p style="margin:0 0 8px;font-family:' + FONT + ';font-size:14px;font-weight:500;color:#000000">When you want the full plan</p>' +
+    '<p style="margin:0 0 8px;font-family:' + FONT + ';font-size:14px;font-weight:500;color:#000000">The next step</p>' +
     '<p style="margin:0 0 10px;font-family:' + FONT + ';font-size:26px;line-height:1.02;font-weight:600;text-transform:uppercase;color:#000000">The Base Builder Bible</p>' +
-    '<p style="margin:0 0 18px;font-family:' + FONT + ';font-size:16px;line-height:1.5;color:#1a1a1a">The starter plan is four weeks. This is the full eight, with three starting points and a test to show it worked.</p>' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#000000" style="border-radius:8px"><a href="' + SITE + '/base-builder?from=goodies-email" style="display:block;padding:17px 20px;font-family:' + FONT + ';font-size:17px;font-weight:600;color:#ffffff;text-decoration:none">See the Base Builder Bible &rarr;</a></td></tr></table></td></tr>' +
+    '<p style="margin:0 0 18px;font-family:' + FONT + ';font-size:16px;line-height:1.5;color:#1a1a1a">The Zone 2 Starter Plan in your pack is four weeks. This is the full eight: three starting points, a test to show it worked, and The Ultimate Running Bible free.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#000000" style="border-radius:8px"><a href="' + SITE + '/base-builder?from=goodies-email" style="display:block;padding:17px 20px;font-family:' + FONT + ';font-size:17px;font-weight:600;color:#ffffff;text-decoration:none">Get the Base Builder Bible &rarr;</a></td></tr></table></td></tr>' +
     '<tr><td style="padding:22px 8px 0"><p style="margin:0 0 22px;font-family:' + FONT + ';font-size:17px;font-weight:600;color:#ffffff">Ben</p>' +
     '<p style="margin:0;font-family:' + FONT + ';font-size:13.5px;line-height:1.5;color:#777777">A link not working? Reply to this email and I’ll send it again.<br>Boltin Ben &middot; Sydney &middot; <a href="' + SITE + '" style="color:#777777">boltin.io</a></p></td></tr>' +
     '</table></td></tr></table></body></html>';

@@ -206,6 +206,60 @@
   .gp .btn{white-space:normal;text-align:center}
   .gp-club .btn,.gp-again .btn{width:100%}
 }
+/* the thank-you page leads with the offer (3 Dec: "after they submit their email, try and get them to buy") */
+.gp-sent-sec{padding-bottom:0!important}
+.gp-sent{max-width:900px;margin:0 auto;padding:22px 26px;display:flex;align-items:center;gap:18px}
+.gp-tick{flex:none;width:44px;height:44px;border-radius:50%;background:var(--mint);color:#000;display:grid;place-items:center}
+.gp-tick svg{width:24px;height:24px}
+.gp-sent h1{font-family:var(--display);font-weight:600;font-size:clamp(21px,2.6vw,28px);line-height:1.15;text-transform:none;margin:0 0 4px}
+.gp-sent p{font-size:16.5px;margin:0}
+.gp-sent a{color:var(--volt)}
+#offer{padding-top:var(--gap)!important}
+.gp-offer{max-width:900px;margin:0 auto;padding:32px 40px}
+.gp-offer-top{display:grid;grid-template-columns:170px 1fr;gap:32px;align-items:center}
+.gp-offer .gp-up-cover{width:170px}
+.gp-offer .mono{display:block;margin-bottom:10px}
+.gp-offer h2{font-size:clamp(40px,4.6vw,60px);color:#000;margin-bottom:14px}
+.gp-offer p{font-size:19px}
+.gp-pace{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;background:#000;border-radius:14px;padding:16px 22px;margin:22px 0 20px}
+.gp-pace span{font-family:var(--mono);font-size:18px;color:var(--mute)}
+.gp-pace s{text-decoration-color:var(--volt);text-decoration-thickness:2px}
+.gp-pace b{font-family:var(--display);font-weight:600;font-size:44px;line-height:1;color:var(--volt)!important}
+.gp-pace em{font-style:normal;font-size:17px;color:#fff}
+.gp-ticks{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+.gp-ticks li{position:relative;padding-left:24px;font-size:18.5px;line-height:1.4;color:rgba(0,0,0,.82)}
+.gp-ticks li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:#000}
+.gp-buy{width:100%;padding:21px 22px;font-size:19px!important}
+.gp-offer .bb-small{margin-top:12px!important}
+.gp-more{display:inline-block;margin-top:18px;font-weight:600;font-size:16.5px;color:#000;text-underline-offset:4px}
+#downloads{padding-top:var(--gap)!important}
+#downloads .gp-ty{margin-bottom:var(--gap);padding:40px}
+#downloads .gp-ty h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:6px}
+@media (max-width:640px){
+  .gp-offer,#downloads .gp-ty{padding:26px 22px}
+  .gp-offer-top{grid-template-columns:1fr;gap:20px}
+  .gp-offer .gp-up-cover{width:120px}
+  .gp-sent{padding:18px 20px}
+}
+/* phone: the offer fits the first screen, and a buy bar follows the reader */
+.bb-bar-buy{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .25s ease}
+.bb-bar-buy.on{transform:none}
+.bb-bar-buy div{flex:1;min-width:0;line-height:1.2}
+.bb-bar-buy b{display:block;font-size:15.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-bar-buy small{font-size:13px;color:var(--mute)}
+.bb-bar-buy .btn{flex:none;padding:13px 18px;font-size:16px;white-space:nowrap;text-transform:none;letter-spacing:.01em}
+@media (max-width:900px){.bb-bar-buy{display:flex}footer{padding-bottom:84px}}
+@media (max-width:640px){
+  .gp-offer-top{grid-template-columns:92px 1fr!important;gap:16px!important;align-items:center}
+  .gp-offer .gp-up-cover{width:92px!important}
+  .gp-offer h2{font-size:34px;margin-bottom:0}
+  .gp-offer-top p{display:none}
+  .gp-pace{margin:18px 0 16px;padding:14px 18px}
+  .gp-pace b{font-size:36px}
+  .gp-ticks{margin-bottom:20px;gap:9px}
+  .gp-ticks li{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.bb-bar-buy{transition:none}}
 </style>
 <style>
 .bb-ty{padding:56px 44px;max-width:900px;margin:0 auto}
@@ -244,11 +298,47 @@
 
 <main id="top" class="page bb gp">
 
-<section>
+<section class="gp-sent-sec">
+  <div class="wrap gp-wrap">
+    <div class="card gp-sent">
+      <span class="gp-tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+      <div>
+        <h1>Your goodie pack is on its way to your inbox.</h1>
+        <p>Give it a minute. <a href="#downloads">Or grab the five guides here.</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap gp-wrap">
+    <div class="card t-volt gp-offer">
+      <div class="gp-offer-top">
+        <img class="gp-up-cover" src="/assets/bb-cover.webp" alt="The Base Builder Bible cover" width="619" height="1100">
+        <div>
+          <span class="mono">Before you go</span>
+          <h2 class="display">Make easy faster in 8 weeks.</h2>
+          <p>The Zone 2 Starter Plan in your pack is four weeks. <b>The Base Builder Bible is the full eight.</b></p>
+        </div>
+      </div>
+      <div class="gp-pace"><span><s>7:00</s> /km</span><b>5:00 /km</b><em>My easy pace. Same heart rate.</em></div>
+      <ul class="gp-ticks">
+        <li>Three eight-week plans. Pick the one that fits where you are now.</li>
+        <li>A Base Test in week 1 and week 8, so you can see it worked.</li>
+        <li>The Ultimate Running Bible (worth $19) free.</li>
+      </ul>
+      <a class="btn btn-dark gp-buy" href="https://buy.stripe.com/8x214gbpf86uaXs0NFaZi0F" data-checkout data-what="goodies thank-you">Get the Bible · <span data-price>$19</span> <span class="ar" aria-hidden="true">→</span></a>
+      <p class="bb-small">One payment of US<span data-price>$19</span>. <span id="bb-local" hidden></span>Both books delivered straight to your inbox.</p>
+      <p class="bb-small">Do every run and both Base Tests. If your final test shows no improvement, email me your running log within 90 days of purchasing and I’ll refund you.</p>
+      <a class="gp-more" href="/base-builder?from=goodies" data-track="Goodie Upsell Clicked" data-what="Base Builder page">Read more about it first <span class="ar" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="downloads">
   <div class="wrap gp-wrap">
     <div class="card gp-ty">
-      <h1 class="display">It’s on its <em>way.</em></h1>
-      <p class="lede">Your five guides are heading to your inbox. Or grab them right here.</p>
+      <h2 class="display">Your five <em>guides.</em></h2>
       <div class="gp-dl">
         <a href="/assets/goodies/100-Pre-Run-Fuels.pdf" target="_blank" rel="noopener" data-track="Goodie Download" data-what="100 Pre-Run Fuels"><span class="gp-no">01</span><b>100 Pre-Run Fuels</b><span class="ar" aria-hidden="true">↓</span></a>
         <a href="/assets/goodies/Zone-2-Starter-Plan.pdf" target="_blank" rel="noopener" data-track="Goodie Download" data-what="Zone 2 Starter Plan"><span class="gp-no">02</span><b>Zone 2 Starter Plan</b><span class="ar" aria-hidden="true">↓</span></a>
@@ -257,22 +347,6 @@
         <a href="/assets/goodies/Shoe-Match-Guide.pdf" target="_blank" rel="noopener" data-track="Goodie Download" data-what="Shoe Match Guide"><span class="gp-no">05</span><b>Shoe Match Guide</b><span class="ar" aria-hidden="true">↓</span></a>
       </div>
       <p class="bb-small">Can’t find the email? Check your spam folder, or email me at <a href="mailto:ben@sparkies.app">ben@sparkies.app</a>.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap gp-wrap">
-    <div class="card t-volt gp-up">
-      <img class="gp-up-cover" src="/assets/bb-cover.webp" alt="The Base Builder Bible cover" width="619" height="1100" loading="lazy">
-      <div>
-        <span class="mono">When you want the full plan</span>
-        <h2 class="display">The Base Builder Bible</h2>
-        <p>The Zone 2 Starter Plan in your pack is four weeks. This is the full eight, with three starting points and a test to show it worked.</p>
-        <p><b>Make easy faster in 8 weeks.</b></p>
-        <a class="btn btn-dark" href="/base-builder?from=goodies" data-track="Goodie Upsell Clicked" data-what="Base Builder Bible">See the Base Builder Bible · <span data-price>$19</span> <span class="ar" aria-hidden="true">→</span></a>
-        <p class="bb-small">One payment of US<span data-price>$19</span>. Includes The Ultimate Running Bible free.</p>
-      </div>
     </div>
     <div class="card gp-club">
       <div>
@@ -288,6 +362,11 @@
 
 </main>
 
+<div class="bb-bar-buy" id="bb-bar-buy" aria-hidden="true">
+  <div><b>The Base Builder Bible</b><small>Make easy faster in 8 weeks</small></div>
+  <a class="btn btn-volt" href="https://buy.stripe.com/8x214gbpf86uaXs0NFaZi0F" data-checkout data-what="goodies bar" tabindex="-1">Get it · <span data-price>$19</span> <span class="ar" aria-hidden="true">→</span></a>
+</div>
+
 
 
 <footer>
@@ -299,15 +378,33 @@
 <script src="/checkout.js"></script>
 <script>var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();</script>
 <script>
-// /goodies/thanks: the downloads, then the Base Builder Bible at this visitor's country price
+// /goodies/thanks: the offer. The buy button opens the on-page checkout
+// (buy.js); this sets the visitor's country price and that tier's link.
 (function(){
   var cfg = (window.BB_CHECKOUT || {})['base-builder'] || {};
+  document.querySelectorAll('a[data-checkout]').forEach(function(a){
+    a.setAttribute('data-track', 'Add to Cart');
+    a.setAttribute('data-what', 'Base Builder Bible · ' + a.getAttribute('data-what'));
+    if (cfg.pdf) a.href = cfg.pdf;
+  });
   if (cfg.local && window.fetch) fetch('/api/geo').then(function(r){ return r.json(); }).then(function(g){
-    var t = cfg.local[g && g.tier]; if (!t || !t.price) return;
+    var t = cfg.local[g && g.tier]; if (!t || !t.link) return;
     document.querySelectorAll('[data-price]').forEach(function(el){ el.textContent = '$' + t.price; });
+    document.querySelectorAll('a[data-checkout]').forEach(function(a){ a.href = t.link; a.setAttribute('data-what', a.getAttribute('data-what') + ' · tier ' + g.tier); });
+    var where = g.country; try { where = new Intl.DisplayNames(['en'], { type: 'region' }).of(g.country) || g.country; } catch (e) {}
+    var note = document.getElementById('bb-local'); if (note) { note.textContent = 'Local price for ' + where + ', normally $19. '; note.hidden = false; }
   }).catch(function(){});
+  // the buy bar shows whenever the main buy button is off screen
+  (function(){
+    var bar = document.getElementById('bb-bar-buy'), main = document.querySelector('.gp-buy');
+    if (!bar || !main || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(es){ var on = !es[0].isIntersecting; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); bar.querySelector('a').tabIndex = on ? 0 : -1; }).observe(main);
+  })();
+  try { window.bbPx && bbPx('ViewContent', { content_name: 'The Base Builder Bible', content_type: 'product' }); } catch (e) {}
 })();
 </script>
+<script src="/buy.js" defer></script>
+
 
 </body>
 </html>
