@@ -807,6 +807,23 @@
     .time-group input { width: 72px; font-size: 26px; }
     .header { padding: 28px 0 22px; }
   }
+  /* EMAIL STEP */
+  #unlocked { display: none; animation: fadeUp .4s ease; }
+  .gate { background: var(--s); border: 1px solid rgba(245,226,21,0.25); border-radius: 14px; padding: 28px 24px 24px; margin-top: 18px; }
+  .gate-title { font-weight: 800; font-size: clamp(22px, 4.5vw, 30px); color: var(--w); letter-spacing: -.5px; line-height: 1.1; margin-bottom: 10px; }
+  .gate-title span { color: var(--y); }
+  .gate-sub { font-size: 15px; color: var(--m); line-height: 1.6; margin-bottom: 16px; max-width: 520px; }
+  .gate-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; }
+  .gate-list li { font-size: 13px; font-weight: 600; color: var(--w); background: var(--bg); border: 1px solid var(--b); border-radius: 999px; padding: 7px 13px; }
+  .gate-fields { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-bottom: 14px; }
+  .gate-fields input { width: 100%; background: var(--bg); border: 1px solid var(--b); border-radius: 10px; color: var(--w); font-family: 'DM Sans', sans-serif; font-size: 16px; padding: 14px 14px; outline: none; }
+  .gate-fields input:focus { border-color: var(--y); }
+  .gate-hp { position: absolute !important; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
+  .gate-btn { width: 100%; justify-content: center; }
+  .gate-btn[disabled] { opacity: .6; cursor: default; }
+  .gate-small { font-size: 12px; color: var(--m); margin-top: 12px; }
+  .cta-subnote a { color: var(--w); }
+  @media (max-width: 560px) { .gate-fields { grid-template-columns: 1fr; } .gate { padding: 24px 20px; } }
 </style>
 <script src="/analytics.js" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
@@ -905,6 +922,27 @@
         <p id="fitnessDesc">Your personalised paces and predictions are below.</p>
       </div>
     </div>
+
+    <!-- EMAIL STEP: score first, then the email, then the paces -->
+    <form class="gate" id="gate" novalidate>
+      <div class="gate-title">Where should I send <span>your paces?</span></div>
+      <p class="gate-sub">Your training paces, race times and heart rate zones show here straight away. I’ll email you a copy to keep for your next test.</p>
+      <ul class="gate-list">
+        <li>5 training paces</li>
+        <li>5 race predictions</li>
+        <li>5 heart rate zones</li>
+      </ul>
+      <div class="gate-fields">
+        <input type="text" id="gateName" placeholder="First name" autocomplete="given-name" maxlength="60">
+        <input type="email" id="gateEmail" placeholder="Email" autocomplete="email" inputmode="email" required maxlength="200">
+        <input type="text" id="gateWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" class="gate-hp">
+      </div>
+      <button type="submit" class="btn-calculate gate-btn" id="gateBtn">Show my paces <span aria-hidden="true">→</span></button>
+      <div class="error-msg" id="gateErr"></div>
+      <p class="gate-small">You’ll also get my running emails now and then. Unsubscribe any time.</p>
+    </form>
+
+    <div id="unlocked">
 
     <div class="results-grid">
 
@@ -1038,33 +1076,29 @@
 
     <button class="btn-reset" onclick="reset()">↩ Run another test</button>
 
-    <!-- PLAN CTA — VDOT TAILORED -->
-    <div class="plan-cta">
-      <div class="plan-cta-eyebrow">BOLTIN BEN PLANS</div>
-      <h2 class="plan-cta-headline" id="ctaHeadline">your paces are <span>useless</span> without a plan.</h2>
-      <p class="plan-cta-body" id="ctaBody">
-        Most runners get their numbers, nod, then go out and train exactly the same way they always have. Same jogs. Same guesswork. <strong>Same results.</strong><br><br>
-        My plans are built around paces like these. Every plan is a PDF you keep, with my Ultimate Running Bible free.
+    <!-- THE OFFER: the Base Builder Bible -->
+    <div class="plan-cta" id="offer">
+      <div class="plan-cta-eyebrow">The next step</div>
+      <h2 class="plan-cta-headline">Your easy pace is <span><span id="offerEasy">this</span> /km.</span></h2>
+      <p class="plan-cta-body">
+        Most runners go faster than that on their easy days, which is why they stop improving. I did it for years.<br><br>
+        My easy pace was 7:00 /km. Now it’s 5:00 /km at the same heart rate. <strong>The Base Builder Bible is the eight weeks that did it.</strong>
       </p>
 
-      <div class="recommend-box" id="recommendBox">
-        <div class="recommend-label">Recommended for your VDOT</div>
-        <div class="recommend-plan-name" id="recommendPlanName">—</div>
-        <div class="recommend-rationale" id="recommendRationale">—</div>
-      </div>
-
       <div class="plan-includes">
-        <div class="plan-include">A plan for every distance, 0 to 5K through to the marathon</div>
-        <div class="plan-include">The PDF, from $19, one payment</div>
-        <div class="plan-include">My Ultimate Running Bible free with every plan, valued at $19</div>
+        <div class="plan-include">Three eight-week plans. Pick the one that fits where you are now</div>
+        <div class="plan-include">A Base Test in week 1 and week 8, so you can see it worked</div>
+        <div class="plan-include">The Ultimate Running Bible (worth $19) free</div>
       </div>
 
-      <a href="/plans" class="btn-cta" id="ctaButton">
-        Find your plan
+      <a href="https://buy.stripe.com/8x214gbpf86uaXs0NFaZi0F" class="btn-cta" id="ctaButton" data-checkout data-track="Add to Cart" data-what="Base Builder Bible · bolt calculator">
+        Get the Bible · <span data-price>$19</span>
         <span class="btn-cta-arrow">→</span>
       </a>
-      <span class="cta-subnote">Plans from $19. Prices in AUD.</span>
+      <span class="cta-subnote">One payment of US<span data-price>$19</span>. <span id="bb-local" hidden></span>Both books delivered straight to your inbox. <a href="/base-builder?from=bolt">Read more about it first</a></span>
     </div>
+
+    </div><!-- /unlocked -->
 
   </div>
 
@@ -1202,40 +1236,6 @@ function estimateMHR(v) {
   return Math.max(165, Math.min(215, Math.round(175 + (v - 40) * 0.6)));
 }
 
-// VDOT-tiered plan recommendation. Returns { name, rationale, headline, body }
-function getPlanRecommendation(v) {
-  if (v < 38) {
-    return {
-      name: "Run Faster in 30 Days",
-      rationale: "Your biggest gains come from building an aerobic engine first. Run Faster in 30 Days is four runs a week, mostly easy, with a 5K time trial at each end. Skip the easy work and you'll plateau in 6 months.",
-      headline: 'your engine is <span>under-built.</span>',
-      body: "At your level, the win isn't more speed work — it's building the aerobic base that lets speed work actually pay off later. Run Faster in 30 Days is four runs a week, mostly easy, with a time trial at each end to prove it worked. <strong>Do this once, properly, and everything else gets easier.</strong>"
-    };
-  }
-  if (v < 50) {
-    return {
-      name: "5K Blueprint — 6 weeks of speed work",
-      rationale: "You've got base fitness. The next jump comes from intervals, threshold sessions, and learning to suffer at race pace. The 5K Blueprint is built for runners exactly at your level — fast enough to handle the work, hungry enough to want the PR.",
-      headline: 'you have the base. now you need the <span>sharp end.</span>',
-      body: "VDOT in your range means you've already done the slow work. What you're missing is structured intensity — the threshold reps, the VO2 sessions, the race-pace work that turns base fitness into actual race times. <strong>The 5K Blueprint lays that out, session by session.</strong>"
-    };
-  }
-  if (v < 62) {
-    return {
-      name: "10K Blueprint or The 21K Bible",
-      rationale: "You're a properly trained runner. The gains from here come from precision — pacing discipline, knowing when to push vs sit on easy, and a real periodised plan rather than running by feel.",
-      headline: 'good runners <span>train precisely.</span>',
-      body: "You can already finish a half marathon. Whether you go faster depends on whether your training has the structure to keep stacking gains. A proper plan gives every session a job, so you stop guessing. <strong>The difference between a 1:35 and a 1:25 lives in the details.</strong>"
-    };
-  }
-  return {
-    name: "The 21K Bible or Marathon",
-    rationale: "At your level the marginal gains live in pacing discipline, recovery management, and a real coach watching your data. You don't need more volume — you need smarter structure.",
-    headline: 'fast runners <span>plateau without structure.</span>',
-    body: "VDOT in your range means you're competing seriously. The difference between a good season and a great one isn't more kilometres — it's running every session at exactly the right intensity. <strong>Run every session at the pace the plan gives you.</strong>"
-  };
-}
-
 function calculate() {
   const minsRaw = document.getElementById('mins').value;
   const secsRaw = document.getElementById('secs').value;
@@ -1281,13 +1281,19 @@ function calculate() {
     document.getElementById(`z${i+1}`).textContent = `${Math.round(mhr*z[0])}–${Math.round(mhr*z[1])}`;
   });
 
-  // VDOT-tailored CTA
-  const rec = getPlanRecommendation(vdot);
-  document.getElementById('ctaHeadline').innerHTML = rec.headline;
-  document.getElementById('ctaBody').innerHTML = rec.body;
-  document.getElementById('recommendPlanName').textContent = rec.name;
-  document.getElementById('recommendRationale').textContent = rec.rationale;
-  document.getElementById('recommendBox').style.display = 'block';
+  // what the email step sends, and what the offer quotes
+  lastResult = {
+    mile: mins + ':' + String(secs).padStart(2, '0'), vdot: vdot, mhr: mhr,
+    paces: { easy: row[1], marathon: row[2], threshold: row[3], interval: row[4], rep: row[5] },
+    races: { k5: row[6], k10: row[7], k15: row[8], half: row[9], full: row[10] },
+    zones: [1,2,3,4,5].map(n => document.getElementById('z' + n).textContent)
+  };
+  document.getElementById('offerEasy').textContent = row[1];
+  bbTrack('Bolt Calculated');
+
+  // someone who has already given their email goes straight to the paces
+  let known = false; try { known = !!localStorage.getItem('bb_bolt_email'); } catch (e) {}
+  if (known) unlock(false); else lock();
 
   trackUse(vdot);
 
@@ -1296,12 +1302,54 @@ function calculate() {
   results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// ─── EMAIL STEP ──────────────────────────────────────────────────────
+let lastResult = null;
+function bbTrack(name, props) { try { window.plausible(name, props ? { props: props } : undefined); } catch (e) {} }
+function lock() {
+  document.getElementById('gate').style.display = 'block';
+  document.getElementById('unlocked').style.display = 'none';
+  document.getElementById('fitnessDesc').textContent = 'Your paces, race times and heart rate zones are ready.';
+}
+function unlock(fresh) {
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('unlocked').style.display = 'block';
+  bbTrack('Bolt Result Shown', { what: fresh ? 'new email' : 'returning' });
+  try { window.bbPx && bbPx('ViewContent', { content_name: 'The Base Builder Bible', content_type: 'product' }); } catch (e) {}
+}
+document.getElementById('gate').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const err = document.getElementById('gateErr'), btn = document.getElementById('gateBtn');
+  const email = document.getElementById('gateEmail').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'That email does not look right. Check it and try again.'; err.style.display = 'block'; return; }
+  err.style.display = 'none'; btn.disabled = true;
+  const body = Object.assign({}, lastResult, {
+    name: document.getElementById('gateName').value.trim(), email: email,
+    website: document.getElementById('gateWebsite').value,
+    source: (document.referrer ? (function () { try { return new URL(document.referrer).hostname; } catch (x) { return ''; } })() : 'direct')
+  });
+  // the paces show whatever the server says: nobody is left without their result
+  const done = function (ok) {
+    btn.disabled = false;
+    if (ok) { try { localStorage.setItem('bb_bolt_email', '1'); } catch (x) {} }
+    bbTrack('Bolt Email', { what: ok ? 'saved' : 'not saved' });
+    if (ok) { try { window.bbPx && bbPx('Lead', { content_name: 'Bolt calculator' }); } catch (x) {} }
+    unlock(true);
+    document.getElementById('unlocked').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  fetch('/api/bolt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json().then(function (b) { return { status: r.status, b: b }; }); })
+    .then(function (r) {
+      if (r.status === 400 && r.b && r.b.error) { btn.disabled = false; err.textContent = r.b.error; err.style.display = 'block'; return; }
+      done(!!(r.b && r.b.ok));
+    })
+    .catch(function () { done(false); });
+});
+
 function reset() {
   document.getElementById('mins').value = '';
   document.getElementById('secs').value = '';
   document.getElementById('results').style.display = 'none';
   document.getElementById('errorMsg').style.display = 'none';
-  document.getElementById('recommendBox').style.display = 'none';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1321,5 +1369,21 @@ document.getElementById('mins').addEventListener('input', function() {
   </div>
   <nav class="bbf-nav" aria-label="Footer"><a href="/plans">Plans</a><a href="/community">Community</a><a href="/coaching">Coaching</a><a href="/free">Free tools</a><a href="/brands">Advertise</a></nav>
 </div>
+<script src="/checkout.js"></script>
+<script>
+(function(){
+  var cfg = (window.BB_CHECKOUT || {})['base-builder'] || {};
+  var btn = document.getElementById('ctaButton');
+  if (!btn || !cfg.local || !window.fetch) return;
+  fetch('/api/geo').then(function(r){ return r.json(); }).then(function(g){
+    var t = cfg.local[g && g.tier]; if (!t || !t.link) return;
+    document.querySelectorAll('[data-price]').forEach(function(el){ el.textContent = '$' + t.price; });
+    btn.href = t.link; btn.setAttribute('data-what', btn.getAttribute('data-what') + ' · tier ' + g.tier);
+    var where = g.country; try { where = new Intl.DisplayNames(['en'], { type: 'region' }).of(g.country) || g.country; } catch (e) {}
+    var note = document.getElementById('bb-local'); if (note) { note.textContent = 'Local price for ' + where + ', normally $19. '; note.hidden = false; }
+  }).catch(function(){});
+})();
+</script>
+<script src="/buy.js" defer></script>
 </body>
 </html>

@@ -42,6 +42,7 @@
 /api/watch-setup         /.netlify/functions/watch-setup 200
 /api/geo                 /.netlify/functions/geo      200
 /api/checkout-session    /.netlify/functions/checkout-session 200
+/api/bolt                /.netlify/functions/bolt     200
 /api/quiz                /.netlify/functions/quiz     200
 /api/strength            /.netlify/functions/strength 200
 /api/goodies             /.netlify/functions/goodies  200
