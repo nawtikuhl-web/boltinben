@@ -23,7 +23,7 @@ const PRODUCTS = {
     metadata: { product_key: 'plan_base_builder' }, back: '/base-builder/thanks'
   },
   'run-faster': {
-    prices: { 1: 'price_1UfonJ5D7fRKN8PPPmhKTCjv', 2: 'price_1UfpOa5D7fRKN8PP4qExxVZk', 3: 'price_1UfpOw5D7fRKN8PP4ltn1Jfp' },
+    prices: { 1: 'price_1UkzdV5D7fRKN8PPZu0YXD9x', 2: 'price_1UkzdX5D7fRKN8PPuXKcxqWS', 3: 'price_1UkzdZ5D7fRKN8PPsbIYaQeL' },
     metadata: { product_key: 'plan_rf30', edition: 'plan' }, back: '/run-faster/thanks'
   }
 };
