@@ -31,6 +31,9 @@ const PRODUCTS = {
     prices: { 1: 'price_1Ukzdb5D7fRKN8PPFMtNCAy1' },
     metadata: { product_key: 'plan_5k_bible' }, back: '/5k/thanks'
   },
+  '10k': { prices: { 1: 'price_1Ukzdc5D7fRKN8PPr3ryXjer' }, metadata: { product_key: 'plan_10k_bible' }, back: '/10k/thanks' },
+  '21k': { prices: { 1: 'price_1Ukzde5D7fRKN8PPU0q1Irdi' }, metadata: { product_key: 'plan_half21' }, back: '/21k/thanks' },
+  'marathon': { prices: { 1: 'price_1Ukzdf5D7fRKN8PPZhY0Udpi' }, metadata: { product_key: 'plan_marathon_bible' }, back: '/marathon/thanks' },
   // every plan in one payment (US$79, US$47, US$32)
   'bundle': {
     prices: { 1: 'price_1Ukzbg5D7fRKN8PPmHc3ed50', 2: 'price_1Ukzd05D7fRKN8PPOeGVAOQF', 3: 'price_1UkzdT5D7fRKN8PPCQiC0cVt' },

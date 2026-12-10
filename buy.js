@@ -9,7 +9,7 @@
 
 (function () {
   var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
-  var product = { '/base-builder': 'base-builder', '/run-faster': 'run-faster', '/bundle': 'bundle', '/5k': '5k', '/goodies/thanks': 'base-builder', '/goodies-thanks': 'base-builder', '/fuel/guide': 'base-builder', '/fuel-guide': 'base-builder', '/bolt-vdot-calc': 'base-builder' }[path];
+  var product = { '/base-builder': 'base-builder', '/run-faster': 'run-faster', '/bundle': 'bundle', '/5k': '5k', '/10k': '10k', '/21k': '21k', '/marathon': 'marathon', '/goodies/thanks': 'base-builder', '/goodies-thanks': 'base-builder', '/fuel/guide': 'base-builder', '/fuel-guide': 'base-builder', '/bolt-vdot-calc': 'base-builder' }[path];
   if (!product || !window.fetch) return;
 
   var sheet, box, checkout, opening = false, dead = false;
