@@ -257,8 +257,8 @@
     var cfg = (window.BB_CHECKOUT || {})['bundle'] || {};
     var done = function(tier){
       var t = (cfg.local || {})[tier], v = (t && t.price) || 79;
-      try { window.plausible && plausible('Purchase', { props: { what: 'All plans bundle', tier: String(tier || 1) }, revenue: { currency: 'AUD', amount: v } }); } catch (e) {}
-      try { window.bbPx && bbPx('Purchase', { value: v, currency: 'AUD', content_name: 'All plans bundle', content_type: 'product' }); } catch (e) {}
+      try { window.plausible && plausible('Purchase', { props: { what: 'All plans bundle', tier: String(tier || 1) }, revenue: { currency: 'USD', amount: v } }); } catch (e) {}
+      try { window.bbPx && bbPx('Purchase', { value: v, currency: 'USD', content_name: 'All plans bundle', content_type: 'product' }); } catch (e) {}
     };
     if (window.fetch) fetch('/api/geo').then(function(r){ return r.json(); }).then(function(g){ done(g && g.tier); }).catch(function(){ done(0); }); else done(0);
   });

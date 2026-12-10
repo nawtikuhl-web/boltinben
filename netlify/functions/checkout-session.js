@@ -23,12 +23,12 @@ const PRODUCTS = {
     metadata: { product_key: 'plan_base_builder' }, back: '/base-builder/thanks'
   },
   'run-faster': {
-    prices: { 1: 'price_1UfonJ5D7fRKN8PPPmhKTCjv', 2: 'price_1UfpOa5D7fRKN8PP4qExxVZk', 3: 'price_1UfpOw5D7fRKN8PP4ltn1Jfp' },
+    prices: { 1: 'price_1UkzdV5D7fRKN8PPZu0YXD9x', 2: 'price_1UkzdX5D7fRKN8PPuXKcxqWS', 3: 'price_1UkzdZ5D7fRKN8PPsbIYaQeL' },
     metadata: { product_key: 'plan_rf30', edition: 'plan' }, back: '/run-faster/thanks'
   },
-  // every plan in one payment (A$79, A$47, A$32)
+  // every plan in one payment (US$79, US$47, US$32)
   'bundle': {
-    prices: { 1: 'price_1UkzQL5D7fRKN8PPnoYlumgd', 2: 'price_1UkzR15D7fRKN8PP4rT5gC7P', 3: 'price_1UkzRa5D7fRKN8PPjvjJEpTY' },
+    prices: { 1: 'price_1Ukzbg5D7fRKN8PPmHc3ed50', 2: 'price_1Ukzd05D7fRKN8PPOeGVAOQF', 3: 'price_1UkzdT5D7fRKN8PPCQiC0cVt' },
     metadata: { product_key: 'bundle_all_plans' }, back: '/bundle/thanks'
   }
 };
