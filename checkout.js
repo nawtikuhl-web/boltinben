@@ -28,5 +28,9 @@ window.BB_CHECKOUT = {
   'base-builder': { pdf: 'https://buy.stripe.com/8x214gbpf86uaXs0NFaZi0F',
     local: { 2: { price: 11, link: 'https://buy.stripe.com/9B66oAgJz5Ym9To9kbaZi0H' }, 3: { price: 8, link: 'https://buy.stripe.com/4gM3co2SJ4UiaXs67ZaZi0I' } }, watch: 'https://buy.stripe.com/aFabIU0KBaeC0iO0NFaZi0G', watchPrice: '$29',
     watchLocal: { 2: { price: 17, link: 'https://buy.stripe.com/bJe6oA2SJ72qaXs0NFaZi0J' }, 3: { price: 12, link: 'https://buy.stripe.com/9B69AM64VeuSc1w67ZaZi0K' } } },
+  // All plans bundle at /bundle (A$79, success URL /bundle/thanks): every plan,
+  // watch versions and the Ultimate Running Bible. local = price by country tier.
+  'bundle': { pdf: 'https://buy.stripe.com/9B69AMbpfcmKfdI8g7aZi0Y',
+    local: { 2: { price: 47, link: 'https://buy.stripe.com/5kQ5kw1OF1I69To9kbaZi0Z' }, 3: { price: 32, link: 'https://buy.stripe.com/cNi6oA64V5Yme9EcwnaZi10' } } },
   'marathon': { pdf: 'https://buy.stripe.com/6oU14ggJz4Ui8Pk7c3aZi0D', plan: '', voice: '' }
 };

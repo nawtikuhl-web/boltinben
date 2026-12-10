@@ -50,6 +50,8 @@
 /coaching.html           /about                       301
 /plans                   /plans.html                  200
 /zero-to-runner          /zero-to-runner.html         200
+/bundle/thanks           /bundle-thanks.html          200
+/bundle                  /bundle.html                 200
 /run-faster/watch        /run-faster-watch.html       200
 /run-faster/thanks       /run-faster-thanks.html      200
 /run-faster              /run-faster.html             200

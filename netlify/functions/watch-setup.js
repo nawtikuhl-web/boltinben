@@ -17,6 +17,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // What each product's buyer is owed. The form says which with "product".
 const PRODUCTS = {
   'base-builder': { label: 'Base Builder watch version', share: 'all three Base Builder plans', toBen: 'share all three plans', keep: 'They are yours to keep: pick your starting point, apply it to any start date, and your workouts sync to your watch.', subject: 'Your watch plans are on their way' },
+  'bundle': { label: 'All plans bundle, watch versions', share: 'every plan in your bundle', toBen: 'share all six plans (Base Builder x3, Run Faster, 5K, 10K, half, marathon)', keep: 'They are yours to keep: apply the one you want to any start date, and your workouts sync to your watch.', subject: 'Your watch plans are on their way' },
   'run-faster': { label: 'Run Faster watch version', share: 'the Run Faster in 30 Days plan', toBen: 'share the Run Faster plan', keep: 'It is yours to keep: apply it to any start date, and your workouts sync to your watch.', subject: 'Your watch plan is on its way' }
 };
 

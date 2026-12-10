@@ -9,7 +9,7 @@
 
 (function () {
   var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
-  var product = { '/base-builder': 'base-builder', '/run-faster': 'run-faster', '/goodies/thanks': 'base-builder', '/goodies-thanks': 'base-builder', '/fuel/guide': 'base-builder', '/fuel-guide': 'base-builder', '/bolt-vdot-calc': 'base-builder' }[path];
+  var product = { '/base-builder': 'base-builder', '/run-faster': 'run-faster', '/bundle': 'bundle', '/goodies/thanks': 'base-builder', '/goodies-thanks': 'base-builder', '/fuel/guide': 'base-builder', '/fuel-guide': 'base-builder', '/bolt-vdot-calc': 'base-builder' }[path];
   if (!product || !window.fetch) return;
 
   var sheet, box, checkout, opening = false, dead = false;
