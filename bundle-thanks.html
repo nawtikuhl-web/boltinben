@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You are in · All plans bundle · Boltin Ben</title>
-<meta name="description" content="Your plans are on the way. Set up the watch versions in TrainingPeaks.">
+<meta name="description" content="Your plans are on the way. Check your inbox.">
 <meta property="og:title" content="All plans bundle">
-<meta property="og:description" content="Your plans are on the way. Set up the watch versions in TrainingPeaks.">
+<meta property="og:description" content="Your plans are on the way. Check your inbox.">
 <meta property="og:image" content="https://boltin.io/assets/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -189,48 +189,24 @@
     <div class="card bb-ty">
       <span class="mono">All plans bundle</span>
       <h1 class="display">Every plan is <em>yours.</em></h1>
-      <p class="lede">Check your inbox. One email from me with a download button for each of the six plans, and The Ultimate Running Bible.</p>
+      <p class="lede">Check your inbox. Each plan arrives in its own email with its own download button, so expect six from me, with The Ultimate Running Bible too.</p>
       <p class="bb-small">Nothing after a few minutes? Check spam, then email me at <a href="mailto:ben@sparkies.app">ben@sparkies.app</a> and I’ll send it again.</p>
-    </div>
-  </div>
-</section>
-
-<section id="watch">
-  <div class="wrap">
-    <div class="card bb-ty">
-      <span class="mono">Included with your bundle</span>
-      <h2 class="display" style="font-size:clamp(38px,5vw,72px);margin-bottom:20px">Now get them on your <em>watch.</em></h2>
-      <p class="lede">Three quick steps, then I share the plans to your TrainingPeaks account. They’re yours to keep and start whenever you like.</p>
-      <ol class="bb-steps">
-        <li><span>1</span><p>Make a free TrainingPeaks account. <a href="https://www.trainingpeaks.com/" target="_blank" rel="noopener" data-track="Watch Setup Step" data-what="TrainingPeaks sign-up">Open TrainingPeaks</a></p></li>
-        <li><span>2</span><p>Connect your watch inside TrainingPeaks.</p></li>
-        <li><span>3</span><p>Tell me the email on your TrainingPeaks account, in the form below.</p></li>
-      </ol>
-      <p class="bb-small">The plans land in your TrainingPeaks plan library within 48 hours. Apply the one you want to any start date. Not ready yet? The link is in your email too.</p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <form class="card bb-wf" id="bb-wf" novalidate>
-      <h2 class="display">Your details</h2>
-      <div class="f"><label for="w-name">Your name</label><input id="w-name" name="name" autocomplete="name" required></div>
-      <div class="f"><label for="w-email">Email you paid with</label><input id="w-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="f full"><label for="w-tp">Email on your TrainingPeaks account</label><input id="w-tp" name="tp_email" type="email" required></div>
-      <div class="f full"><label for="w-notes">Anything I should know <span style="opacity:.6">(optional)</span></label><textarea id="w-notes" name="notes" style="min-height:90px"></textarea></div>
-      <input type="hidden" name="product" value="bundle">
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;padding:0">
-      <div class="form-foot full">
-        <button class="btn btn-volt" type="submit" id="w-send">Send it to Ben <span class="ar" aria-hidden="true">→</span></button>
-        <span class="form-msg" id="w-msg" role="status" aria-live="polite"></span>
-      </div>
-    </form>
-    <div class="card t-volt bb-wf-done" id="bb-wf-done" hidden>
-      <h2 class="display">Got it.</h2>
-      <p>I’ll share the plans to your TrainingPeaks account within 48 hours. Check your inbox for a confirmation.</p>
+    <div class="card bb-ty">
+      <span class="mono">Where to start</span>
+      <h2 class="display" style="font-size:clamp(38px,5vw,72px);margin-bottom:20px">Pick one. Start this <em>week.</em></h2>
+      <ol class="bb-steps">
+        <li><span>1</span><p>Easy running feels hard? Open the Base Builder Bible.</p></li>
+        <li><span>2</span><p>Can run 5K and stuck at one pace? Open Run Faster in 30 Days.</p></li>
+        <li><span>3</span><p>Race in the diary? Open the plan for that distance.</p></li>
+      </ol>
+      <p class="bb-sign bb-sign-ty">See you out there. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
     </div>
-    <p class="bb-sign bb-sign-ty">See you out there. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
   </div>
 </section>
 
@@ -246,7 +222,7 @@
 <script src="/checkout.js"></script>
 <script>var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();</script>
 <script>
-// Bundle thank-you: count the sale, then send the TrainingPeaks details to Ben (netlify/functions/watch-setup.js).
+// Bundle thank-you: count the sale.
 (function(){
   var qs = new URLSearchParams(location.search), fromEmail = qs.get('from') === 'email';
   var paid = !!qs.get('session_id') || /[?&]paid=1/.test(location.search);
@@ -261,24 +237,6 @@
       try { window.bbPx && bbPx('Purchase', { value: v, currency: 'USD', content_name: 'All plans bundle', content_type: 'product' }); } catch (e) {}
     };
     if (window.fetch) fetch('/api/geo').then(function(r){ return r.json(); }).then(function(g){ done(g && g.tier); }).catch(function(){ done(0); }); else done(0);
-  });
-  var form = document.getElementById('bb-wf'), msg = document.getElementById('w-msg'), send = document.getElementById('w-send');
-  function say(t, bad){ msg.textContent = t; msg.className = 'form-msg' + (bad ? ' bad' : ''); }
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var d = {}; new FormData(form).forEach(function(v, k){ d[k] = v; });
-    d.paid = paid || fromEmail;
-    var ok = /^\S+@\S+\.\S+$/;
-    if (!String(d.name).trim() || !ok.test(d.email) || !ok.test(d.tp_email)) { say('Fill in every box, then send it again.', true); return; }
-    send.disabled = true; say('Sending…');
-    fetch('/api/watch-setup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(b){ if (!r.ok || !b.ok) throw new Error(b.error || ''); }); })
-      .then(function(){
-        try { window.plausible('Watch Setup Sent'); } catch (err) {}
-        form.hidden = true; document.getElementById('bb-wf-done').hidden = false;
-        document.getElementById('bb-wf-done').scrollIntoView({ block: 'center' });
-      })
-      .catch(function(err){ send.disabled = false; say(err.message || "That didn't send. Email me at ben@sparkies.app instead.", true); });
   });
 })();
 </script>
