@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5K Blueprint · Boltin Ben</title>
-<meta name="description" content="Six weeks to a faster 5K. For runners who can already cover the distance and want to race it. Every session written out, day by day.">
-<meta property="og:title" content="5K Blueprint · Boltin Ben">
-<meta property="og:description" content="Six weeks to a faster 5K. For runners who can already cover the distance and want to race it. Every session written out, day by day.">
+<title>The 5K Bible · Boltin Ben</title>
+<meta name="description" content="Six weeks to a faster 5K. For runners who can cover the distance and want to race it. Every session written out. US$29, with The Ultimate Running Bible free.">
+<meta property="og:title" content="The 5K Bible · Boltin Ben">
+<meta property="og:description" content="Six weeks to a faster 5K. For runners who can cover the distance and want to race it. Every session written out. US$29, with The Ultimate Running Bible free.">
 <meta property="og:image" content="https://boltin.io/assets/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,6 +17,292 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/site.css">
 <script src="/analytics.js" defer></script>
+<style>
+/* Base Builder pages: no all-caps labels (Ben's brief, 24 Nov 2026) */
+/* Ben's brand guide (25 Nov): headlines are uppercase Barlow semibold; eyebrows are Barlow medium;
+   mono is for numbers and graphs only. Labels and buttons stay sentence case (his brief for this page). */
+.bb .mono,.bb .btn,.bb .chip,.bb .stat-top span,.bb .proof-quote figcaption{text-transform:none}
+.bb .mono,.bb .stat-top span,.bb .proof-quote figcaption{font-family:var(--body);font-weight:500}
+.bb h3{text-transform:uppercase}
+.bb .mono{letter-spacing:.01em;font-size:15px}
+.nav .brand{cursor:default}
+.nav-in{justify-content:space-between}
+.bb-foot{justify-content:center}
+.nav-links a,.nav-alt,.nav-cta,.foot nav a{text-transform:none;letter-spacing:.01em}
+.bb .btn{letter-spacing:.01em;font-size:16.5px}
+.bb .display{letter-spacing:-.012em;line-height:.96}
+.bb p+p{margin-top:12px}
+.bb .card p{color:var(--mute)}
+.bb .card b{color:var(--fg)}
+.bb .t-volt p,.bb .t-mint p{color:rgba(0,0,0,.76)}
+.bb .t-volt b,.bb .t-mint b{color:var(--ink)}
+.bb-hero-grid{align-items:stretch}
+.bb-intro{padding:44px;display:flex;flex-direction:column;justify-content:center}
+.bb-intro h1{font-size:clamp(46px,6vw,92px);margin-bottom:26px}
+.bb-intro .lede{font-size:21px;color:var(--fg)}
+.bb-side{display:grid;gap:var(--gap)}
+.bb-pace{padding:34px}
+.bb-pace-was{font-family:var(--mono);font-size:20px;color:var(--mute)}
+.bb-pace-was s{text-decoration-thickness:2px;text-decoration-color:var(--volt)}
+.bb-pace-now{font-family:var(--display);font-weight:600;font-size:clamp(84px,10vw,140px);line-height:.9;color:var(--volt);font-variant-numeric:tabular-nums;margin:6px 0 16px}
+.bb-pace-now small{font-family:var(--mono);font-size:20px;color:var(--mute);font-weight:400}
+.bb-bar{height:10px;border-radius:10px;background:var(--tile-2);overflow:hidden;margin-bottom:20px}
+.bb-bar i{display:block;height:100%;width:100%;background:var(--volt);border-radius:10px}
+.bb-pace-cap{font-size:19px}
+/* the heart rate stays put while the pace drops (Ben, 26 Nov) */
+.bb-hr{display:flex;align-items:center;gap:10px;color:var(--purple);margin-bottom:22px;overflow:hidden}
+.bb-hr-heart{width:26px;height:26px;flex:none;transform-origin:50% 55%;animation:bb-beat .94s ease-in-out infinite}
+.bb-hr-num{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
+.bb-hr-unit{font-family:var(--mono);font-size:15px;color:var(--mute);margin-right:6px}
+.bb-hr-line{flex:1 1 0;width:0;min-width:0;height:34px}
+.bb-hr-line path{stroke-dasharray:100;stroke-dashoffset:100;animation:bb-ecg 1.88s linear infinite}
+@keyframes bb-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.22)}24%{transform:scale(1)}36%{transform:scale(1.14)}48%{transform:scale(1)}}
+@keyframes bb-ecg{0%{stroke-dashoffset:100;opacity:1}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.bb-hr-heart{animation:none}.bb-hr-line path{animation:none;stroke-dashoffset:0}}
+.bb-mi{font-family:var(--mono);font-size:18px;color:var(--fg)!important;margin:0 0 16px!important}
+.bb-mi s{color:var(--mute);text-decoration-color:var(--volt)}
+.bb-mi-in{display:block;font-family:var(--body);font-weight:400;font-size:17px;color:var(--mute);margin-top:8px}
+.bb-buy{padding:28px;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
+.bb-buy-cover{width:150px;height:auto;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.bb-buy-body{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.bb-pages{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 18px;margin-bottom:var(--gap);scrollbar-width:thin}
+.bb-pages img{flex:none;width:210px;height:auto;border-radius:10px;scroll-snap-align:start;box-shadow:0 0 0 1px var(--line)}
+.bb-buy h2{font-size:clamp(36px,3.8vw,56px)}
+.bb-buy p{font-size:17px}
+.bb-buy .btn{margin-top:4px}
+.bb-small{font-size:14.5px!important;line-height:1.45}
+.bb-story h2{font-size:clamp(38px,4.4vw,66px);margin-bottom:8px}
+.bb-text{padding:40px}
+.bb-text h2{font-size:clamp(38px,4.4vw,64px);margin-bottom:22px}
+.bb-text .lede{font-size:21px;color:var(--fg)}
+.bb-list{padding:40px}
+.bb-list .ticks li{font-size:17.5px;color:var(--fg)}
+.bb-after{margin-top:24px!important;color:var(--fg)!important;font-size:19px}
+.bb-note{font-size:15.5px;margin-top:20px!important}
+.bb-test-row{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.bb-test-wk{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:12px;background:var(--tile-2)}
+.bb-test-wk b{font-size:19px}
+.bb-test-wk.on{background:var(--volt)}
+.bb-test-wk.on b,.bb-test-wk.on .mono{color:var(--ink)}
+.bb-test-line{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--volt) 0 8px,transparent 8px 14px)}
+.bb-plan{padding:32px;display:flex;flex-direction:column;gap:18px}
+.bb-plan-no{font-family:var(--display);font-weight:600;font-size:54px;line-height:1;color:var(--volt)}
+.bb-plan h3{font-family:var(--display);font-size:32px;font-weight:600;line-height:1}
+.bb-plan .mono{display:block;margin-bottom:6px}
+.bb-plan p{font-size:16.5px}
+.bb-plan div p{color:var(--fg)}
+.bb-plan-foot{margin-top:auto!important}
+.bb-all{margin-top:var(--gap);padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.bb-all h3{font-family:var(--display);font-size:clamp(30px,3vw,42px);font-weight:600;line-height:1;margin-bottom:8px}
+.bb-all-aside{max-width:22em;font-size:18px}
+.bb .feat h3{font-size:27px;line-height:1.02}
+.bb-fine{font-size:18px;color:var(--fg)}
+.bb-weeks{list-style:none;margin:0 0 var(--gap);padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.bb-weeks li{position:relative;background:var(--tile);border-radius:12px;padding:12px 12px 14px;font-family:var(--display);font-weight:600;font-size:40px;line-height:1;min-height:110px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
+.bb-weeks li span{font-family:var(--body);font-size:13.5px;font-weight:500;color:var(--mute)}
+.bb-weeks li i{position:absolute;left:12px;bottom:12px;font-style:normal;font-family:var(--body);font-size:13px;font-weight:500}
+.bb-weeks li.rec{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mint);color:var(--mint)}
+.bb-weeks li.rec{justify-content:flex-start;gap:8px}
+.bb-weeks li.hi{background:var(--volt);color:var(--ink)}
+.bb-weeks li.hi span{color:rgba(0,0,0,.7)}
+.bb-weeks li.hi{justify-content:flex-start;gap:8px}
+.bb-phases{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bb-phases .feat{justify-content:flex-start;min-height:0;padding:28px}
+.bb-phases .feat p{margin:0}
+.bb-bonus{padding:44px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px 60px;align-items:end;box-shadow:inset 0 0 0 1.5px var(--volt)}
+.bb-bonus .mono{display:block;margin-bottom:14px;color:var(--volt)}
+.bb-bonus h2{font-size:clamp(40px,5vw,76px);margin-bottom:16px}
+.bb-bonus-price{font-size:19px;color:var(--fg)!important}
+.bb-bonus-price s{text-decoration-color:var(--volt);text-decoration-thickness:2px}
+.bb-bonus-body p{font-size:19px}
+.bb-bonus-body .btn{margin-top:24px}
+.bb-promise{padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:start}
+.bb-promise h2{font-size:clamp(40px,5vw,76px);color:var(--ink)}
+.bb-promise-sub{font-size:22px;margin-top:16px;color:var(--ink)!important}
+.bb-promise-body p{font-size:18.5px}
+.bb-faq{display:grid;gap:8px}
+.bb-faq details{background:var(--tile);border-radius:14px}
+.bb-faq summary{cursor:pointer;list-style:none;padding:22px 60px 22px 26px;font-size:20px;font-weight:600;position:relative}
+.bb-faq summary::-webkit-details-marker{display:none}
+.bb-faq summary::after{content:"+";position:absolute;right:26px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:400;color:var(--volt);line-height:1}
+.bb-faq details[open] summary::after{content:"−"}
+.bb-faq details>div{padding:0 26px 24px;max-width:46em}
+.bb-faq details p{color:var(--mute);font-size:17.5px}
+.bb-final{padding:56px 44px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.bb-final h2{font-size:clamp(48px,7vw,110px);margin-bottom:26px}
+.bb-final p{font-size:19px;max-width:34em}
+.bb-final-big{font-family:var(--display);font-weight:600;font-size:clamp(28px,3vw,40px)!important;color:var(--fg)!important;margin:26px 0 22px!important}
+.bb-final .bb-small{margin-top:18px!important}
+.bb-sign{margin-top:34px!important;color:var(--fg)!important}
+.bb-ben{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.bb-ben svg{width:18px;height:16px;color:var(--volt)}
+@media (max-width:900px){
+  .bb-phases{grid-template-columns:1fr 1fr}
+  .bb-weeks{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bb-bonus,.bb-promise{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .bb-buy{grid-template-columns:1fr}
+  .bb-buy-cover{width:130px}
+  .bb-pages img{width:170px}
+  .bb-intro,.bb-pace,.bb-buy,.bb-text,.bb-list,.bb-plan,.bb-bonus,.bb-promise,.bb-final{padding:24px}
+  .bb-final{padding:36px 22px}
+  .bb-phases{grid-template-columns:1fr}
+  .bb-weeks li{min-height:84px;font-size:32px}
+  .bb .btn{white-space:normal;text-align:center;width:100%}
+  .bb-faq summary{font-size:18px;padding:18px 52px 18px 20px}
+  .bb-faq summary::after{right:20px}
+  .bb-faq details>div{padding:0 20px 20px}
+}
+/* visuals pass (25 Nov) */
+.bb .photo{position:relative;overflow:hidden;border-radius:var(--r)}
+.bb .photo>img{width:100%;height:100%;object-fit:cover;display:block}
+.bb-hero-photo{height:min(78vh,720px);min-height:460px;margin-bottom:var(--gap)}
+.bb-hero-photo>img{object-position:50% 46%}
+.bb-hero-photo::after,.bb-over::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.82) 100%)}
+.bb-hero-photo h1{color:var(--volt);position:absolute;left:44px;right:44px;bottom:40px;z-index:1;font-size:clamp(50px,8.4vw,132px);max-width:9em}
+.bb-intro h1{display:none}
+.bb-pull{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.3vw,32px)!important;line-height:1.12;color:var(--fg)!important;margin:22px 0 10px!important}
+.bb-pull-volt{color:var(--volt)!important;font-size:clamp(28px,3vw,42px)!important}
+.bb-loop{list-style:none;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:8px;counter-reset:lp}
+.bb-loop li{counter-increment:lp;background:var(--tile-2);border-radius:10px;padding:10px 14px;font-size:16px;color:var(--fg);display:flex;gap:10px;align-items:baseline}
+.bb-loop li::before{content:counter(lp);font-family:var(--mono);font-size:12.5px;color:var(--volt)}
+.bb-loop li:last-child{background:var(--volt);color:var(--ink);font-weight:600}
+.bb-loop li:last-child::before{content:none}
+.bb-band-sec{padding-block:0!important}
+.bb-band{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap);padding:0 var(--gap)}
+.bb-band img{width:100%;aspect-ratio:3/4.4;object-fit:cover;border-radius:var(--r)}
+.bb-band img:nth-child(even){margin-top:36px}
+.bb-over{min-height:560px;display:flex;align-items:flex-end}
+.bb-over>img{position:absolute;inset:0}
+.bb-over>div{position:relative;z-index:1;padding:40px}
+.bb-over h2{font-size:clamp(38px,4.4vw,64px);margin-bottom:18px}
+.bb-over p{color:rgba(255,255,255,.86);font-size:18px}
+.bb-over .lede{font-size:21px;color:#fff}
+.bb-nums{counter-reset:n;gap:0!important}
+.bb-nums li{counter-increment:n;padding:14px 0 14px 58px!important;font-size:19px!important}
+.bb-nums li::before{content:counter(n,decimal-leading-zero)!important;background:none!important;width:auto!important;height:auto!important;top:14px!important;font-family:var(--display);font-weight:600;font-size:26px;color:var(--volt)}
+.bb-same{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bb-same li{background:var(--tile-2);border-radius:12px;padding:16px 14px;font-weight:600;color:var(--fg);font-size:17px}
+.bb-nos{list-style:none;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.bb-nos li{border-radius:100px;padding:9px 16px;font-size:15.5px;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.bb-plan{padding:0!important;overflow:hidden;gap:0!important}
+.bb-plan>*:not(.bb-plan-ph){margin-inline:28px}
+.bb-plan>h3{margin-top:24px}
+.bb-plan>div:not(.bb-plan-ph):not(.bb-min),.bb-plan>p{margin-top:18px}
+.bb-plan-ph{height:230px;border-radius:0!important}
+.bb-plan-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(30,30,30,1) 100%)}
+.bb-plan-ph .bb-plan-no{position:absolute;left:28px;bottom:6px;z-index:1;font-size:72px}
+.bb-min{margin-top:auto!important;padding:22px 0 26px}
+.bb-plan .bb-plan-foot{margin-top:18px!important}
+.bb-min-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:110px;margin-top:26px}
+.bb-min-bars i{position:relative;display:block;background:var(--volt);border-radius:5px 5px 2px 2px;min-height:8px}
+.bb-min-bars i.lt{background:var(--purple)}
+.bb-min-bars b{position:absolute;left:0;right:0;top:-19px;text-align:center;font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--mute)!important}
+
+.bb-bonus-cover{width:150px;height:auto;border-radius:8px;transform:rotate(3deg);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.bb-promise-grid{grid-template-columns:.7fr 1.3fr}
+.bb-promise-grid .bb-ph{min-height:340px}
+.bb-promise{grid-template-columns:1fr!important;align-content:center}
+.bb-final{position:relative;overflow:hidden}
+.bb-final>*{position:relative;z-index:1}
+.bb-final-bg{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;z-index:0!important}
+.bb-final-cover{width:150px;height:auto;border-radius:8px;transform:rotate(-3deg);box-shadow:0 20px 50px rgba(0,0,0,.6);margin-bottom:30px}
+.bb-final p{color:rgba(255,255,255,.86)!important}
+@media (max-width:900px){
+  .bb-band{grid-template-columns:repeat(3,1fr)}
+  .bb-bonus{grid-template-columns:1fr!important}
+  .bb-promise-grid{grid-template-columns:1fr}
+  .bb-promise-grid .bb-ph{min-height:0;aspect-ratio:16/10}
+}
+@media (max-width:640px){
+  .bb-hero-photo{height:70vh;min-height:420px}
+  .bb-hero-photo h1{left:22px;right:22px;bottom:24px}
+  .bb-over{min-height:480px}
+  .bb-over>div{padding:24px}
+  .bb-same{grid-template-columns:1fr}
+  .bb-band img:nth-child(even){margin-top:18px}
+  .bb-plan>*:not(.bb-plan-ph){margin-inline:22px}
+  .bb-plan-ph .bb-plan-no{left:22px}
+  .bb-bonus-cover{width:120px}
+}
+/* 25 Nov, Ben's notes: icons on the feature cards, crops that keep his head in frame, a three-up hero on desktop */
+.bb-ic{width:34px;height:34px;color:var(--volt);flex:none;margin-bottom:6px}
+.bb .feat{justify-content:flex-start;gap:12px}
+.bb-plan-ph{height:300px}
+.bb-plan-ph img[src*="zero"]{object-position:50% 30%}
+.bb-plan-ph img[src*="going"]{object-position:50% 34%}
+.bb-plan-ph img[src*="engine"]{object-position:30% 6%}
+.bb-over>img[src*="tree"]{object-position:50% 78%}
+.bb-over>img[src*="reflect"]{object-position:50% 88%}
+.bb-over>img[src*="steps"]{object-position:50% 66%}
+.bb-over{min-height:640px}
+.bb-promise-grid img{object-position:50% 40%}
+@media (min-width:1100px){
+  .bb-hero-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bb-side{display:contents}
+  .bb-intro{padding:34px;justify-content:flex-start}
+  .bb-intro .lede{font-size:24px;line-height:1.25}
+  .bb-intro p{font-size:18px}
+  .bb-pace{display:flex;flex-direction:column;justify-content:center}
+  .bb-pace-now{font-size:clamp(84px,8.4vw,124px)}
+  .bb-buy{grid-template-columns:1fr;align-content:center;gap:20px}
+  .bb-buy-cover{width:120px}
+  .bb-buy h2{font-size:clamp(34px,3.2vw,46px)}
+}
+/* Run Faster in 30 Days, in the Base Builder layout (26 Nov) */
+.rf-hero-photo>img{object-position:50% 22%!important}
+.rf-week .mono{display:block;margin-bottom:6px}
+.rf-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:170px;margin:26px 0 34px}
+.rf-bars i{position:relative;display:block;background:var(--purple);border-radius:8px 8px 3px 3px}
+.rf-bars i.hard{background:var(--volt)}
+.rf-bars b{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-family:var(--body);font-size:14px;font-weight:500;color:var(--mute)!important}
+.rf .bb-plan h3{margin-top:10px}
+.rf .bb-plan>div:not(.bb-plan-ph){margin-top:22px}
+.rf .bb-plan>p:last-child{margin-bottom:28px}
+.rf-weeks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rf .bb-nums li b{color:var(--fg)}
+.rf-vs{display:grid;gap:8px}
+.rf-vs-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rf-vs-row>*{background:var(--tile);border-radius:14px;padding:20px 22px;margin:0!important;font-size:17px;line-height:1.45;color:var(--mute)}
+.rf-vs-row>*:last-child{background:var(--tile-2);color:var(--fg)}
+.rf-vs-row b{display:block;color:var(--fg);font-size:18.5px;margin-bottom:4px}
+.rf-vs-head>*{background:none!important;padding:0 22px 4px;font-family:var(--body);font-weight:500;font-size:15px;color:var(--mute)!important}
+.rf-vs-head>*:last-child{color:var(--volt)!important}
+.rf-not{font-family:var(--display);font-weight:600;font-size:24px;margin:28px 0 14px}
+.rf .bb-list a{color:var(--volt)}
+.rf .bb-over .lede{margin-bottom:8px}
+@media (max-width:640px){
+  .rf-vs-row{grid-template-columns:1fr;gap:4px;margin-bottom:8px}
+  .rf-vs-head{display:none}
+  .rf-vs-row>*:first-child{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+  .rf-vs-row>*:first-child b{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+}
+/* the buy bar: fixed to the bottom of a phone screen once the first buy box
+   has scrolled away, gone again at the final buy section (27 Nov: two thirds
+   of buy taps were coming from the last button on the page) */
+.bb-bar-buy{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .25s ease}
+.bb-bar-buy.on{transform:none}
+.bb-bar-buy div{flex:1;min-width:0;line-height:1.2}
+.bb-bar-buy b{display:block;font-size:15.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-bar-buy small{font-size:13px;color:var(--mute)}
+.bb-bar-buy .btn{flex:none;width:auto!important;padding:13px 18px;font-size:16px;white-space:nowrap!important;text-transform:none;letter-spacing:.01em}
+@media (max-width:900px){.bb-bar-buy{display:flex}.bb footer,.bb~footer{padding-bottom:84px}}
+@media (prefers-reduced-motion:reduce){.bb-bar-buy{transition:none}}
+
+/* the 5K page */
+.pp-ab{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pp-ab>div{background:var(--tile-2);border-radius:14px;padding:20px}
+.pp-ab>div:last-child{background:var(--volt);color:var(--ink)}
+.pp-ab b{display:block;font-family:var(--body);font-weight:500;font-size:15px;margin-bottom:8px;color:var(--mute)}
+.pp-ab>div:last-child b{color:rgba(0,0,0,.7)}
+.pp-ab p{font-size:18px;line-height:1.3;font-weight:600;margin:0!important;color:var(--fg)!important}
+.pp-ab>div:last-child p{color:var(--ink)!important}
+.bd-buy{grid-template-columns:1fr!important}
+.pp-all{padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.pp-all h2{font-size:clamp(36px,4.4vw,64px)}
+@media (max-width:900px){.pp-all{grid-template-columns:1fr;padding:24px}}
+</style>
 </head>
 <body>
 
@@ -30,107 +316,217 @@
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Boltin Ben, home"><svg class="mark"><use href="#i-mark"/></svg><svg class="word"><use href="#i-word"/></svg></a>
-    <nav class="nav-links" aria-label="Pages">
-      <a href="/plans" aria-current="page">Plans</a>
-      <a href="/community">Community</a>
-      <a href="/about">About</a>
-      <a href="/free">Free tools</a>
-    </nav>
-    <a class="nav-alt" href="/">Menu</a>
-    <a class="nav-cta m-hide" href="/plans">Get a plan <span class="ar" aria-hidden="true">→</span></a>
+    <span class="brand" aria-label="Boltin Ben"><svg class="mark"><use href="#i-mark"/></svg><svg class="word"><use href="#i-word"/></svg></span>
+    <a class="nav-cta" href="#buy">Get the plan <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </header>
 
-<main id="top" class="page">
+<main id="top" class="page bb rf">
+
+<section class="bb-hero">
+  <div class="wrap">
+    <div class="photo bb-hero-photo rf-hero-photo">
+      <img src="/assets/bb-ph-city.webp" alt="Ben running through the city in the morning sun" fetchpriority="high">
+      <h1 class="display">Run a 5K you’d screenshot.</h1>
+    </div>
+    <div class="grid g2 bb-hero-grid">
+      <div class="card bb-intro">
+        <p class="lede">You can run 5K. You’ve got a time. It hasn’t moved since you got it.</p>
+        <p>First kilometre: this is the day.</p>
+        <p>Third kilometre: legs like wet cardboard, doing maths on how far is left.</p>
+        <p>Then you run the same loop at the same effort on Tuesday and wonder why Saturday keeps coming out the same.</p>
+        <p class="bb-pull">You’re not slow. You’ve been running 5Ks, not training for one.</p>
+        <p><b>Six weeks. One job. A smaller number.</b></p>
+      </div>
+      <div class="bb-side">
+        <div class="card bb-pace">
+          <span class="mono">Six weeks from now</span>
+          <div class="pp-ab">
+            <div><b>Where you are</b><p>Same time every week. Out like a hero, home like a shopping trolley.</p></div>
+            <div><b>Where you want to be</b><p>A time you’ve never seen, and a last kilometre that’s your fastest.</p></div>
+          </div>
+        </div>
+        <div class="card t-volt bb-buy bd-buy">
+          <div class="bb-buy-body">
+          <span class="mono">The 5K Bible</span>
+          <h2 class="display">Stop surviving it. Race it.</h2>
+          <p>Six weeks. Every session written out, day by day.</p>
+          <a class="btn btn-dark" href="https://buy.stripe.com/5kQ4gs1OFgD0c1w3ZRaZi19" data-checkout data-what="hero">Get the 5K Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
+          <p class="bb-small">One payment of US<span data-price>$29</span>. Includes The Ultimate Running Bible (worth $19) for free. Yours to keep.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
-    <div class="grid plan-hero">
-      <div class="photo plan-hero-photo">
-        <img src="/assets/p-5k.webp" alt="" fetchpriority="high">
-        <span class="chip">6 weeks</span>
+    <div class="grid g2">
+      <div class="photo bb-over">
+        <img src="/assets/bb-ph-palms.webp" alt="Ben running easy along a road lined with palm trees" loading="lazy">
         <div>
-          <span class="plan-hero-dist display">5K</span>
-          <h1 class="display">5K Blueprint</h1>
+          <h2 class="display">Trying harder isn’t a <em>plan.</em></h2>
+          <p>I wasn’t shit at running. I was shit at training. Here’s what changes when the week has a point.</p>
         </div>
       </div>
-      <div class="card plan-hero-card">
-        <span class="mono"><a href="/plans">Training plans</a> · 5K</span>
-        <h2 class="display">Six weeks to a faster 5K.</h2>
-        <p class="lede">For runners who can already cover the distance and want to race it. Every session written out, day by day.</p>
-        <ul class="rows">
-          <li><b>Length</b><span>6 weeks</span></li>
-          <li><b>For</b><span>Runners chasing a fast 5K</span></li>
-          <li><b>Race distance</b><span>5 km</span></li>
+      <div class="card list-card bb-list">
+        <ul class="ticks bb-nums">
+          <li><b>You know what today is for.</b> Every run has a job, so they stop all coming out at the same medium nothing.</li>
+          <li><b>You stop going out too fast.</b> You’ll know your pace before the start, not discover it at 3K.</li>
+          <li><b>Your easy days get properly easy.</b> Embarrassingly easy. That’s what lets the hard day be hard.</li>
+          <li><b>You turn up fresh.</b> The last week is lighter on purpose. You’ll hate it. Then your legs turn up.</li>
+          <li><b>You’ve got a number to beat.</b> Six weeks later, a smaller one.</li>
         </ul>
-        <div><a class="btn btn-volt" href="#options">Get the plan <span class="ar" aria-hidden="true">→</span></a></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="options">
+<section>
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="mono">One payment, yours to keep</span>
-        <h2 class="display">Get the <em>plan.</em></h2>
+        <h2 class="display">What's <em>inside?</em></h2>
       </div>
-      <p>The full plan as a PDF, with my Ultimate Running Bible thrown in free.</p>
+      <p>Open it. Find today. Go for a run.</p>
     </div>
-    <div class="grid g2">
-      <div class="card rate pick">
-        <span class="mono">The plan</span>
-        <h3>5K Blueprint</h3>
-        <div class="num">$29<small> one payment</small></div>
-        <p>The full plan, every session written out.</p>
-        <ul>
-          <li>Instant download by email</li>
-          <li>Yours to keep</li>
-          <li>Print it, stick it on the fridge</li>
-          <li>The Ultimate Running Bible, free</li>
-        </ul>
-        <a class="btn btn-dark" href="#options" data-buy="pdf" data-plan="5k" data-name="5K Blueprint">Buy now <span class="ar" aria-hidden="true">→</span></a>
-      </div>
-      <div class="card rate">
-        <span class="mono">Free with your plan</span>
-        <h3>The Ultimate Running Bible</h3>
-        <div class="num">$0<small> valued at $19</small></div>
-        <p>My Ultimate Running Bible comes with every plan, at no extra cost.</p>
-        <ul>
-          <li>Lands in the same email as your plan</li>
-          <li>Yours to keep</li>
-          <li>Nothing extra to buy</li>
-        </ul>
-      </div>
+    <div class="grid g3">
+      <div class="card feat"><span class="mono">The plan</span><h3>Six weeks, day by day.</h3><p>Every session written out, so there’s nothing to work out before you lace up. No decoding. No guessing.</p></div>
+      <div class="card feat"><span class="mono">The format</span><h3>A PDF you keep.</h3><p>Save it to your phone or print it and stick it on the fridge. It lands in your inbox the moment you pay.</p></div>
+      <div class="card feat t-volt"><span class="mono">Free with it</span><h3>The Ultimate Running Bible.</h3><p>The guide I wish someone had handed me when I started running. Normally $19.</p></div>
     </div>
-    <p class="fine">Prices in USD. One payment, yours to keep.</p>
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="grid g2">
+      <div class="photo bb-over">
+        <img src="/assets/bb-ph-park.webp" alt="Ben running across a park at golden hour" loading="lazy">
+        <div>
+          <h2 class="display">Who it's <em>for.</em></h2>
+          <p class="lede">You can run 5K without stopping, and you want to run it faster.</p>
+          <p>Parkrun regular. Back from a break. Or there’s a race in the diary and a time in your head you haven’t told anyone.</p>
+        </div>
+      </div>
+      <div class="card list-card bb-list">
+        <h3 class="rf-not" style="margin-top:0">Who it's not for</h3>
+        <ul class="ticks">
+          <li>You can't run 5K yet. <a href="/base-builder">The Base Builder Bible</a> first.</li>
+          <li>Easy running still feels hard. <a href="/base-builder">Build the base</a>, then come back.</li>
+          <li>You’re training for something longer. There’s a plan for that below.</li>
+          <li>You're carrying an injury right now. Get it looked at first.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="display">A few things worth <em>knowing.</em></h2>
+      </div>
+    </div>
+    <div class="bb-faq">
+      <details><summary>How do I receive the plan?</summary><div><p>PDF by email the moment you pay, with The Ultimate Running Bible. Save both to your phone.</p></div></details>
+      <details><summary>Do I need a watch?</summary><div><p>No. The plan works from the PDF with a phone timer.</p></div></details>
+      <details><summary>I can't run 5K yet.</summary><div><p>Then this one isn't for you yet, and I'd rather tell you now. The Base Builder Bible starts from where you are.</p></div></details>
+      <details><summary>What if I miss a session?</summary><div><p>Skip it and carry on. Don’t stack it onto the next day. One missed run changes nothing. Life happens.</p></div></details>
+      <details><summary>Is this a subscription?</summary><div><p>No. One payment, and the plan is yours to keep.</p></div></details>
+      <details><summary>Is it safe for me?</summary><div><p>If you can run 5K now and aren't carrying an injury, yes. If you have a condition or aren't sure, check with your doctor first.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <div class="card bb-final">
+      <img class="bb-final-bg" src="/assets/bb-ph-sun.webp" alt="" loading="lazy">
+      <h2 class="display">Same loop. Smaller <em>number.</em></h2>
+      <p>You already run 5K. Give it six weeks where every run has a point.</p>
+      <p class="bb-final-big">It’s just a number. Let’s go make it a better one.</p>
+      <a class="btn btn-volt" href="https://buy.stripe.com/5kQ4gs1OFgD0c1w3ZRaZi19" data-checkout data-what="final">Get the 5K Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
+      <p class="bb-small">Six weeks, every session written out. The Ultimate Running Bible included. One payment of US<span data-price>$29</span>.</p>
+      <p class="bb-sign">Send me your time when you run it. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
+    </div>
+  </div>
+</section>
+
+<section id="all">
+  <div class="wrap">
+    <div class="card pp-all">
+      <div>
+        <span class="mono">Know you won’t stop at 5K?</span>
+        <h2 class="display">Get every plan for <em>$79.</em></h2>
+      </div>
+      <div class="bb-promise-body">
+        <p>5K today. 10K by winter. A half you swore you’d never do. The 5K Bible plus Base Builder, Run Faster in 30 Days, 10K, half marathon and marathon, for less than the price of three.</p>
+        <a class="btn btn-volt" href="/bundle" data-track="Bundle Upsell" data-what="5K page">See all six plans <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
+<div class="bb-bar-buy" id="bb-bar-buy" aria-hidden="true">
+  <div><b>The 5K Bible</b><small>Ultimate Running Bible free</small></div>
+  <a class="btn btn-volt" href="https://buy.stripe.com/5kQ4gs1OFgD0c1w3ZRaZi19" data-checkout data-what="bar" tabindex="-1">Get it · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
+</div>
+
+
+
 <footer>
-  <div class="wrap foot">
+  <div class="wrap foot bb-foot">
     <span>© <span id="yr">2026</span> Boltin Ben · Sydney</span>
-    <div class="socials foot-soc">
-          <a class="soc" href="https://www.instagram.com/boltinben/" target="_blank" rel="noopener" aria-label="Boltin Ben on Instagram" data-track="Footer Social" data-what="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-          <a class="soc" href="https://www.tiktok.com/@boltinben" target="_blank" rel="noopener" aria-label="Boltin Ben on TikTok" data-track="Footer Social" data-what="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
-          <a class="soc" href="https://www.youtube.com/@boltinben/videos" target="_blank" rel="noopener" aria-label="Boltin Ben on YouTube" data-track="Footer Social" data-what="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a>
-    </div>
-    <nav aria-label="Footer">
-      <a href="/plans">Plans</a>
-      <a href="/community">Community</a>
-      <a href="/about">About</a>
-      <a href="/free">Free tools</a>
-      <a href="/brands">Advertise</a>
-    </nav>
   </div>
 </footer>
 
 <script src="/checkout.js"></script>
 <script src="/site.js"></script>
+<script src="/buy.js" defer></script>
+<script>
+// The 5K Bible: every buy button goes to the Stripe link in checkout.js.
+(function(){
+  var cfg = (window.BB_CHECKOUT || {})['5k'] || {};
+  document.querySelectorAll('a[data-checkout]').forEach(function(a){
+    a.setAttribute('data-track', 'Add to Cart');
+    a.setAttribute('data-what', 'The 5K Bible · ' + a.getAttribute('data-what'));
+    if (cfg.pdf) a.href = cfg.pdf;
+  });
+  // Local pricing by country, the same tiers as the Base Builder Bible (/api/geo).
+  if (cfg.local && window.fetch) {
+    fetch('/api/geo').then(function(r){ return r.json(); }).then(function(g){
+      var t = cfg.local[g && g.tier];
+      if (!t || !t.link) return;
+      document.querySelectorAll('[data-price]').forEach(function(el){ el.textContent = '$' + t.price; });
+      document.querySelectorAll('a[data-checkout]').forEach(function(a){
+        a.href = t.link; a.setAttribute('data-what', a.getAttribute('data-what') + ' · tier ' + g.tier);
+      });
+      var where = g.country;
+      try { where = new Intl.DisplayNames(['en'], { type: 'region' }).of(g.country) || g.country; } catch (e) {}
+      var note = document.getElementById('bb-local');
+      if (note) { note.textContent = 'Local price for ' + where + ', normally $29. '; note.hidden = false; }
+      try { window.plausible('Local Price Shown', { props: { country: g.country, tier: String(g.tier), what: 'The 5K Bible' } }); } catch (e) {}
+    }).catch(function(){});
+  }
+  // The buy bar shows between the first buy box and the final buy section.
+  (function(){
+    var bar = document.getElementById('bb-bar-buy'), first = document.querySelector('.bb-buy'), last = document.getElementById('buy');
+    if (!bar || !first || !last || !('IntersectionObserver' in window)) return;
+    var pastFirst = false, atLast = false;
+    function set(){ var on = pastFirst && !atLast; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); bar.querySelector('a').tabIndex = on ? 0 : -1; }
+    new IntersectionObserver(function(es){ var e = es[0]; pastFirst = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(first);
+    new IntersectionObserver(function(es){ atLast = es[0].isIntersecting; set(); }, { threshold: 0.15 }).observe(last);
+  })();
+  document.querySelectorAll('.bb-faq details').forEach(function(d){
+    d.addEventListener('toggle', function(){ if (d.open) try { window.plausible('FAQ Opened', { props: { what: d.querySelector('summary').textContent } }); } catch (e) {} });
+  });
+})();
+</script>
+
 </body>
 </html>

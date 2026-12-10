@@ -26,6 +26,11 @@ const PRODUCTS = {
     prices: { 1: 'price_1UkzdV5D7fRKN8PPZu0YXD9x', 2: 'price_1UkzdX5D7fRKN8PPuXKcxqWS', 3: 'price_1UkzdZ5D7fRKN8PPsbIYaQeL' },
     metadata: { product_key: 'plan_rf30', edition: 'plan' }, back: '/run-faster/thanks'
   },
+  // The 5K Bible (US$29, one price for every country)
+  '5k': {
+    prices: { 1: 'price_1Ukzdb5D7fRKN8PPFMtNCAy1' },
+    metadata: { product_key: 'plan_5k_bible' }, back: '/5k/thanks'
+  },
   // every plan in one payment (US$79, US$47, US$32)
   'bundle': {
     prices: { 1: 'price_1Ukzbg5D7fRKN8PPmHc3ed50', 2: 'price_1Ukzd05D7fRKN8PPOeGVAOQF', 3: 'price_1UkzdT5D7fRKN8PPCQiC0cVt' },
