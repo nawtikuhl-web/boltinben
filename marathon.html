@@ -302,6 +302,51 @@
 .pp-all{padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
 .pp-all h2{font-size:clamp(36px,4.4vw,64px)}
 @media (max-width:900px){.pp-all{grid-template-columns:1fr;padding:24px}}
+
+/* Plan pages, second pass (10 Dec): Ben's story, Igor, week strips and the real 21K numbers */
+.pp-nocover{grid-template-columns:1fr!important}
+.bb-weeks.w6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bb-weeks.w12{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.bb-weeks.w12 li{font-size:30px;padding:10px 9px 12px;min-height:100px}
+.bb-weeks.w12 li span{font-size:12px}
+.bb-weeks.w12 li i{left:9px;bottom:10px;font-size:11.5px}
+.pp-pages{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible!important;padding:0!important;align-items:start}
+.pp-pages img{width:100%!important}
+.pp-km{padding:34px}
+.pp-km .bb-min-bars{grid-template-columns:repeat(12,1fr);height:200px;gap:8px;margin-top:38px}
+.pp-km .bb-min-bars i{background:var(--fg)}
+.pp-km .bb-min-bars i.lt{background:var(--purple)}
+.pp-km .bb-min-bars i.rc{background:var(--volt)}
+.pp-km .bb-min-bars b{font-size:13px;top:-22px;color:var(--fg)!important}
+.pp-km-wk{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--mute);text-align:center}
+.pp-key{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:14.5px;color:var(--mute)}
+.pp-key span{display:flex;align-items:center;gap:8px}
+.pp-key span::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--fg)}
+.pp-key span.lt::before{background:var(--purple)}
+.pp-key span.rc::before{background:var(--volt)}
+.pp-136{font-family:var(--display);font-weight:600;font-size:clamp(84px,8.4vw,124px);line-height:.9;color:var(--volt);font-variant-numeric:tabular-nums;margin:10px 0 16px}
+.pp-end{margin-bottom:28px!important}
+.pp-fix{margin-top:auto!important;padding-top:14px;color:var(--fg)!important}
+.pp-fix b{color:var(--volt)}
+.pp-tie{margin-top:var(--gap);padding:28px 34px}
+.pp-tie p{font-size:18.5px;max-width:46em;color:var(--fg)}
+.pp-in{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pp-in li{background:var(--tile-2);border-radius:12px;padding:14px 16px;color:var(--fg);font-size:16.5px}
+.pp-in li b{display:block;font-weight:600}
+.pp-in li span{color:var(--mute);font-size:15px}
+@media (max-width:900px){
+  .bb-weeks.w6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bb-weeks li{gap:4px!important}
+  .bb-weeks li i{position:static!important;font-size:12px!important}
+  .pp-pages{gap:8px}
+  .bb-weeks.w12{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .bb-weeks.w12 li{font-size:32px;min-height:84px}
+  .pp-km{padding:22px}
+  .pp-km .bb-min-bars{gap:4px;height:160px}
+  .pp-km .bb-min-bars b{font-size:10.5px}
+  .pp-km-wk{gap:4px;font-size:10.5px}
+  .pp-tie{padding:22px}
+}
 </style>
 </head>
 <body>
@@ -327,32 +372,33 @@
   <div class="wrap">
     <div class="photo bb-hero-photo rf-hero-photo">
       <img src="/assets/bb-ph-reflect.webp" alt="Ben running beside a lake, reflected in the water" fetchpriority="high">
-      <h1 class="display">Run the whole marathon. Not just the first 30K.</h1>
+      <h1 class="display">Run the whole marathon. Not just the first <em>30K.</em></h1>
     </div>
     <div class="grid g2 bb-hero-grid">
       <div class="card bb-intro">
-        <p class="lede">You’ve run a half. Somewhere near the finish you thought: never doing two of those.</p>
-        <p>And yet here you are.</p>
-        <p>The marathon isn’t two halves. It’s a half, and then the part everyone warns you about.</p>
-        <p>Plenty of people wing it. You can spot them at 32K.</p>
-        <p class="bb-pull">Nobody regrets training for a marathon. Plenty regret not.</p>
-        <p><b>Sixteen weeks. One start line. A finish you remember.</b></p>
+        <p class="lede">You’ve run a half. You told someone you’d do the full. Now it’s real.</p>
+        <p>Everyone has a marathon story, and they all have the same plot.</p>
+        <p>Felt amazing at halfway. Met the wall at 30K. Walked the last ten telling strangers they were fine.</p>
+        <p>It’s never the last ten that did it. It’s the sixteen weeks before, and the first ten run like a hero.</p>
+        <p class="bb-pull">The wall isn’t bad luck. It’s a training problem and a pacing problem.</p>
+        <p>But imagine getting to 30K in sixteen weeks and realising you’re still running, still making sense and still passing people.</p>
+        <p><b>That’s what we’re working towards.</b></p>
       </div>
       <div class="bb-side">
         <div class="card bb-pace">
           <span class="mono">Sixteen weeks from now</span>
           <div class="pp-ab">
-            <div><b>Where you are</b><p>A half behind you, and a marathon entry you keep opening and closing.</p></div>
-            <div><b>Where you want to be</b><p>42.2 km, still running at 35, crying only at the finish.</p></div>
+            <div><b>Right now</b><p>A half behind you, a full ahead of you and a healthy fear of 30K.</p></div>
+            <div><b>Where we’re heading</b><p>42.2km run start to finish, and a last ten you’re proud of.</p></div>
           </div>
         </div>
-        <div class="card t-volt bb-buy bd-buy">
+        <div class="card t-volt bb-buy pp-nocover">
           <div class="bb-buy-body">
           <span class="mono">The Marathon Bible</span>
           <h2 class="display">Sixteen weeks for the big one.</h2>
-          <p>Every session written out, day by day.</p>
+          <p>Sixteen weeks. Long runs to 36km. Every session written out.</p>
           <a class="btn btn-dark" href="https://buy.stripe.com/8x28wI3WN3Qe9To9kbaZi1c" data-checkout data-what="hero">Get the Marathon Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
-          <p class="bb-small">One payment of US<span data-price>$29</span>. Includes The Ultimate Running Bible (worth $19) for free. Yours to keep.</p>
+          <p class="bb-small">One payment of US<span data-price>$29</span>. <span id="bb-local" hidden></span>Includes The Ultimate Running Bible (worth $19) for free. Both delivered straight to your inbox.</p>
           </div>
         </div>
       </div>
@@ -362,22 +408,97 @@
 
 <section>
   <div class="wrap">
+    <div class="grid coach">
+      <div class="photo coach-photo">
+        <img src="/assets/ben-portrait.webp" alt="Portrait of Ben, arms crossed" loading="lazy" width="675" height="921">
+      </div>
+      <div class="card coach-card bb-story">
+        <h2 class="display">Sign up. Suffer. Injure myself. <em>Repeat.</em></h2>
+        <p>That was my training plan. In full, it went like this:</p>
+        <ol class="bb-loop"><li>Sign up for an event.</li><li>Run a little further every time I went out.</li><li>Hate every second of it.</li><li>Injure myself.</li><li>Repeat.</li></ol>
+        <p>I thought eventually I’d get fit enough for running to stop feeling horrible.</p>
+        <p>The problem was that I was constantly testing my fitness rather than giving my body a chance to build it.</p>
+        <p class="bb-pull">You can get away with that for a 5K. A marathon sends you the bill at 30K.</p>
+        <p>So I slowed down. Properly slowed down. Six to eight months later, my easy pace had gone from 7:00/km to 5:00/km at the same heart rate.</p>
+        <p>I could go further, recover better and actually look forward to my next run.</p>
+        <p class="bb-pull bb-pull-volt">I wasn’t shit at running. I was shit at training.</p>
+        <p><b>Sixteen weeks is a long time to wing it. So don’t.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="display">Sixteen weeks. Here’s how we’ll <em>get there.</em></h2>
+      </div>
+      <p>Three weeks up, one week back, all the way to the taper.</p>
+    </div>
+    <ol class="bb-weeks w16" aria-label="The weeks">
+      <li><span>Week</span>1</li><li><span>Week</span>2</li><li><span>Week</span>3</li><li class="rec"><span>Week</span>4<i>Lighter</i></li><li><span>Week</span>5</li><li><span>Week</span>6</li><li><span>Week</span>7</li><li class="rec"><span>Week</span>8<i>Lighter</i></li><li><span>Week</span>9</li><li><span>Week</span>10</li><li><span>Week</span>11</li><li class="rec"><span>Week</span>12<i>Lighter</i></li><li><span>Week</span>13</li><li><span>Week</span>14</li><li><span>Week</span>15</li><li class="hi"><span>Week</span>16<i>Race day</i></li>
+    </ol>
+    <div class="grid bb-phases">
+      <div class="card feat"><span class="mono">Weeks 1–4 · Base</span><h3>Settle in.</h3><p>Four runs a week, nearly all of it easy. The long run goes from 14 to 18km.</p><p>Week 4 backs off so it can sink in.</p></div>
+      <div class="card feat"><span class="mono">Weeks 5–8 · Build</span><h3>Add the work.</h3><p>A fifth run comes in. Intervals, tempo and your first marathon pace runs. Long runs reach 28km.</p><p><b>Week 8 backs off again. Feeling good is not an invitation to do more.</b></p></div>
+      <div class="card feat"><span class="mono">Weeks 9–12 · Peak</span><h3>The big ones.</h3><p>Long runs of 31, 34 and 36km. Marathon pace runs build to 105 minutes.</p><p>You won’t run 42 in training. You don’t need to.</p></div>
+      <div class="card feat t-volt"><span class="mono">Weeks 13–16 · Taper</span><h3>Turn up fresh.</h3><p>The long run comes down: 20, 14, 10km. Then race week.</p><p>You’ll feel like you’re losing fitness. You’re not. You’re loading the gun.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="client">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="mono">From someone I coach</span>
+        <h2 class="display">16 minutes off his half. Then a marathon <em>block.</em></h2>
+      </div>
+      <p>Igor trains with me from Ubud, where none of the routes are flat. His first half marathon was 1:58:57. His second was 1:42:30.</p>
+    </div>
+    <div class="grid proof">
+      <div class="photo proof-photo">
+        <img src="/assets/igor-maybank.webp" alt="Igor running the Maybank Marathon half in Bali, past a temple gate" loading="lazy" width="685" height="725">
+      </div>
+      <figure class="card proof-quote">
+        <blockquote>
+          <p>&ldquo;Two months in Ubud that changed how I run.</p>
+          <p>In December I ran my first half marathon in 1:58:57. This weekend, I crossed the finish line of my second @maybankmarathon in 1:42:30. 16-minute improvement, ~ 14% faster, and a new pace of 4:50/km compared to 5:38/km. Big thanks to my running coach @boltinben for guiding me with the right structure and mindset.&rdquo;</p>
+        </blockquote>
+        <figcaption>@igor.nowhere &middot; Maybank Marathon half</figcaption>
+      </figure>
+    </div>
+    <div class="grid proof-stats">
+      <div class="card stat t-volt"><div class="stat-top"><span>Half marathon</span></div><div class="num">1:42:30</div><p>Down from 1:58:57</p></div>
+      <div class="card stat"><div class="stat-top"><span>Ubud MelancaRun 11K</span></div><div class="num">1st</div><p>Run as an easy day, mid marathon block</p></div>
+      <div class="card stat"><div class="stat-top"><span>Faster</span></div><div class="num">16<small>min</small></div><p>About 14% quicker</p></div>
+      <div class="card stat"><div class="stat-top"><span>Race pace</span></div><div class="num">4:50<small>/km</small></div><p>Was 5:38 /km. In miles, 7:47 from 9:04.</p></div>
+    </div>
+    <div class="card pp-tie"><p>He also ran an 11K race as an easy day in the middle of a marathon block, and won it. That’s what the boring weeks do. Igor gets his plan from me one on one. The Marathon Bible is the structure, written down, for the distance you’re racing.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
         <img src="/assets/bb-ph-palms.webp" alt="Ben running easy along a road lined with palm trees" loading="lazy">
         <div>
-          <h2 class="display">Nobody wings <em>42.2.</em></h2>
-          <p>I wasn’t shit at running. I was shit at training. Here’s what changes when the week has a point.</p>
+          <h2 class="display">The wall is <em>optional.</em></h2>
+          <p>Nobody hits the wall because they weren’t tough enough. They hit it because of the months before and the first ten kilometres.</p>
+          <p>Here’s what sixteen weeks changes.</p>
         </div>
       </div>
       <div class="card list-card bb-list">
         <ul class="ticks bb-nums">
-          <li><b>You know what today is for.</b> Every run has a job, so you stop wondering whether you’ve done enough.</li>
-          <li><b>The distance stops being a guess.</b> Sixteen weeks of building, so the big day is the next step, not a leap.</li>
-          <li><b>Your easy days get properly easy.</b> Embarrassingly easy. That’s most of marathon training.</li>
-          <li><b>You stop racing your training.</b> Save the hero stuff for the day there’s a medal.</li>
-          <li><b>You get to the start line.</b> In one piece. That’s the hard part of a marathon.</li>
+          <li>Your long runs build in steps, with a lighter week every fourth, so you arrive in one piece.</li>
+          <li>You practise marathon pace in training, so you know what it feels like before it matters.</li>
+          <li>Your easy days get properly easy. That’s what lets you stack sixteen weeks.</li>
+          <li>You stop guessing whether you’ve done enough. It’s written down.</li>
+          <li>You get a proper taper, so the fitness you built actually turns up on the day.</li>
         </ul>
+        <p class="bb-after">And you run the last ten. Not walk them telling strangers you’re fine.</p>
       </div>
     </div>
   </div>
@@ -392,7 +513,7 @@
       <p>Open it. Find today. Go for a run.</p>
     </div>
     <div class="grid g3">
-      <div class="card feat"><span class="mono">The plan</span><h3>Sixteen weeks, day by day.</h3><p>Every session written out, so there’s nothing to work out before you lace up. No decoding. No guessing.</p></div>
+      <div class="card feat"><span class="mono">The plan</span><h3>Sixteen weeks, day by day.</h3><p>Every session written out, so there’s nothing to work out before you lace up.</p><p>No complicated spreadsheets. No decoding.</p></div>
       <div class="card feat"><span class="mono">The format</span><h3>A PDF you keep.</h3><p>Save it to your phone or print it and stick it on the fridge. It lands in your inbox the moment you pay.</p></div>
       <div class="card feat t-volt"><span class="mono">Free with it</span><h3>The Ultimate Running Bible.</h3><p>The guide I wish someone had handed me when I started running. Normally $19.</p></div>
     </div>
@@ -403,21 +524,21 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-park.webp" alt="Ben running across a park at golden hour" loading="lazy">
+        <img src="/assets/bb-ph-steps.webp" alt="Ben sitting on some steps after a run" loading="lazy">
         <div>
-          <h2 class="display">Who it’s <em>for.</em></h2>
-          <p class="lede">You’ve run a half, and you want the full.</p>
-          <p>First marathon. Or one you’d like to finish running this time.</p>
+          <h2 class="display">You don’t need to be a marathon <em>person.</em></h2>
+          <p class="lede">I made this for runners stepping up from the half.</p>
         </div>
       </div>
       <div class="card list-card bb-list">
-        <h3 class="rf-not" style="margin-top:0">Who it’s not for</h3>
         <ul class="ticks">
-          <li>You haven’t run a half yet. <a href="/21k">The 21K Bible</a> first.</li>
-          <li>Easy running still feels hard. <a href="/base-builder">The Base Builder Bible</a> first.</li>
-          <li>Your race is four weeks away. This needs sixteen.</li>
-          <li>You’re carrying an injury right now. Get it looked at first.</li>
+          <li>The ones who said yes to a marathon and then looked up how far it is.</li>
+          <li>The ones who’ve run a half and want to know if they can do it twice.</li>
+          <li>The ones who’ve met the wall before and would like not to meet it again.</li>
+          <li>The ones who want sixteen weeks decided for them.</li>
         </ul>
+        <p class="bb-after">You need a half marathon behind you, or to be comfortable running 14km. Week 1 starts there.</p>
+        <p class="bb-note">Not there yet? Run <a href="/21k">the half</a> first. The marathon will still be there. This isn’t personalised coaching either. It’s the plan I’d hand you first.</p>
       </div>
     </div>
   </div>
@@ -431,12 +552,14 @@
       </div>
     </div>
     <div class="bb-faq">
-      <details><summary>How do I receive the plan?</summary><div><p>PDF by email the moment you pay, with The Ultimate Running Bible. Save both to your phone.</p></div></details>
-      <details><summary>Do I need a watch?</summary><div><p>No. The plan works from the PDF with a phone timer.</p></div></details>
-      <details><summary>I haven’t run a half yet.</summary><div><p>Then start there, and I’d rather tell you now. The 21K Bible gets you to a half first.</p></div></details>
-      <details><summary>What if I miss a session?</summary><div><p>Skip it and carry on. Don’t stack it onto the next day. One missed run changes nothing. Life happens.</p></div></details>
-      <details><summary>Is this a subscription?</summary><div><p>No. One payment, and the plan is yours to keep.</p></div></details>
-      <details><summary>Is it safe for me?</summary><div><p>If you’re healthy and not carrying an injury, yes. If you have a condition or aren’t sure, check with your doctor first.</p></div></details>
+      <details><summary>How many days a week do I need to run?</summary><div><p>Four in the base weeks, five in the build and peak weeks, and fewer again in the taper. Every fourth week is lighter.</p></div></details>
+      <details><summary>Why doesn’t the long run go to 42km?</summary><div><p>It doesn’t need to. 36km in training, plus a taper, plus race day gets you there. Save the full distance for the day it counts.</p></div></details>
+      <details><summary>How fast will I finish?</summary><div><p>I’d be talking out of my arse if I gave you a number.</p><p>You’ll run at marathon pace in training for weeks before race day, so you’ll know what’s realistic long before the start line.</p></div></details>
+      <details><summary>Do I need a running watch?</summary><div><p>It helps on the long ones, but no. The plan works from the PDF.</p></div></details>
+      <details><summary>I haven’t run a half yet.</summary><div><p>Then this one isn’t for you yet, and I’d rather tell you now. Start with the 21K Bible and come back.</p></div></details>
+      <details><summary>What if I miss a run?</summary><div><p>Skip it and carry on. Don’t stack it onto the next day. There’s no catching up or punishment running.</p></div></details>
+      <details><summary>How do I receive the plan?</summary><div><p>It’s a PDF, delivered alongside The Ultimate Running Bible straight to your email after purchasing.</p><p>No subscriptions. No ongoing fees.</p></div></details>
+      <details><summary>Is it safe for me?</summary><div><p>It’s general training guidance, not medical advice. If you’re new to exercise, coming back from injury or managing a health condition, check in with your doctor before you start.</p></div></details>
     </div>
   </div>
 </section>
@@ -444,13 +567,15 @@
 <section id="buy">
   <div class="wrap">
     <div class="card bb-final">
-      <img class="bb-final-bg" src="/assets/bb-ph-sun.webp" alt="" loading="lazy">
-      <h2 class="display">42.2. On <em>purpose.</em></h2>
-      <p>You’ve got the half. Give the other one sixteen weeks.</p>
-      <p class="bb-final-big">Slow down. You’ll get there.</p>
+      <img class="bb-final-bg" src="/assets/bb-ph-lamps.webp" alt="" loading="lazy">
+      <h2 class="display">Still running at <em>35K.</em></h2>
+      <p>Sixteen weeks from now, you could be at the start line with a few long runs and a lot of hope.</p>
+      <p>Or you could be standing there with 36km already in your legs, knowing exactly how slow the first ten are going to be.</p>
+      <p>The marathon doesn’t reward bravery. It rewards the boring weeks.</p>
+      <p class="bb-final-big">Let’s go and do the boring weeks.</p>
       <a class="btn btn-volt" href="https://buy.stripe.com/8x28wI3WN3Qe9To9kbaZi1c" data-checkout data-what="final">Get the Marathon Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
-      <p class="bb-small">Sixteen weeks, every session written out. The Ultimate Running Bible included. One payment of US<span data-price>$29</span>.</p>
-      <p class="bb-sign">Send me your finish photo. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
+      <p class="bb-small">Sixteen weeks, every session written out. The Ultimate Running Bible included free. One payment. Yours forever.</p>
+      <p class="bb-sign">And when you’ve finished, send me your finish photo. I want to see it. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
     </div>
   </div>
 </section>
@@ -459,11 +584,11 @@
   <div class="wrap">
     <div class="card pp-all">
       <div>
-        <span class="mono">Not sure the marathon is next?</span>
+        <span class="mono">Building up to it?</span>
         <h2 class="display">Get every plan for <em>$79.</em></h2>
       </div>
       <div class="bb-promise-body">
-        <p>Every plan I’ve written, so you can build up to it properly. The Marathon Bible plus Base Builder, 5K, 10K and half marathon, for less than the price of three.</p>
+        <p>Most marathons start a few plans earlier. The Marathon Bible plus Base Builder, 5K, 10K and the half, for less than the price of three.</p>
         <a class="btn btn-volt" href="/bundle" data-track="Bundle Upsell" data-what="The Marathon Bible page">See all five plans <span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>

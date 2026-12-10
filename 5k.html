@@ -302,6 +302,51 @@
 .pp-all{padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
 .pp-all h2{font-size:clamp(36px,4.4vw,64px)}
 @media (max-width:900px){.pp-all{grid-template-columns:1fr;padding:24px}}
+
+/* Plan pages, second pass (10 Dec): Ben's story, Igor, week strips and the real 21K numbers */
+.pp-nocover{grid-template-columns:1fr!important}
+.bb-weeks.w6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bb-weeks.w12{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.bb-weeks.w12 li{font-size:30px;padding:10px 9px 12px;min-height:100px}
+.bb-weeks.w12 li span{font-size:12px}
+.bb-weeks.w12 li i{left:9px;bottom:10px;font-size:11.5px}
+.pp-pages{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow:visible!important;padding:0!important;align-items:start}
+.pp-pages img{width:100%!important}
+.pp-km{padding:34px}
+.pp-km .bb-min-bars{grid-template-columns:repeat(12,1fr);height:200px;gap:8px;margin-top:38px}
+.pp-km .bb-min-bars i{background:var(--fg)}
+.pp-km .bb-min-bars i.lt{background:var(--purple)}
+.pp-km .bb-min-bars i.rc{background:var(--volt)}
+.pp-km .bb-min-bars b{font-size:13px;top:-22px;color:var(--fg)!important}
+.pp-km-wk{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--mute);text-align:center}
+.pp-key{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:14.5px;color:var(--mute)}
+.pp-key span{display:flex;align-items:center;gap:8px}
+.pp-key span::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--fg)}
+.pp-key span.lt::before{background:var(--purple)}
+.pp-key span.rc::before{background:var(--volt)}
+.pp-136{font-family:var(--display);font-weight:600;font-size:clamp(84px,8.4vw,124px);line-height:.9;color:var(--volt);font-variant-numeric:tabular-nums;margin:10px 0 16px}
+.pp-end{margin-bottom:28px!important}
+.pp-fix{margin-top:auto!important;padding-top:14px;color:var(--fg)!important}
+.pp-fix b{color:var(--volt)}
+.pp-tie{margin-top:var(--gap);padding:28px 34px}
+.pp-tie p{font-size:18.5px;max-width:46em;color:var(--fg)}
+.pp-in{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pp-in li{background:var(--tile-2);border-radius:12px;padding:14px 16px;color:var(--fg);font-size:16.5px}
+.pp-in li b{display:block;font-weight:600}
+.pp-in li span{color:var(--mute);font-size:15px}
+@media (max-width:900px){
+  .bb-weeks.w6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bb-weeks li{gap:4px!important}
+  .bb-weeks li i{position:static!important;font-size:12px!important}
+  .pp-pages{gap:8px}
+  .bb-weeks.w12{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .bb-weeks.w12 li{font-size:32px;min-height:84px}
+  .pp-km{padding:22px}
+  .pp-km .bb-min-bars{gap:4px;height:160px}
+  .pp-km .bb-min-bars b{font-size:10.5px}
+  .pp-km-wk{gap:4px;font-size:10.5px}
+  .pp-tie{padding:22px}
+}
 </style>
 </head>
 <body>
@@ -327,7 +372,7 @@
   <div class="wrap">
     <div class="photo bb-hero-photo rf-hero-photo">
       <img src="/assets/bb-ph-city.webp" alt="Ben running through the city in the morning sun" fetchpriority="high">
-      <h1 class="display">Run a 5K you’d screenshot.</h1>
+      <h1 class="display">Run a 5K you’d <em>screenshot.</em></h1>
     </div>
     <div class="grid g2 bb-hero-grid">
       <div class="card bb-intro">
@@ -336,25 +381,48 @@
         <p>Third kilometre: legs like wet cardboard, doing maths on how far is left.</p>
         <p>Then you run the same loop at the same effort on Tuesday and wonder why Saturday keeps coming out the same.</p>
         <p class="bb-pull">You’re not slow. You’ve been running 5Ks, not training for one.</p>
-        <p><b>Six weeks. One job. A smaller number.</b></p>
+        <p>But imagine running the same loop in six weeks, seeing a number you’ve never seen, and having something left for the last kilometre.</p>
+        <p><b>That’s what we’re working towards.</b></p>
       </div>
       <div class="bb-side">
         <div class="card bb-pace">
           <span class="mono">Six weeks from now</span>
           <div class="pp-ab">
-            <div><b>Where you are</b><p>Same time every week. Out like a hero, home like a shopping trolley.</p></div>
-            <div><b>Where you want to be</b><p>A time you’ve never seen, and a last kilometre that’s your fastest.</p></div>
+            <div><b>Right now</b><p>Same time every week. Out like a hero, home like a shopping trolley.</p></div>
+            <div><b>Where we’re heading</b><p>A time you’ve never seen, and a last kilometre that’s your fastest.</p></div>
           </div>
         </div>
-        <div class="card t-volt bb-buy bd-buy">
+        <div class="card t-volt bb-buy pp-nocover">
           <div class="bb-buy-body">
           <span class="mono">The 5K Bible</span>
           <h2 class="display">Stop surviving it. Race it.</h2>
-          <p>Six weeks. Every session written out, day by day.</p>
+          <p>Six weeks. One race. Every session written out.</p>
           <a class="btn btn-dark" href="https://buy.stripe.com/5kQ4gs1OFgD0c1w3ZRaZi19" data-checkout data-what="hero">Get the 5K Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
-          <p class="bb-small">One payment of US<span data-price>$29</span>. Includes The Ultimate Running Bible (worth $19) for free. Yours to keep.</p>
+          <p class="bb-small">One payment of US<span data-price>$29</span>. <span id="bb-local" hidden></span>Includes The Ultimate Running Bible (worth $19) for free. Both delivered straight to your inbox.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid coach">
+      <div class="photo coach-photo">
+        <img src="/assets/ben-portrait.webp" alt="Portrait of Ben, arms crossed" loading="lazy" width="675" height="921">
+      </div>
+      <div class="card coach-card bb-story">
+        <h2 class="display">I wasn’t shit at running. I was shit at <em>training.</em></h2>
+        <p>My original running plan went something like this:</p>
+        <ol class="bb-loop"><li>Sign up for an event.</li><li>Run a little further every time I went out.</li><li>Hate every second of it.</li><li>Injure myself.</li><li>Repeat.</li></ol>
+        <p>I thought eventually I’d get fit enough for running to stop feeling horrible.</p>
+        <p>The problem was that I was constantly testing my fitness rather than giving my body a chance to build it.</p>
+        <p class="bb-pull">Running 5K flat out every Saturday is the same mistake with a barcode.</p>
+        <p>So I slowed down. Properly slowed down. Six to eight months later, my easy pace had gone from 7:00/km to 5:00/km at the same heart rate.</p>
+        <p>That’s the bit nobody tells you about getting faster. Most of it happens on the days you’re not trying to be fast.</p>
+        <p class="bb-pull bb-pull-volt">Build all week. Test once.</p>
+        <p><b>That’s the whole idea of this plan.</b></p>
       </div>
     </div>
   </div>
@@ -367,19 +435,71 @@
         <img src="/assets/bb-ph-palms.webp" alt="Ben running easy along a road lined with palm trees" loading="lazy">
         <div>
           <h2 class="display">Trying harder isn’t a <em>plan.</em></h2>
-          <p>I wasn’t shit at running. I was shit at training. Here’s what changes when the week has a point.</p>
+          <p>Most people’s 5K training is the 5K. Again. A bit angrier.</p>
+          <p>Here’s what changes when the week has a point.</p>
         </div>
       </div>
       <div class="card list-card bb-list">
         <ul class="ticks bb-nums">
-          <li><b>You know what today is for.</b> Every run has a job, so they stop all coming out at the same medium nothing.</li>
-          <li><b>You stop going out too fast.</b> You’ll have a pace in your head before the start, not a regret at 3K.</li>
-          <li><b>Your easy days get properly easy.</b> Embarrassingly easy. That’s what lets the hard day be hard.</li>
-          <li><b>You stop winging race day.</b> A plan beats a playlist and a prayer.</li>
-          <li><b>You’ve got a number to beat.</b> Six weeks later, a smaller one.</li>
+          <li>You know what today is for, so every run stops coming out at the same medium nothing.</li>
+          <li>Your easy days get properly easy. Embarrassingly easy. That’s what lets the hard day be hard.</li>
+          <li>You run fast on purpose, in short reps, instead of by accident in the first kilometre.</li>
+          <li>You know your pace before the start, not at 3K when it’s too late.</li>
+          <li>You turn up to race day fresh, because the last week is lighter on purpose.</li>
         </ul>
+        <p class="bb-after">And you finish with a number that’s actually different.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="display">Six weeks. Here’s how we’ll <em>get there.</em></h2>
+      </div>
+    </div>
+    <ol class="bb-weeks w6" aria-label="The weeks">
+      <li><span>Week</span>1</li><li><span>Week</span>2</li><li><span>Week</span>3</li><li class="rec"><span>Week</span>4<i>Lighter</i></li><li><span>Week</span>5</li><li class="hi"><span>Week</span>6<i>Race day</i></li>
+    </ol>
+    <div class="grid bb-phases">
+      <div class="card feat"><span class="mono">Weeks 1–2</span><h3>Find your gears.</h3><p>Four runs a week. Easy runs, one interval session, strides and a long run.</p><p>You’ll probably think the easy runs are too easy.</p><p><b>Good.</b></p></div>
+      <div class="card feat"><span class="mono">Weeks 3 and 5</span><h3>Build the speed.</h3><p>A fifth run comes in: tempo first, then race pace. The long run reaches 10km.</p><p>This is where 5K pace stops feeling like an emergency.</p></div>
+      <div class="card feat"><span class="mono">Week 4</span><h3>Let your body catch up.</h3><p>A deliberately lighter week, right in the middle.</p><p><b>Feeling good is not an invitation to do more.</b></p></div>
+      <div class="card feat t-volt"><span class="mono">Week 6</span><h3>Go and get it.</h3><p>A short, sharp week, a shakeout, then your 5K.</p><p>Same distance. Fresh legs. A plan for the first kilometre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="client">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="mono">From someone I coach</span>
+        <h2 class="display">48 seconds a kilometre <em>faster.</em></h2>
+      </div>
+      <p>Igor trains with me from Ubud, where none of the routes are flat. He races halves, not 5Ks, but look at the pace. 5:38 a kilometre became 4:50, and he held it for 21 of them.</p>
+    </div>
+    <div class="grid proof">
+      <div class="photo proof-photo">
+        <img src="/assets/igor-maybank.webp" alt="Igor running the Maybank Marathon half in Bali, past a temple gate" loading="lazy" width="685" height="725">
+      </div>
+      <figure class="card proof-quote">
+        <blockquote>
+          <p>&ldquo;Two months in Ubud that changed how I run.</p>
+          <p>In December I ran my first half marathon in 1:58:57. This weekend, I crossed the finish line of my second @maybankmarathon in 1:42:30. 16-minute improvement, ~ 14% faster, and a new pace of 4:50/km compared to 5:38/km. Big thanks to my running coach @boltinben for guiding me with the right structure and mindset.&rdquo;</p>
+        </blockquote>
+        <figcaption>@igor.nowhere &middot; Maybank Marathon half</figcaption>
+      </figure>
+    </div>
+    <div class="grid proof-stats">
+      <div class="card stat t-volt"><div class="stat-top"><span>Race pace</span></div><div class="num">4:50<small>/km</small></div><p>Was 5:38 /km. In miles, 7:47 from 9:04.</p></div>
+      <div class="card stat"><div class="stat-top"><span>Half marathon</span></div><div class="num">1:42:30</div><p>Down from 1:58:57</p></div>
+      <div class="card stat"><div class="stat-top"><span>Faster</span></div><div class="num">16<small>min</small></div><p>About 14% quicker</p></div>
+      <div class="card stat"><div class="stat-top"><span>Ubud MelancaRun 11K</span></div><div class="num">1st</div><p>Run as an easy day, mid marathon block</p></div>
+    </div>
+    <div class="card pp-tie"><p>He didn’t get there by trying harder. In his words, it was the right structure and mindset. Igor gets his from me one on one. The 5K Bible is the structure, written down, for the distance you’re racing.</p></div>
   </div>
 </section>
 
@@ -392,7 +512,7 @@
       <p>Open it. Find today. Go for a run.</p>
     </div>
     <div class="grid g3">
-      <div class="card feat"><span class="mono">The plan</span><h3>Six weeks, day by day.</h3><p>Every session written out, so there’s nothing to work out before you lace up. No decoding. No guessing.</p></div>
+      <div class="card feat"><span class="mono">The plan</span><h3>Six weeks, day by day.</h3><p>Every session written out, so there’s nothing to work out before you lace up.</p><p>No complicated spreadsheets. No decoding.</p></div>
       <div class="card feat"><span class="mono">The format</span><h3>A PDF you keep.</h3><p>Save it to your phone or print it and stick it on the fridge. It lands in your inbox the moment you pay.</p></div>
       <div class="card feat t-volt"><span class="mono">Free with it</span><h3>The Ultimate Running Bible.</h3><p>The guide I wish someone had handed me when I started running. Normally $19.</p></div>
     </div>
@@ -405,19 +525,19 @@
       <div class="photo bb-over">
         <img src="/assets/bb-ph-park.webp" alt="Ben running across a park at golden hour" loading="lazy">
         <div>
-          <h2 class="display">Who it’s <em>for.</em></h2>
-          <p class="lede">You can run 5K without stopping, and you want to run it faster.</p>
-          <p>Parkrun regular. Back from a break. Or there’s a race in the diary and a time in your head you haven’t told anyone.</p>
+          <h2 class="display">You don’t need to be fast to get <em>faster.</em></h2>
+          <p class="lede">I made this for runners with a time they’re sick of.</p>
         </div>
       </div>
       <div class="card list-card bb-list">
-        <h3 class="rf-not" style="margin-top:0">Who it’s not for</h3>
         <ul class="ticks">
-          <li>You can’t run 5K yet. <a href="/base-builder">The Base Builder Bible</a> first.</li>
-          <li>Easy running still feels hard. <a href="/base-builder">Build the base</a>, then come back.</li>
-          <li>You’re training for something longer. There’s a plan for that below.</li>
-          <li>You’re carrying an injury right now. Get it looked at first.</li>
+          <li>The parkrun regulars who’ve run the same time for a year.</li>
+          <li>The ones who go out too fast every single week and know it.</li>
+          <li>The ones back from a break who want their old number back.</li>
+          <li>The ones with a race in the diary and a time in their head they haven’t told anyone.</li>
         </ul>
+        <p class="bb-after">You need to be able to run 5K without stopping. That’s it.</p>
+        <p class="bb-note">Can’t run 5K yet, or easy running still feels hard? Start with <a href="/base-builder">The Base Builder Bible</a> and come back. This isn’t personalised coaching either. It’s six weeks with a point.</p>
       </div>
     </div>
   </div>
@@ -431,12 +551,14 @@
       </div>
     </div>
     <div class="bb-faq">
-      <details><summary>How do I receive the plan?</summary><div><p>PDF by email the moment you pay, with The Ultimate Running Bible. Save both to your phone.</p></div></details>
-      <details><summary>Do I need a watch?</summary><div><p>No. The plan works from the PDF with a phone timer.</p></div></details>
+      <details><summary>How many days a week do I need to run?</summary><div><p>Four in the first two weeks, five in the build weeks, and a lighter week in the middle.</p></div></details>
+      <details><summary>How much faster will I get?</summary><div><p>I’d be talking out of my arse if I gave you a specific number.</p><p>Everyone starts somewhere different. What I can tell you is that six weeks of training for a 5K beats another six weeks of just running one.</p></div></details>
+      <details><summary>Do I need a running watch?</summary><div><p>No. A phone timer does the job for the reps.</p></div></details>
       <details><summary>I can’t run 5K yet.</summary><div><p>Then this one isn’t for you yet, and I’d rather tell you now. The Base Builder Bible starts from where you are.</p></div></details>
-      <details><summary>What if I miss a session?</summary><div><p>Skip it and carry on. Don’t stack it onto the next day. One missed run changes nothing. Life happens.</p></div></details>
-      <details><summary>Is this a subscription?</summary><div><p>No. One payment, and the plan is yours to keep.</p></div></details>
-      <details><summary>Is it safe for me?</summary><div><p>If you’re healthy and not carrying an injury, yes. If you have a condition or aren’t sure, check with your doctor first.</p></div></details>
+      <details><summary>What happens after six weeks?</summary><div><p>Take an easy week. Then run it again from your new time, or step up to the 10K.</p></div></details>
+      <details><summary>What if I miss a run?</summary><div><p>Skip it and carry on. Don’t stack it onto the next day. There’s no catching up or punishment running.</p></div></details>
+      <details><summary>How do I receive the plan?</summary><div><p>It’s a PDF, delivered alongside The Ultimate Running Bible straight to your email after purchasing.</p><p>No subscriptions. No ongoing fees.</p></div></details>
+      <details><summary>Is it safe for me?</summary><div><p>It’s general training guidance, not medical advice. If you’re new to exercise, coming back from injury or managing a health condition, check in with your doctor before you start.</p></div></details>
     </div>
   </div>
 </section>
@@ -446,11 +568,13 @@
     <div class="card bb-final">
       <img class="bb-final-bg" src="/assets/bb-ph-sun.webp" alt="" loading="lazy">
       <h2 class="display">Same loop. Smaller <em>number.</em></h2>
-      <p>You already run 5K. Give it six weeks where every run has a point.</p>
+      <p>Six weeks from now, you could run the same 5K at the same effort and get the same time.</p>
+      <p>Or you could line up knowing what pace you’re running before the first kilometre, not discovering it at the third.</p>
+      <p>You don’t need to try harder. You need the week to have a point.</p>
       <p class="bb-final-big">It’s just a number. Let’s go make it a better one.</p>
       <a class="btn btn-volt" href="https://buy.stripe.com/5kQ4gs1OFgD0c1w3ZRaZi19" data-checkout data-what="final">Get the 5K Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
-      <p class="bb-small">Six weeks, every session written out. The Ultimate Running Bible included. One payment of US<span data-price>$29</span>.</p>
-      <p class="bb-sign">Send me your time when you run it. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
+      <p class="bb-small">Six weeks, every session written out. The Ultimate Running Bible included free. One payment. Yours forever.</p>
+      <p class="bb-sign">And when you’ve run it, send me your time. I want to see it. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
     </div>
   </div>
 </section>
