@@ -4,8 +4,7 @@
 # Old pages that moved
 /rate-card               /brands#rates        301
 /sponsors                /brands              301
-/about                   /coaching#about      301
-/contact                 /coaching#contact    301
+/contact                 /about#contact    301
 /sparkies                /community           301
 /find-my-zones           /bolt-vdot-calc      301
 /test                    /                    301
@@ -13,10 +12,10 @@
 /half-marathon           /21k                 301
 
 # Old WordPress page ids (the old menu linked to these)
-/  page_id=64            /coaching#about      301
+/  page_id=64            /about#about      301
 /  page_id=67            /community           301
 /  page_id=71            /brands              301
-/  page_id=94            /coaching#contact    301
+/  page_id=94            /about#contact    301
 
 # WordPress leftovers that may be linked or bookmarked
 /wp-content/uploads/2026/04/BoltinBen_Logo.png          /assets/logo.png   301
@@ -30,8 +29,8 @@
 
 # Every page answers at /name and /name/
 /1on1/onboarding         /one-on-one-onboarding.html  200
-/1on1                    /one-on-one.html             200
-/one-on-one              /one-on-one.html             200
+/1on1                    /plans                       302
+/one-on-one              /plans                       302
 /fuel/guide              /fuel-guide.html             200
 /fuel                    /fuel.html                   200
 /api/subscribe-status    /.netlify/functions/subscribe-status 200
@@ -46,7 +45,9 @@
 /api/quiz                /.netlify/functions/quiz     200
 /api/strength            /.netlify/functions/strength 200
 /api/goodies             /.netlify/functions/goodies  200
-/coaching                /coaching.html               200
+/about                   /about.html                  200
+/coaching                /about                       301
+/coaching.html           /about                       301
 /plans                   /plans.html                  200
 /zero-to-runner          /zero-to-runner.html         200
 /run-faster/watch        /run-faster-watch.html       200
