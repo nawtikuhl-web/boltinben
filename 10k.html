@@ -339,6 +339,34 @@
 .pp-pl b{font-family:var(--mono);font-weight:500;font-size:22px;color:var(--fg)}
 .pp-bb-link{margin-top:18px;align-self:flex-start}
 .bb-final p:not(.bb-final-big)+.btn{margin-top:22px}
+/* Calmer pass (11 Dec, Ben: "design wise its busy"): no boxes inside boxes, yellow only where you buy */
+.rf .pp-pl li,.rf .pp-in li{background:none;padding:0;border-radius:0}
+.rf .pp-pl{gap:14px 18px}
+.rf .pp-in{gap:16px}
+.rf .pp-tie{background:none;padding:6px 0 0}
+.rf .pp-tie p{font-size:clamp(19px,1.6vw,23px);line-height:1.35}
+.rf .bb-loop li:last-child{background:var(--tile-2);color:var(--fg);font-weight:600}
+.rf .bb-pull-volt{color:var(--fg)!important}
+.rf .bb-bonus{box-shadow:none}
+/* Desktop pass (11 Dec): a shorter hero so the price shows on the first screen, headings across the full width */
+@media (min-width:901px){
+  .rf .rf-hero-photo{height:min(52vh,470px);min-height:380px}
+  .rf .rf-hero-photo h1{font-size:clamp(48px,5.2vw,80px);max-width:14em}
+  .rf .bb-buy{align-content:start}
+  .rf .head{grid-template-columns:1fr;gap:18px;align-items:start}
+  .rf .head h2{font-size:clamp(40px,4.4vw,68px);max-width:18em}
+  .rf .head p,.rf .pp-head-ps{max-width:46em}
+  .rf .bb-final h2{font-size:clamp(40px,4.6vw,72px);max-width:15em}
+}
+@media (min-width:1100px){
+  .rf .bb-hero-grid{grid-template-columns:1.1fr 1fr}
+  .rf .bb-side{display:grid;gap:var(--gap);align-content:start}
+  .rf .bb-side .bb-buy{order:-1;grid-template-columns:120px 1fr;align-items:center;gap:26px}
+  .rf .bb-hero .bb-buy-cover{width:120px}
+}
+@media (min-width:901px){
+  .pp-all-buy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+}
 .pp-in{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .pp-in li{background:var(--tile-2);border-radius:12px;padding:14px 16px;color:var(--fg);font-size:16.5px}
 .pp-in li b{display:block;font-weight:600}
@@ -437,7 +465,7 @@
       </figure>
     </div>
     <div class="grid proof-stats">
-      <div class="card stat t-volt"><div class="stat-top"><span>Ubud MelancaRun 11K</span></div><div class="num">1st</div><p>Run as an easy day, mid marathon block</p></div>
+      <div class="card stat"><div class="stat-top"><span>Ubud MelancaRun 11K</span></div><div class="num">1st</div><p>Run as an easy day, mid marathon block</p></div>
       <div class="card stat"><div class="stat-top"><span>Race pace</span></div><div class="num">4:50<small>/km</small></div><p>Was 5:38 /km. In miles, 7:47 from 9:04.</p></div>
       <div class="card stat"><div class="stat-top"><span>Half marathon</span></div><div class="num">1:42:30</div><p>Down from 1:58:57</p></div>
       <div class="card stat"><div class="stat-top"><span>Faster</span></div><div class="num">16<small>min</small></div><p>About 14% quicker</p></div>
@@ -507,7 +535,7 @@
       <div class="card feat"><span class="mono">Weeks 1–2</span><h3>Lay the base.</h3><p>Four runs a week. Easy runs, intervals, strides and a long run that starts at 10km.</p><p>Yes, week 1. Slowly. That’s the trick.</p></div>
       <div class="card feat"><span class="mono">Weeks 3–6</span><h3>Build the race.</h3><p>A fifth run comes in: tempo first, then race pace. The long run reaches 13km.</p><p><b>Week 4 is lighter on purpose. Feeling good is not an invitation to do more.</b></p></div>
       <div class="card feat"><span class="mono">Week 7</span><h3>Sharpen up.</h3><p>The volume starts to drop. Race pace stays, so your legs remember it.</p></div>
-      <div class="card feat t-volt"><span class="mono">Week 8</span><h3>Go and race it.</h3><p>An easy run, a shakeout, then your 10K.</p><p>Fresh legs and a pace you’ve already practised.</p></div>
+      <div class="card feat"><span class="mono">Week 8</span><h3>Go and race it.</h3><p>An easy run, a shakeout, then your 10K.</p><p>Fresh legs and a pace you’ve already practised.</p></div>
     </div>
   </div>
 </section>

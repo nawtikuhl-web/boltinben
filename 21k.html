@@ -339,6 +339,34 @@
 .pp-pl b{font-family:var(--mono);font-weight:500;font-size:22px;color:var(--fg)}
 .pp-bb-link{margin-top:18px;align-self:flex-start}
 .bb-final p:not(.bb-final-big)+.btn{margin-top:22px}
+/* Calmer pass (11 Dec, Ben: "design wise its busy"): no boxes inside boxes, yellow only where you buy */
+.rf .pp-pl li,.rf .pp-in li{background:none;padding:0;border-radius:0}
+.rf .pp-pl{gap:14px 18px}
+.rf .pp-in{gap:16px}
+.rf .pp-tie{background:none;padding:6px 0 0}
+.rf .pp-tie p{font-size:clamp(19px,1.6vw,23px);line-height:1.35}
+.rf .bb-loop li:last-child{background:var(--tile-2);color:var(--fg);font-weight:600}
+.rf .bb-pull-volt{color:var(--fg)!important}
+.rf .bb-bonus{box-shadow:none}
+/* Desktop pass (11 Dec): a shorter hero so the price shows on the first screen, headings across the full width */
+@media (min-width:901px){
+  .rf .rf-hero-photo{height:min(52vh,470px);min-height:380px}
+  .rf .rf-hero-photo h1{font-size:clamp(48px,5.2vw,80px);max-width:14em}
+  .rf .bb-buy{align-content:start}
+  .rf .head{grid-template-columns:1fr;gap:18px;align-items:start}
+  .rf .head h2{font-size:clamp(40px,4.4vw,68px);max-width:18em}
+  .rf .head p,.rf .pp-head-ps{max-width:46em}
+  .rf .bb-final h2{font-size:clamp(40px,4.6vw,72px);max-width:15em}
+}
+@media (min-width:1100px){
+  .rf .bb-hero-grid{grid-template-columns:1.1fr 1fr}
+  .rf .bb-side{display:grid;gap:var(--gap);align-content:start}
+  .rf .bb-side .bb-buy{order:-1;grid-template-columns:120px 1fr;align-items:center;gap:26px}
+  .rf .bb-hero .bb-buy-cover{width:120px}
+}
+@media (min-width:901px){
+  .pp-all-buy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+}
 .pp-in{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .pp-in li{background:var(--tile-2);border-radius:12px;padding:14px 16px;color:var(--fg);font-size:16.5px}
 .pp-in li b{display:block;font-weight:600}
@@ -442,7 +470,7 @@
       </figure>
     </div>
     <div class="grid proof-stats">
-      <div class="card stat t-volt"><div class="stat-top"><span>Half marathon finish</span></div><div class="num">1:42:30</div><p>Down from 1:58:57</p></div>
+      <div class="card stat"><div class="stat-top"><span>Half marathon finish</span></div><div class="num">1:42:30</div><p>Down from 1:58:57</p></div>
       <div class="card stat"><div class="stat-top"><span>Improvement</span></div><div class="num">16<small>min</small></div><p>About 14% quicker</p></div>
       <div class="card stat"><div class="stat-top"><span>Average pace</span></div><div class="num">4:50<small>/km</small></div><p>Previously 5:38 /km</p></div>
       <div class="card stat"><div class="stat-top"><span>Ubud MelancaRun 11K</span></div><div class="num">1st</div><p>Completed as an easy run during his marathon training block</p></div>
@@ -538,7 +566,7 @@
         <h3>All three options are included.</h3>
         <p>I’ve also included a count-back table to help you work out where to start based on your race date and current running fitness.</p>
       </div>
-      <p class="bb-all-aside">If you’re between two options, I’d generally favour the more gradual build.</p>
+      <div class="pp-all-buy"><p class="bb-all-aside">If you’re between two options, I’d generally favour the more gradual build.</p><a class="btn btn-dark" href="https://buy.stripe.com/28EdR28d33Qe6HceEvaZi1b" data-checkout data-what="plans">Get the 21K Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
@@ -564,7 +592,7 @@
       <div class="card feat"><span class="mono">Weeks 1–4</span><h3>Build your base.</h3><p>Long runs: 8km, 10km, 12km, followed by a recovery week.</p><p>We’ll focus on getting comfortable with your weekly routine, building aerobic fitness and helping your body adapt to the mileage.</p><p><b>There’s absolutely no need to impress anyone at this point.</b></p></div>
       <div class="card feat"><span class="mono">Weeks 5–8</span><h3>Build the engine.</h3><p>Long runs build to 14km, 16km and 18km.</p><p>Your weekly mileage increases, your endurance develops and those longer runs should gradually start feeling more familiar.</p><p><b>Week eight is another recovery week.</b></p></div>
       <div class="card feat"><span class="mono">Weeks 9–10</span><h3>Peak.</h3><p>An 18km long run, followed by 20km. Your biggest training week is 47km.</p><p>By this point, you’ve accumulated a lot more than just a couple of long runs. You’ve got weeks of consistent training behind you.</p><p><b>That’s what prepares you for the distance.</b></p></div>
-      <div class="card feat t-volt"><span class="mono">Weeks 11–12</span><h3>Taper.</h3><p>Now we deliberately reduce your training volume so you can turn up on race day with fresher legs.</p><p>Yes, you’ll probably feel like you should be doing more. No, you don’t need to.</p><p><b>The fitness has been built. Now we give your body the opportunity to use it.</b></p></div>
+      <div class="card feat"><span class="mono">Weeks 11–12</span><h3>Taper.</h3><p>Now we deliberately reduce your training volume so you can turn up on race day with fresher legs.</p><p>Yes, you’ll probably feel like you should be doing more. No, you don’t need to.</p><p><b>The fitness has been built. Now we give your body the opportunity to use it.</b></p></div>
     </div>
   </div>
 </section>
