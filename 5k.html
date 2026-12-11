@@ -348,6 +348,10 @@
 .rf .bb-loop li:last-child{background:var(--tile-2);color:var(--fg);font-weight:600}
 .rf .bb-pull-volt{color:var(--fg)!important}
 .rf .bb-bonus{box-shadow:none}
+.rf-hero-photo>img[src*="run-opera"]{object-position:78% 30%!important}
+@media (min-width:901px){.rf .rf-hero-photo:has(img[src*="run-opera"]) h1{max-width:10em}}
+@media (min-width:901px){.rf-hero-photo>img[src*="run-opera"]{transform:scale(1.2);transform-origin:0 45%}}
+@media (max-width:900px){.rf-hero-photo>img[src*="run-opera"]{transform:scale(1.38);transform-origin:78% 100%}}
 /* Desktop pass (11 Dec): a shorter hero so the price shows on the first screen, headings across the full width */
 @media (min-width:901px){
   .rf .rf-hero-photo{height:min(52vh,470px);min-height:380px}
@@ -408,7 +412,7 @@
 <section class="bb-hero">
   <div class="wrap">
     <div class="photo bb-hero-photo rf-hero-photo">
-      <img src="/assets/bb-ph-city.webp" alt="Ben running through the city in the morning sun" fetchpriority="high">
+      <img src="/assets/run-towers.webp" alt="Ben running through the city at sunrise" fetchpriority="high">
       <h1 class="display">Run a 5K you’d <em>screenshot.</em></h1>
     </div>
     <div class="grid g2 bb-hero-grid">
@@ -469,7 +473,7 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-palms.webp" alt="Ben running easy along a road lined with palm trees" loading="lazy">
+        <img src="/assets/run-door.webp" alt="Ben running easy past a warehouse door" loading="lazy">
         <div>
           <h2 class="display">Trying harder isn’t a <em>plan.</em></h2>
           <p>Most people’s 5K training is the 5K. Again. A bit angrier.</p>
@@ -560,7 +564,7 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-park.webp" alt="Ben running across a park at golden hour" loading="lazy">
+        <img src="/assets/run-skip.webp" alt="Ben skipping rope by the harbour" loading="lazy">
         <div>
           <h2 class="display">You don’t need to be fast to get <em>faster.</em></h2>
           <p class="lede">I made this for runners with a time they’re sick of.</p>
@@ -604,7 +608,7 @@
 <section id="buy">
   <div class="wrap">
     <div class="card bb-final">
-      <img class="bb-final-bg" src="/assets/bb-ph-sun.webp" alt="" loading="lazy">
+      <img class="bb-final-bg" src="/assets/run-bend.webp" alt="" loading="lazy">
       <h2 class="display">Same loop. Smaller <em>number.</em></h2>
       <p>Six weeks from now, you could run the same 5K at the same effort and get the same time.</p>
       <p>Or you could line up knowing what pace you’re running before the first kilometre, not discovering it at the third.</p>

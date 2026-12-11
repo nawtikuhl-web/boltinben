@@ -348,6 +348,10 @@
 .rf .bb-loop li:last-child{background:var(--tile-2);color:var(--fg);font-weight:600}
 .rf .bb-pull-volt{color:var(--fg)!important}
 .rf .bb-bonus{box-shadow:none}
+.rf-hero-photo>img[src*="run-opera"]{object-position:78% 30%!important}
+@media (min-width:901px){.rf .rf-hero-photo:has(img[src*="run-opera"]) h1{max-width:10em}}
+@media (min-width:901px){.rf-hero-photo>img[src*="run-opera"]{transform:scale(1.2);transform-origin:0 45%}}
+@media (max-width:900px){.rf-hero-photo>img[src*="run-opera"]{transform:scale(1.38);transform-origin:78% 100%}}
 /* Desktop pass (11 Dec): a shorter hero so the price shows on the first screen, headings across the full width */
 @media (min-width:901px){
   .rf .rf-hero-photo{height:min(52vh,470px);min-height:380px}
@@ -408,7 +412,7 @@
 <section class="bb-hero">
   <div class="wrap">
     <div class="photo bb-hero-photo rf-hero-photo">
-      <img src="/assets/bb-ph-reflect.webp" alt="Ben running beside a lake, reflected in the water" fetchpriority="high">
+      <img src="/assets/run-ship.webp" alt="Ben running along the harbour boardwalk at dawn" fetchpriority="high">
       <h1 class="display">Run the whole marathon. Not just the first <em>30K.</em></h1>
     </div>
     <div class="grid g2 bb-hero-grid">
@@ -520,7 +524,7 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-palms.webp" alt="Ben running easy along a road lined with palm trees" loading="lazy">
+        <img src="/assets/run-pilot.webp" alt="Ben running along the waterfront past the pilot boats" loading="lazy">
         <div>
           <h2 class="display">The wall is <em>optional.</em></h2>
           <p>Nobody hits the wall because they weren’t tough enough. They hit it because of the months before and the first ten kilometres.</p>
@@ -561,7 +565,7 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-steps.webp" alt="Ben sitting on some steps after a run" loading="lazy">
+        <img src="/assets/run-skip2.webp" alt="Ben skipping rope outside a harbourside building" loading="lazy">
         <div>
           <h2 class="display">You don’t need to be a marathon <em>person.</em></h2>
           <p class="lede">I made this for runners stepping up from the half.</p>
@@ -605,7 +609,7 @@
 <section id="buy">
   <div class="wrap">
     <div class="card bb-final">
-      <img class="bb-final-bg" src="/assets/bb-ph-lamps.webp" alt="" loading="lazy">
+      <img class="bb-final-bg" src="/assets/run-dark.webp" alt="" loading="lazy">
       <h2 class="display">Still running at <em>35K.</em></h2>
       <p>Sixteen weeks from now, you could be at the start line with a few long runs and a lot of hope.</p>
       <p>Or you could be standing there with 36km already in your legs, knowing exactly how slow the first ten are going to be.</p>

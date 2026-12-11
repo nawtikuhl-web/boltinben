@@ -348,6 +348,10 @@
 .rf .bb-loop li:last-child{background:var(--tile-2);color:var(--fg);font-weight:600}
 .rf .bb-pull-volt{color:var(--fg)!important}
 .rf .bb-bonus{box-shadow:none}
+.rf-hero-photo>img[src*="run-opera"]{object-position:78% 30%!important}
+@media (min-width:901px){.rf .rf-hero-photo:has(img[src*="run-opera"]) h1{max-width:10em}}
+@media (min-width:901px){.rf-hero-photo>img[src*="run-opera"]{transform:scale(1.2);transform-origin:0 45%}}
+@media (max-width:900px){.rf-hero-photo>img[src*="run-opera"]{transform:scale(1.38);transform-origin:78% 100%}}
 /* Desktop pass (11 Dec): a shorter hero so the price shows on the first screen, headings across the full width */
 @media (min-width:901px){
   .rf .rf-hero-photo{height:min(52vh,470px);min-height:380px}
@@ -408,7 +412,7 @@
 <section class="bb-hero">
   <div class="wrap">
     <div class="photo bb-hero-photo rf-hero-photo">
-      <img src="/assets/bb-ph-bridge.webp" alt="Ben running across a bridge" fetchpriority="high">
+      <img src="/assets/run-quay.webp" alt="Ben running along the quay towards the Opera House" fetchpriority="high">
       <h1 class="display">Race a 10K. Don’t just <em>survive one.</em></h1>
     </div>
     <div class="grid g2 bb-hero-grid">
@@ -500,7 +504,7 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-palms.webp" alt="Ben running easy along a road lined with palm trees" loading="lazy">
+        <img src="/assets/run-wharf.webp" alt="Ben running along a timber wharf beside the water" loading="lazy">
         <div>
           <h2 class="display">Further isn’t just 5K <em>twice.</em></h2>
           <p>At 5K you can get away with going out too fast. At 10K the bill arrives around 7.</p>
@@ -560,7 +564,7 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-park.webp" alt="Ben running across a park at golden hour" loading="lazy">
+        <img src="/assets/run-cycle.webp" alt="Ben running along an empty road in the early morning" loading="lazy">
         <div>
           <h2 class="display">You don’t need to be built <em>different.</em></h2>
           <p class="lede">I made this for runners stuck at 5K.</p>
@@ -604,7 +608,7 @@
 <section id="buy">
   <div class="wrap">
     <div class="card bb-final">
-      <img class="bb-final-bg" src="/assets/bb-ph-sun.webp" alt="" loading="lazy">
+      <img class="bb-final-bg" src="/assets/run-lane.webp" alt="" loading="lazy">
       <h2 class="display">Twice the distance. Same <em>legs.</em></h2>
       <p>Eight weeks from now, you could still be turning for home at 5K because that’s where the loop ends.</p>
       <p>Or you could be at 8K, tired, fine, and realising the hostage negotiation never started.</p>

@@ -348,6 +348,10 @@
 .rf .bb-loop li:last-child{background:var(--tile-2);color:var(--fg);font-weight:600}
 .rf .bb-pull-volt{color:var(--fg)!important}
 .rf .bb-bonus{box-shadow:none}
+.rf-hero-photo>img[src*="run-opera"]{object-position:78% 30%!important}
+@media (min-width:901px){.rf .rf-hero-photo:has(img[src*="run-opera"]) h1{max-width:10em}}
+@media (min-width:901px){.rf-hero-photo>img[src*="run-opera"]{transform:scale(1.2);transform-origin:0 45%}}
+@media (max-width:900px){.rf-hero-photo>img[src*="run-opera"]{transform:scale(1.38);transform-origin:78% 100%}}
 /* Desktop pass (11 Dec): a shorter hero so the price shows on the first screen, headings across the full width */
 @media (min-width:901px){
   .rf .rf-hero-photo{height:min(52vh,470px);min-height:380px}
@@ -408,7 +412,7 @@
 <section class="bb-hero">
   <div class="wrap">
     <div class="photo bb-hero-photo rf-hero-photo">
-      <img src="/assets/bb-ph-opera.webp" alt="Ben running past the Sydney Opera House at sunrise" fetchpriority="high">
+      <img src="/assets/run-opera.webp" alt="Ben running along the harbour with the Sydney Opera House behind him" fetchpriority="high">
       <h1 class="display">Your first half marathon. Without hating running by the <em>end of it.</em></h1>
     </div>
     <div class="grid g2 bb-hero-grid">
@@ -534,7 +538,7 @@
     </div>
     <div class="grid g3">
       <div class="card bb-plan">
-        <div class="photo bb-plan-ph"><img src="/assets/bb-ph-zero.webp" alt="Ben looking out over a town from a hilltop" loading="lazy"><span class="bb-plan-no">01.</span></div>
+        <div class="photo bb-plan-ph"><img src="/assets/run-arch.webp" alt="Ben standing under a stone bridge before a run" loading="lazy"><span class="bb-plan-no">01.</span></div>
         <h3>The on-ramp</h3>
         <p class="pp-len">4 weeks</p>
         <p>For runners who can cover 5km, even if that includes a few walk breaks.</p>
@@ -543,7 +547,7 @@
         <p class="pp-end">Think of it as giving your legs a little advance notice of what you’ve signed them up for.</p>
       </div>
       <div class="card bb-plan">
-        <div class="photo bb-plan-ph"><img src="/assets/bb-ph-going.webp" alt="Ben running along a bridge in pink morning fog" loading="lazy"><span class="bb-plan-no">02.</span></div>
+        <div class="photo bb-plan-ph"><img src="/assets/run-brick.webp" alt="Ben running past a brick warehouse and a sandstone cliff" loading="lazy"><span class="bb-plan-no">02.</span></div>
         <h3>The 12-week plan</h3>
         <p class="pp-len">12 weeks</p>
         <p>For runners already running three or four times a week and covering around 20 to 25km.</p>
@@ -552,7 +556,7 @@
         <p class="pp-end">Plenty of time to build your aerobic fitness, endurance and confidence before race day.</p>
       </div>
       <div class="card bb-plan">
-        <div class="photo bb-plan-ph"><img src="/assets/bb-ph-engine.webp" alt="Ben running along a city walkway" loading="lazy"><span class="bb-plan-no">03.</span></div>
+        <div class="photo bb-plan-ph"><img src="/assets/run-roundabout.webp" alt="Ben striding past a sculpture at Walsh Bay" loading="lazy"><span class="bb-plan-no">03.</span></div>
         <h3>The fast track</h3>
         <p class="pp-len">8 weeks</p>
         <p>For runners already running four times a week and covering around 25 to 30km.</p>
@@ -653,7 +657,7 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-steps.webp" alt="Ben sitting on steps after a run" loading="lazy">
+        <img src="/assets/run-smile.webp" alt="Ben smiling mid-run on the wharf" loading="lazy">
         <div>
           <h2 class="display">You don’t have to be particularly good at <em>running.</em></h2>
           <p class="lede">I made this for everyday runners.</p>
@@ -680,7 +684,7 @@
 <section>
   <div class="wrap">
     <div class="grid bb-promise-grid">
-    <div class="photo bb-ph"><img src="/assets/bb-ph-park.webp" alt="Ben running across a park at golden hour" loading="lazy"></div>
+    <div class="photo bb-ph"><img src="/assets/run-skyline.webp" alt="Ben running along the wharf towards the harbour skyline" loading="lazy"></div>
     <div class="card t-mint bb-promise">
       <div>
         <h2 class="display">Give me two weeks.</h2>
@@ -723,7 +727,7 @@
 <section id="buy">
   <div class="wrap">
     <div class="card bb-final">
-      <img class="bb-final-bg" src="/assets/bb-ph-lamps.webp" alt="" loading="lazy">
+      <img class="bb-final-bg" src="/assets/run-dark.webp" alt="" loading="lazy">
       <img class="bb-final-cover" src="/assets/21k-cover.webp" alt="The 21K Bible cover" loading="lazy" width="600" height="1062">
       <h2 class="display">Somewhere in the next few months, you could become a half marathon <em>runner.</em></h2>
       <p>And I don’t mean just surviving 21.1km.</p>
