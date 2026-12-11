@@ -56,10 +56,13 @@
 /run-faster/thanks       /run-faster-thanks.html      200
 /run-faster              /base-builder                302
 /5k/thanks               /5k-thanks.html              200
+/5k/watch                /5k-watch.html               200
 /5k                      /5k.html                     200
-/10k/thanks              /10k-thanks.html                 200
+/10k/thanks              /10k-thanks.html             200
+/10k/watch               /10k-watch.html              200
 /10k                     /10k.html                    200
-/21k/thanks              /21k-thanks.html                 200
+/21k/thanks              /21k-thanks.html             200
+/21k/watch               /21k-watch.html              200
 /21k                     /21k.html                    200
 /quiz                    /quiz.html                   200
 /strength                /strength.html               200
@@ -68,7 +71,8 @@
 /base-builder/watch      /base-builder-watch.html     200
 /base-builder/thanks     /base-builder-thanks.html    200
 /base-builder            /base-builder.html           200
-/marathon/thanks         /marathon-thanks.html                 200
+/marathon/thanks         /marathon-thanks.html        200
+/marathon/watch          /marathon-watch.html         200
 /marathon                /marathon.html               200
 /community               /community.html              200
 /brands                  /brands.html                 200

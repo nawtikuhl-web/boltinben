@@ -18,6 +18,10 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PRODUCTS = {
   'base-builder': { label: 'Base Builder watch version', share: 'all three Base Builder plans', toBen: 'share all three plans', keep: 'They are yours to keep: pick your starting point, apply it to any start date, and your workouts sync to your watch.', subject: 'Your watch plans are on their way' },
   'bundle': { label: 'All plans bundle, watch versions', share: 'every plan in your bundle', toBen: 'share all six plans (Base Builder x3, Run Faster, 5K, 10K, half, marathon)', keep: 'They are yours to keep: apply the one you want to any start date, and your workouts sync to your watch.', subject: 'Your watch plans are on their way' },
+  '5k': { label: '5K watch version', share: 'the six-week 5K plan', toBen: 'share the 5K Blueprint in TrainingPeaks', keep: 'It is yours to keep: apply it to any start date, and your workouts sync to your watch.', subject: 'Your watch plan is on its way' },
+  '10k': { label: '10K watch version', share: 'the eight-week 10K plan', toBen: 'share the 10K Blueprint in TrainingPeaks', keep: 'It is yours to keep: apply it to any start date, and your workouts sync to your watch.', subject: 'Your watch plan is on its way' },
+  '21k': { label: '21K watch version', share: 'the 12-week half marathon plan', toBen: 'share the Half Marathon Blueprint in TrainingPeaks', keep: 'It is yours to keep: apply it to any start date, and your workouts sync to your watch.', subject: 'Your watch plan is on its way' },
+  'marathon': { label: 'Marathon watch version', share: 'the 16-week marathon plan', toBen: 'share the Marathon Blueprint in TrainingPeaks', keep: 'It is yours to keep: apply it to any start date, and your workouts sync to your watch.', subject: 'Your watch plan is on its way' },
   'run-faster': { label: 'Run Faster watch version', share: 'the Run Faster in 30 Days plan', toBen: 'share the Run Faster plan', keep: 'It is yours to keep: apply it to any start date, and your workouts sync to your watch.', subject: 'Your watch plan is on its way' }
 };
 

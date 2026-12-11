@@ -210,6 +210,25 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="card t-volt bb-up" id="watch" hidden>
+      <div>
+        <span class="mono">A little less thinking on your runs.</span>
+        <h2 class="display">Want the workouts on your running watch?</h2>
+      </div>
+      <div class="bb-up-body">
+        <p>The 16-week marathon plan, shared to your TrainingPeaks account, so every session syncs straight to your running watch.</p>
+        <p>No remembering reps or checking your PDF halfway through a run.</p>
+        <p><b>Just press start and do your thing.</b></p>
+        <p class="bb-small">Works with Garmin, Apple Watch, COROS, Suunto, Polar and Wahoo. A free TrainingPeaks account is all you need.</p>
+        <a class="btn btn-dark" href="#" id="bb-watch" data-track="Upsell Clicked" data-what="Marathon watch version">Add the watch version <span class="ar" aria-hidden="true">→</span></a>
+        <p class="bb-small">Not your thing? No dramas. The PDF is all you need to get started.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 
@@ -220,6 +239,16 @@
 </footer>
 
 <script src="/checkout.js"></script>
+<script>
+// The watch upsell: link and price in checkout.js. Hidden until there is a link.
+(function(){
+  var cfg = (window.BB_CHECKOUT || {})['marathon'] || {}, a = document.getElementById('bb-watch'), card = document.getElementById('watch');
+  if (!a || !card || !cfg.watch) return;
+  a.href = cfg.watch;
+  if (cfg.watchPrice) a.firstChild.nodeValue = 'Add the watch version · ' + cfg.watchPrice + ' ';
+  card.hidden = false;
+})();
+</script>
 <script>var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();</script>
 <script>
 // 5K thank-you: count the sale.

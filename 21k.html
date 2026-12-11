@@ -642,6 +642,7 @@
       </div>
     </div>
     <div class="bb-faq">
+      <details id="pp-watch-q" hidden><summary>Can I get the plan on my watch?</summary><div><p>Yes. After checkout you can add the watch version: the plan shared to your TrainingPeaks account, so every session syncs to your Garmin, Apple Watch, COROS, Suunto, Polar or Wahoo. It’s optional, and the PDF works fine without it.</p></div></details>
       <details><summary>I’ve never run a half. Is this for me?</summary><div><p>Yes. The 12-week plan is built for a first half or a comeback. If 27km a week sounds like a lot, start with the 4-week on-ramp. You need to be able to cover 5km, walk breaks included.</p></div></details>
       <details><summary>My race is sooner than 12 weeks.</summary><div><p>There’s a count-back table in the book. Count the weeks from this Monday to race day and it tells you which plan and which week to start on, right down to under 8 weeks.</p></div></details>
       <details><summary>Do I need a running watch?</summary><div><p>No. Every session has an effort out of 10 and the talk test. When the watch and the talk test disagree, trust the talk test.</p></div></details>
@@ -671,6 +672,12 @@
     </div>
   </div>
 </section>
+
+<script>
+// Show the watch question once checkout.js has a watch link for this plan.
+document.addEventListener('DOMContentLoaded', function(){ var k = { '/5k': '5k', '/10k': '10k', '/21k': '21k', '/marathon': 'marathon' }[location.pathname.replace(/\.html$|\/$/, '')];
+  var c = (window.BB_CHECKOUT || {})[k] || {}, q = document.getElementById('pp-watch-q'); if (q && c.watch) q.hidden = false; });
+</script>
 
 <section id="all">
   <div class="wrap">

@@ -16,10 +16,13 @@ window.BB_CHECKOUT = {
     watch: 'https://buy.stripe.com/8x26oA3WN4Ui9TocwnaZi0O', watchPrice: '$29',
     watchLocal: { 2: { price: 17, link: 'https://buy.stripe.com/9B600cctjgD0ghMbsjaZi0P' }, 3: { price: 12, link: 'https://buy.stripe.com/eVqdR2bpfeuS1mS9kbaZi0Q' } },
     plan: 'https://buy.stripe.com/3cI14gctj4UighMcwnaZi0x', voice: 'https://buy.stripe.com/bJe4gsdxn9ay0iOcwnaZi0y' },
-  // 5K, 10K, 21K and marathon: US$29 since 10 Dec 2026 (were A$19)
-  '5k': { pdf: 'https://buy.stripe.com/5kQ4gs1OFgD0c1w3ZRaZi19', plan: '', voice: '' },
-  '10k': { pdf: 'https://buy.stripe.com/3cIdR278Z72qe9EdAraZi1a', plan: '', voice: '' },
-  '21k': { pdf: 'https://buy.stripe.com/28EdR28d33Qe6HceEvaZi1b', plan: '', voice: '' },
+  // 5K, 10K, 21K and marathon: US$29 since 10 Dec 2026 (were A$19).
+  // watch = the US$29 TrainingPeaks upsell on each thank-you page (11 Dec 2026), a payment
+  // link with metadata product_key = plan_5k_watch, plan_10k_watch, plan_half_watch or
+  // plan_marathon_watch, coming back to /<plan>/watch?paid=1. Empty = the offer is hidden.
+  '5k': { watch: '', watchPrice: '$29', pdf: 'https://buy.stripe.com/5kQ4gs1OFgD0c1w3ZRaZi19', plan: '', voice: '' },
+  '10k': { watch: '', watchPrice: '$29', pdf: 'https://buy.stripe.com/3cIdR278Z72qe9EdAraZi1a', plan: '', voice: '' },
+  '21k': { watch: '', watchPrice: '$29', pdf: 'https://buy.stripe.com/28EdR28d33Qe6HceEvaZi1b', plan: '', voice: '' },
   // The Base Builder Bible at /base-builder (US$19, success URL /base-builder/thanks).
   // pdf = the Stripe link for every buy button. watch = the TrainingPeaks
   // upsell on the thank-you page, watchPrice its label, e.g. 'US$29'.
@@ -33,5 +36,5 @@ window.BB_CHECKOUT = {
   // watch versions and the Ultimate Running Bible. local = price by country tier.
   'bundle': { pdf: 'https://buy.stripe.com/00w7sEfFvaeC4z43ZRaZi13',
     local: { 2: { price: 47, link: 'https://buy.stripe.com/bJeaEQ9h7aeC6HcdAraZi14' }, 3: { price: 32, link: 'https://buy.stripe.com/eVq00c78ZgD0c1w9kbaZi15' } } },
-  'marathon': { pdf: 'https://buy.stripe.com/8x28wI3WN3Qe9To9kbaZi1c', plan: '', voice: '' }
+  'marathon': { watch: '', watchPrice: '$29', pdf: 'https://buy.stripe.com/8x28wI3WN3Qe9To9kbaZi1c', plan: '', voice: '' }
 };

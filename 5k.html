@@ -551,6 +551,7 @@
       </div>
     </div>
     <div class="bb-faq">
+      <details id="pp-watch-q" hidden><summary>Can I get the plan on my watch?</summary><div><p>Yes. After checkout you can add the watch version: the plan shared to your TrainingPeaks account, so every session syncs to your Garmin, Apple Watch, COROS, Suunto, Polar or Wahoo. It’s optional, and the PDF works fine without it.</p></div></details>
       <details><summary>How many days a week do I need to run?</summary><div><p>Four in the first two weeks, five in the build weeks, and a lighter week in the middle.</p></div></details>
       <details><summary>How much faster will I get?</summary><div><p>I’d be talking out of my arse if I gave you a specific number.</p><p>Everyone starts somewhere different. What I can tell you is that six weeks of training for a 5K beats another six weeks of just running one.</p></div></details>
       <details><summary>Do I need a running watch?</summary><div><p>No. A phone timer does the job for the reps.</p></div></details>
@@ -578,6 +579,12 @@
     </div>
   </div>
 </section>
+
+<script>
+// Show the watch question once checkout.js has a watch link for this plan.
+document.addEventListener('DOMContentLoaded', function(){ var k = { '/5k': '5k', '/10k': '10k', '/21k': '21k', '/marathon': 'marathon' }[location.pathname.replace(/\.html$|\/$/, '')];
+  var c = (window.BB_CHECKOUT || {})[k] || {}, q = document.getElementById('pp-watch-q'); if (q && c.watch) q.hidden = false; });
+</script>
 
 <section id="all">
   <div class="wrap">
