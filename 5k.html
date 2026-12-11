@@ -330,6 +330,15 @@
 .pp-fix b{color:var(--volt)}
 .pp-tie{margin-top:var(--gap);padding:28px 34px}
 .pp-tie p{font-size:18.5px;max-width:46em;color:var(--fg)}
+.pp-tie p+p{margin-top:8px}
+.pp-head-ps p+p{margin-top:12px}
+.pp-len{font-family:var(--body);font-weight:500;color:var(--volt)!important}
+.pp-pl{list-style:none;padding:0;margin:18px 28px 0!important;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pp-pl li{background:var(--tile-2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.pp-pl span{font-size:13.5px;color:var(--mute)}
+.pp-pl b{font-family:var(--mono);font-weight:500;font-size:22px;color:var(--fg)}
+.pp-bb-link{margin-top:18px;align-self:flex-start}
+.bb-final p:not(.bb-final-big)+.btn{margin-top:22px}
 .pp-in{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .pp-in li{background:var(--tile-2);border-radius:12px;padding:14px 16px;color:var(--fg);font-size:16.5px}
 .pp-in li b{display:block;font-weight:600}
@@ -595,6 +604,7 @@ document.addEventListener('DOMContentLoaded', function(){ var k = { '/5k': '5k',
       </div>
       <div class="bb-promise-body">
         <p>5K today. 10K by winter. A half you swore you’d never do. The 5K Bible plus Base Builder, 10K, half marathon and marathon, for less than the price of three.</p>
+
         <a class="btn btn-volt" href="/bundle" data-track="Bundle Upsell" data-what="The 5K Bible page">See all five plans <span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>

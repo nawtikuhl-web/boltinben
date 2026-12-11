@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 21K Bible · Boltin Ben</title>
-<meta name="description" content="Your first half marathon, finished proud, not broken. A 12-week plan with an 8-week fast track and a 4-week on-ramp. US$29, with The Ultimate Running Bible free.">
+<meta name="description" content="Your first half marathon, without hating running by the end of it. A 12-week plan with an 8-week fast track and a 4-week on-ramp. US$29, with The Ultimate Running Bible free.">
 <meta property="og:title" content="The 21K Bible · Boltin Ben">
-<meta property="og:description" content="Your first half marathon, finished proud, not broken. A 12-week plan with an 8-week fast track and a 4-week on-ramp. US$29, with The Ultimate Running Bible free.">
+<meta property="og:description" content="Your first half marathon, without hating running by the end of it. A 12-week plan with an 8-week fast track and a 4-week on-ramp. US$29, with The Ultimate Running Bible free.">
 <meta property="og:image" content="https://boltin.io/assets/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -330,6 +330,15 @@
 .pp-fix b{color:var(--volt)}
 .pp-tie{margin-top:var(--gap);padding:28px 34px}
 .pp-tie p{font-size:18.5px;max-width:46em;color:var(--fg)}
+.pp-tie p+p{margin-top:8px}
+.pp-head-ps p+p{margin-top:12px}
+.pp-len{font-family:var(--body);font-weight:500;color:var(--volt)!important}
+.pp-pl{list-style:none;padding:0;margin:18px 28px 0!important;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pp-pl li{background:var(--tile-2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.pp-pl span{font-size:13.5px;color:var(--mute)}
+.pp-pl b{font-family:var(--mono);font-weight:500;font-size:22px;color:var(--fg)}
+.pp-bb-link{margin-top:18px;align-self:flex-start}
+.bb-final p:not(.bb-final-big)+.btn{margin-top:22px}
 .pp-in{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .pp-in li{background:var(--tile-2);border-radius:12px;padding:14px 16px;color:var(--fg);font-size:16.5px}
 .pp-in li b{display:block;font-weight:600}
@@ -372,30 +381,32 @@
   <div class="wrap">
     <div class="photo bb-hero-photo rf-hero-photo">
       <img src="/assets/bb-ph-opera.webp" alt="Ben running past the Sydney Opera House at sunrise" fetchpriority="high">
-      <h1 class="display">Your first half. Finished proud, not <em>broken.</em></h1>
+      <h1 class="display">Your first half marathon. Without hating running by the <em>end of it.</em></h1>
     </div>
     <div class="grid g2 bb-hero-grid">
       <div class="card bb-intro">
-        <p class="lede">You signed up for 21km before checking how far 21km is.</p>
-        <p>Now there’s a date in the diary, a long run that keeps getting longer, and a plan you found online that wants six runs a week and a personality transplant.</p>
-        <p>So you’re winging it. Running every run at the same medium-hard effort and hoping race day is kind.</p>
-        <p class="bb-pull">Your legs can do 21km. Your plan is usually the problem.</p>
-        <p>But imagine crossing the line still running, smiling for the photo and walking down stairs like a normal person on Monday.</p>
-        <p><b>That’s what we’re working towards.</b></p>
+        <p class="lede">I used to think training for a half marathon was pretty simple.</p>
+        <p>Just run a little further every week until you could run 21km.</p>
+        <p class="bb-pull">Turns out, that was a pretty effective strategy for getting injured.</p>
+        <p>What took me far too long to realise was that training for a half marathon isn’t just about how far you can run. It’s about how much running your body can recover from, how you build your weekly mileage and when you give yourself permission to do less.</p>
+        <p>Once I figured that out, running became a completely different sport.</p>
+        <p>I finished my first half marathon in 1:36.</p>
+        <p>More importantly, I actually enjoyed it.</p>
+        <p><b>That’s what I want for you.</b></p>
       </div>
       <div class="bb-side">
         <div class="card bb-pace">
           <span class="mono">My first half marathon</span>
           <div class="pp-136">1:36</div>
-          <p class="bb-pace-cap"><b>On the strategy in this book.</b></p>
-          <p>You don’t need to run that time. You need the same plan, and a start date.</p>
+          <p class="bb-pace-cap"><b>Using the same training principles inside this book.</b></p>
+          <p>You don’t need to run my time. You just need a strategy that works for you.</p>
         </div>
         <div class="card t-volt bb-buy">
           <img class="bb-buy-cover" src="/assets/21k-cover.webp" alt="The 21K Bible cover" width="600" height="1062">
           <div class="bb-buy-body">
           <span class="mono">The 21K Bible</span>
-          <h2 class="display">Finish proud. Not broken.</h2>
-          <p>Three plans. Five runs a week. Zero pace targets.</p>
+          <h2 class="display">21.1km. Let’s get you there.</h2>
+          <p>Three training plans. Five runs a week. Zero prescribed pace targets.</p>
           <a class="btn btn-dark" href="https://buy.stripe.com/28EdR28d33Qe6HceEvaZi1b" data-checkout data-what="hero">Get the 21K Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
           <p class="bb-small">One payment of US<span data-price>$29</span>. <span id="bb-local" hidden></span>Includes The Ultimate Running Bible (worth $19) for free. Both delivered straight to your inbox.</p>
           </div>
@@ -409,10 +420,14 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <span class="mono">From someone I coach</span>
-        <h2 class="display">16 minutes off <em>his half.</em></h2>
+        <span class="mono">A little coaching success story</span>
+        <h2 class="display">How Igor took 16 minutes off his half <em>marathon.</em></h2>
       </div>
-      <p>Igor trains with me from Ubud, where none of the routes are flat. His first half marathon was 1:58:57. His second was 1:42:30.</p>
+      <div class="pp-head-ps">
+        <p>Igor trains with me from Ubud, which, if you’ve ever been to Bali, you’ll know isn’t exactly blessed with flat running routes.</p>
+        <p>We focused on building his aerobic fitness, managing his effort and giving his training a bit more structure.</p>
+        <p>His first half marathon was 1:58:57.<br><b>His second? 1:42:30.</b></p>
+      </div>
     </div>
     <div class="grid proof">
       <div class="photo proof-photo">
@@ -427,12 +442,16 @@
       </figure>
     </div>
     <div class="grid proof-stats">
-      <div class="card stat t-volt"><div class="stat-top"><span>Half marathon</span></div><div class="num">1:42:30</div><p>Down from 1:58:57</p></div>
-      <div class="card stat"><div class="stat-top"><span>Faster</span></div><div class="num">16<small>min</small></div><p>About 14% quicker</p></div>
-      <div class="card stat"><div class="stat-top"><span>Race pace</span></div><div class="num">4:50<small>/km</small></div><p>Was 5:38 /km. In miles, 7:47 from 9:04.</p></div>
-      <div class="card stat"><div class="stat-top"><span>Ubud MelancaRun 11K</span></div><div class="num">1st</div><p>Run as an easy day, mid marathon block</p></div>
+      <div class="card stat t-volt"><div class="stat-top"><span>Half marathon finish</span></div><div class="num">1:42:30</div><p>Down from 1:58:57</p></div>
+      <div class="card stat"><div class="stat-top"><span>Improvement</span></div><div class="num">16<small>min</small></div><p>About 14% quicker</p></div>
+      <div class="card stat"><div class="stat-top"><span>Average pace</span></div><div class="num">4:50<small>/km</small></div><p>Previously 5:38 /km</p></div>
+      <div class="card stat"><div class="stat-top"><span>Ubud MelancaRun 11K</span></div><div class="num">1st</div><p>Completed as an easy run during his marathon training block</p></div>
     </div>
-    <div class="card pp-tie"><p>Igor gets me one on one, so his weeks are written for him. The rules underneath are the same ones in this book: easy runs stay easy, one thing changes at a time, and the down weeks are not optional.</p></div>
+    <div class="card pp-tie">
+      <p>Igor works with me one-on-one, so his training is personalised.</p>
+      <p>But the principles I coach him with are the same ones I’ve built this book around.</p>
+      <p><b>They’re not particularly complicated. They just work when you give them time.</b></p>
+    </div>
   </div>
 </section>
 
@@ -443,16 +462,17 @@
         <img src="/assets/ben-portrait.webp" alt="Portrait of Ben, arms crossed" loading="lazy" width="675" height="921">
       </div>
       <div class="card coach-card bb-story">
-        <h2 class="display">I’m not gifted. I’m <em>consistent.</em></h2>
-        <p>My original running plan went something like this:</p>
-        <ol class="bb-loop"><li>Sign up for an event.</li><li>Run a little further every time I went out.</li><li>Hate every second of it.</li><li>Injure myself.</li><li>Repeat.</li></ol>
-        <p>I thought eventually I’d get fit enough for running to stop feeling horrible.</p>
-        <p>The problem was that I was constantly testing my fitness rather than giving my body a chance to build it.</p>
-        <p>So I slowed down. I kept easy runs easy, changed one thing at a time and took the down weeks.</p>
-        <p class="bb-pull">That strategy got me round my first half marathon in 1:36.</p>
-        <p>No talent. No fancy watch. This book is how I train, and how I’d coach you if we had a coffee first.</p>
-        <p class="bb-pull bb-pull-volt">It never asks you to hit a pace. It asks you to hit an effort.</p>
-        <p><b>Walk breaks count. Treadmill counts. Slow counts.</b></p>
+        <h2 class="display">I wasn’t naturally good at <em>running.</em></h2>
+        <p>My original approach to training went something like this:</p>
+        <ol class="bb-loop"><li>Sign up for an event.</li><li>Run as far as physically possible.</li><li>Question why anyone enjoys this sport.</li><li>Injure myself.</li><li>Develop selective amnesia and repeat.</li></ol>
+        <p>I genuinely thought running was supposed to feel horrible until you got fit enough for it not to.</p>
+        <p>So every time I went out, I’d try to prove to myself that I was getting fitter.</p>
+        <p class="bb-pull">The irony was that I was constantly testing my fitness instead of training it.</p>
+        <p>Once I started running my easy runs properly, building my weekly mileage gradually and following a periodised training plan, things started clicking.</p>
+        <p>I could run further. My easy pace got faster. And I stopped feeling like every run was a personal battle for survival.</p>
+        <p class="bb-pull bb-pull-volt">That’s the approach I’ve put into the 21K Bible.</p>
+        <p>You’ll train by effort, not by someone else’s idea of what your pace should be.</p>
+        <p><b>Walk breaks count. Treadmills count. Slow runs absolutely count.</b></p>
       </div>
     </div>
   </div>
@@ -462,14 +482,13 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 class="display">Why most first halves go <em>sideways.</em></h2>
+        <h2 class="display">Three things I wish I’d known before training for my first <em>half.</em></h2>
       </div>
-      <p>A half marathon is long enough to punish a bad plan and short enough that people think they don’t need one. Three mistakes do most of the damage.</p>
     </div>
     <div class="grid g3">
-      <div class="card feat"><span class="mono">Mistake 1</span><h3>Every run is a medium-hard run.</h3><p>Easy days get run too fast, so the hard days can’t be hard. You end up tired all the time and no fitter.</p><p class="pp-fix"><b>The fix:</b> easy runs are actually easy. Every session tells you the effort out of 10, plus the talk test.</p></div>
-      <div class="card feat"><span class="mono">Mistake 2</span><h3>Distance and speed go up at once.</h3><p>More kays and faster kays in the same week is how shins file complaints.</p><p class="pp-fix"><b>The fix:</b> one thing changes at a time. Either the distance goes up or the effort does. Never both.</p></div>
-      <div class="card feat"><span class="mono">Mistake 3</span><h3>No down weeks.</h3><p>You get fitter recovering from the run, not during it. Plans that only climb are the ones people quit in week 7.</p><p class="pp-fix"><b>The fix:</b> three weeks up, one week back. Built in, so you never have to decide.</p></div>
+      <div class="card feat"><span class="mono">01.</span><h3>Your long run isn’t your entire training plan.</h3><p>It’s easy to become obsessed with getting your Sunday run a little further every week.</p><p>But the shorter runs you do throughout the week contribute to your aerobic fitness and help your body adapt to running longer distances.</p><p class="pp-fix"><b>We build your weekly mileage, not just your long run.</b></p></div>
+      <div class="card feat"><span class="mono">02.</span><h3>Not every run needs to feel like a workout.</h3><p>One of the biggest mistakes I see runners make is running their easy days too hard.</p><p>They spend every session somewhere between comfortable and miserable, accumulating fatigue without getting the most out of their training.</p><p>Every session in this plan comes with an effort rating out of 10 and a talk test, so you know exactly how it should feel.</p><p class="pp-fix"><b>Easy runs have a purpose. Let them do their job.</b></p></div>
+      <div class="card feat"><span class="mono">03.</span><h3>Doing less is sometimes how you get better.</h3><p>Your body needs time to adapt to the training you’re putting it through.</p><p>That’s why I use periodisation, alternating periods of increasing training load with planned recovery weeks. Generally, three weeks of building, followed by a lighter week.</p><p>Feeling good during a recovery week doesn’t mean the plan is too easy.</p><p class="pp-fix"><b>It means you’re recovering. Congratulations, it’s working.</b></p></div>
     </div>
   </div>
 </section>
@@ -478,45 +497,48 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 class="display">Start where you are. Not where your ego thinks <em>you are.</em></h2>
+        <h2 class="display">Start where you are. Not where your Strava ego wants <em>you to be.</em></h2>
       </div>
-      <p>There are three plans inside the book. Every one of them gets you to 21.1km. The difference is the runway, and how much running you’ve got in the bank on day one.</p>
+      <div class="pp-head-ps">
+        <p>Everyone comes into half marathon training with a different amount of running experience.</p>
+        <p>So rather than giving you one generic plan and hoping for the best, I’ve included three starting options.</p>
+      </div>
     </div>
     <div class="grid g3">
       <div class="card bb-plan">
         <div class="photo bb-plan-ph"><img src="/assets/bb-ph-zero.webp" alt="Ben looking out over a town from a hilltop" loading="lazy"><span class="bb-plan-no">01.</span></div>
         <h3>The on-ramp</h3>
-        <p>Four weeks</p>
-        <div><span class="mono">Right now</span><p>You can cover 5km, walk breaks included.</p></div>
-        <div><span class="mono">Where you start</span><p>14km a week and a 5km long run.</p></div>
-        <div><span class="mono">Where it leaves you</span><p>23km a week, an 8km long run and ready for the 12-week plan.</p></div>
-        <p class="bb-plan-foot pp-end">Every run easy. Embarrassingly easy is the point.</p>
+        <p class="pp-len">4 weeks</p>
+        <p>For runners who can cover 5km, even if that includes a few walk breaks.</p>
+        <ul class="pp-pl"><li><span>Starting weekly mileage</span><b>14km</b></li><li><span>Starting long run</span><b>5km</b></li><li><span>Finishing weekly mileage</span><b>23km</b></li><li><span>Finishing long run</span><b>8km</b></li></ul>
+        <p>Four weeks of easy aerobic training to get you ready for the 12-week half marathon plan.</p>
+        <p class="pp-end">Think of it as giving your legs a little advance notice of what you’ve signed them up for.</p>
       </div>
       <div class="card bb-plan">
         <div class="photo bb-plan-ph"><img src="/assets/bb-ph-going.webp" alt="Ben running along a bridge in pink morning fog" loading="lazy"><span class="bb-plan-no">02.</span></div>
         <h3>The 12-week plan</h3>
-        <p>Twelve weeks</p>
-        <div><span class="mono">Right now</span><p>You run three or four times a week, around 20 to 25km.</p></div>
-        <div><span class="mono">Where you start</span><p>27km a week and an 8km long run.</p></div>
-        <div><span class="mono">Where it peaks</span><p>47km a week and a 20km long run, then a taper.</p></div>
-        <p class="bb-plan-foot pp-end">For your first half, or coming back after time off.</p>
+        <p class="pp-len">12 weeks</p>
+        <p>For runners already running three or four times a week and covering around 20 to 25km.</p>
+        <ul class="pp-pl"><li><span>Starting weekly mileage</span><b>27km</b></li><li><span>Starting long run</span><b>8km</b></li><li><span>Peak weekly mileage</span><b>47km</b></li><li><span>Peak long run</span><b>20km</b></li></ul>
+        <p>This is the plan I’d recommend to most people preparing for their first half marathon who already have a running base.</p>
+        <p class="pp-end">Plenty of time to build your aerobic fitness, endurance and confidence before race day.</p>
       </div>
       <div class="card bb-plan">
         <div class="photo bb-plan-ph"><img src="/assets/bb-ph-engine.webp" alt="Ben running along a city walkway" loading="lazy"><span class="bb-plan-no">03.</span></div>
-        <h3>The 8-week fast track</h3>
-        <p>Eight weeks</p>
-        <div><span class="mono">Right now</span><p>You run four times a week, around 25 to 30km.</p></div>
-        <div><span class="mono">Where you start</span><p>31km a week and a 10km long run.</p></div>
-        <div><span class="mono">Where it peaks</span><p>46km a week and an 18km long run.</p></div>
-        <p class="bb-plan-foot pp-end">You’ve got a base. You just left it late.</p>
+        <h3>The fast track</h3>
+        <p class="pp-len">8 weeks</p>
+        <p>For runners already running four times a week and covering around 25 to 30km.</p>
+        <ul class="pp-pl"><li><span>Starting weekly mileage</span><b>31km</b></li><li><span>Starting long run</span><b>10km</b></li><li><span>Peak weekly mileage</span><b>46km</b></li><li><span>Peak long run</span><b>18km</b></li></ul>
+        <p>You’ve already done some of the groundwork. You just need a little direction and a race-specific training block.</p>
+        <p class="pp-end">Possibly also a calendar.</p>
       </div>
     </div>
     <div class="card t-volt bb-all">
       <div>
-        <h3>All three plans are included.</h3>
-        <p>Count the weeks to race day and the count-back table tells you which plan, and which week, to start on.</p>
+        <h3>All three options are included.</h3>
+        <p>I’ve also included a count-back table to help you work out where to start based on your race date and current running fitness.</p>
       </div>
-      <p class="bb-all-aside">Stuck between two? Pick the easier one. Your ego will get over it.</p>
+      <p class="bb-all-aside">If you’re between two options, I’d generally favour the more gradual build.</p>
     </div>
   </div>
 </section>
@@ -525,9 +547,12 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 class="display">Twelve weeks. Here’s how we’ll <em>get there.</em></h2>
+        <h2 class="display">What 12 weeks of half marathon training actually looks <em>like.</em></h2>
       </div>
-      <p>A build you can see before you start. These are the weekly kilometres in the 12-week plan.</p>
+      <div class="pp-head-ps">
+        <p>There’s a method to the madness.</p>
+        <p>Rather than just throwing increasingly ridiculous distances at you every Sunday, we’ll work through four training phases.</p>
+      </div>
     </div>
     <div class="card pp-km">
       <span class="mono">Kilometres each week</span>
@@ -536,10 +561,10 @@
       <div class="pp-key"><span>Build</span><span class="lt">Recovery</span><span class="rc">Race week</span></div>
     </div>
     <div class="grid bb-phases" style="margin-top:var(--gap)">
-      <div class="card feat"><span class="mono">Weeks 1–3 · Base</span><h3>Get into the groove.</h3><p>Long run goes 8, 10, 12km. Build consistency and don’t stress pace.</p><p>Week 4 backs off to let it sink in.</p></div>
-      <div class="card feat"><span class="mono">Weeks 5–7 · Engine room</span><h3>This is where it’s built.</h3><p>Long run goes 14, 16, 18km. Weekly volume climbs from 36 to 44km.</p><p><b>Week 8 backs off again. Feeling good is not an invitation to do more.</b></p></div>
-      <div class="card feat"><span class="mono">Weeks 9–10 · Peak</span><h3>The big ones.</h3><p>An 18km long run, then 20km. 47km in your biggest week.</p><p>You won’t run 21 in training. You don’t need to.</p></div>
-      <div class="card feat t-volt"><span class="mono">Weeks 11–12 · Taper</span><h3>Turn up fresh.</h3><p>Volume drops so your legs turn up. A 12km long run, then race week.</p><p>Race-day adrenaline covers the last kilometre.</p></div>
+      <div class="card feat"><span class="mono">Weeks 1–4</span><h3>Build your base.</h3><p>Long runs: 8km, 10km, 12km, followed by a recovery week.</p><p>We’ll focus on getting comfortable with your weekly routine, building aerobic fitness and helping your body adapt to the mileage.</p><p><b>There’s absolutely no need to impress anyone at this point.</b></p></div>
+      <div class="card feat"><span class="mono">Weeks 5–8</span><h3>Build the engine.</h3><p>Long runs build to 14km, 16km and 18km.</p><p>Your weekly mileage increases, your endurance develops and those longer runs should gradually start feeling more familiar.</p><p><b>Week eight is another recovery week.</b></p></div>
+      <div class="card feat"><span class="mono">Weeks 9–10</span><h3>Peak.</h3><p>An 18km long run, followed by 20km. Your biggest training week is 47km.</p><p>By this point, you’ve accumulated a lot more than just a couple of long runs. You’ve got weeks of consistent training behind you.</p><p><b>That’s what prepares you for the distance.</b></p></div>
+      <div class="card feat t-volt"><span class="mono">Weeks 11–12</span><h3>Taper.</h3><p>Now we deliberately reduce your training volume so you can turn up on race day with fresher legs.</p><p>Yes, you’ll probably feel like you should be doing more. No, you don’t need to.</p><p><b>The fitness has been built. Now we give your body the opportunity to use it.</b></p></div>
     </div>
   </div>
 </section>
@@ -548,27 +573,33 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 class="display">What’s inside the <em>Bible?</em></h2>
+        <h2 class="display">What’s inside the 21K <em>Bible?</em></h2>
       </div>
-      <p>112 pages, phone-shaped, so it reads like an app at 5:45am.</p>
+      <p>112 pages designed to be read on your phone, because nobody wants to decipher a complicated spreadsheet at 5:45 in the morning.</p>
     </div>
     <div class="grid g2">
       <div class="bb-pages pp-pages" aria-label="Pages from the book" style="margin-bottom:0">
-        <img src="/assets/21k-cover.webp" alt="The cover of The 21K Bible" loading="lazy" width="600" height="1062">
-        <img src="/assets/21k-p-week1.webp" alt="Week 1 of the 12-week plan, with a rest day and a fast reps session" loading="lazy" width="560" height="1015">
-        <img src="/assets/21k-p-build.webp" alt="The 12-week build: weekly kilometres and long runs, phase by phase" loading="lazy" width="560" height="1012">
+        <img src="/assets/21k-cover.webp" alt="The 21K Bible cover" loading="lazy" width="600" height="1062">
+        <img src="/assets/21k-p-week1.webp" alt="Preview of week one" loading="lazy" width="560" height="1015">
+        <img src="/assets/21k-p-build.webp" alt="Preview of the 12-week build" loading="lazy" width="560" height="1012">
       </div>
       <div class="card bb-text" style="padding:28px">
         <ul class="pp-in">
-          <li><b>Every session, every week.</b><span>One session per card, with the effort graph, the distance and one line on why you’re doing it.</span></li>
-          <li><b>Run types, zones and pace.</b><span>8 run types and 5 zones, with a feels-like for each.</span></li>
-          <li><b>Fuel, recovery and race day.</b><span>What to eat, the niggle rule and a kilometre-by-kilometre race plan.</span></li>
-          <li><b>The count-back table.</b><span>Exactly which week to start on, whatever your race date.</span></li>
-          <li><b>The head stuff.</b><span>For the runs your brain tries to cancel.</span></li>
+          <li><b>Every training session.</b><span>What to run, how far, how hard and why you’re doing it.</span></li>
+          <li><b>Three training options.</b><span>Choose the right starting point for your current fitness.</span></li>
+          <li><b>Effort-based training.</b><span>Eight run types, five training zones and practical ways to judge your effort.</span></li>
+          <li><b>Running nutrition.</b><span>How to fuel your longer runs and prepare for race day.</span></li>
+          <li><b>Recovery and niggles.</b><span>When to push through ordinary discomfort and when to back off.</span></li>
+          <li><b>Race-day strategy.</b><span>How to approach your half marathon, kilometre by kilometre.</span></li>
+          <li><b>The count-back table.</b><span>Work out where to begin based on your race date.</span></li>
+          <li><b>The mental stuff.</b><span>Because sometimes your brain wants to call an Uber before your legs have even warmed up.</span></li>
         </ul>
       </div>
     </div>
-    <p class="fine bb-fine">No guessing what Tuesday is for. No winging the long run. Just open the book and know what you’re doing.</p>
+    <div class="card pp-tie">
+      <p>I don’t just want you to follow a running plan.</p>
+      <p><b>I want you to understand why you’re doing each session, so you can become a better runner long after you’ve finished it.</b></p>
+    </div>
   </div>
 </section>
 
@@ -576,14 +607,15 @@
   <div class="wrap">
     <div class="card bb-bonus">
       <div>
-        <span class="mono">A little extra for your running education.</span>
-        <h2 class="display">Free: The Ultimate Running <em>Bible</em></h2>
-        <p class="bb-bonus-price">Normally <s>$19</s>. Yours free with the 21K Bible.</p>
+        <span class="mono">A little extra running education.</span>
+        <h2 class="display">The Ultimate Running Bible. On <em>me.</em></h2>
+        <p class="bb-bonus-price">Normally <s>$19</s>. Included free with the 21K Bible.</p>
       </div>
       <div class="bb-bonus-body">
-        <p>The guide I wish someone had handed me when I started running.</p>
-        <p>Because there’s only so much you should have to learn through personal suffering and questionable Google searches.</p>
-        <a class="btn btn-volt" href="https://buy.stripe.com/28EdR28d33Qe6HceEvaZi1b" data-checkout data-what="bonus">Get both · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
+        <p>This is the guide I wish someone had given me when I first started running.</p>
+        <p>All the running fundamentals that nobody really explains, and that most of us end up learning through a combination of questionable Google searches and personal suffering.</p>
+        <p>Because knowing how to train is arguably more valuable than simply being told what to run.</p>
+        <a class="btn btn-volt" href="https://buy.stripe.com/28EdR28d33Qe6HceEvaZi1b" data-checkout data-what="bonus">Get both Bibles · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -593,23 +625,25 @@
   <div class="wrap">
     <div class="grid g2">
       <div class="photo bb-over">
-        <img src="/assets/bb-ph-steps.webp" alt="Ben sitting on some steps after a run" loading="lazy">
+        <img src="/assets/bb-ph-steps.webp" alt="Ben sitting on steps after a run" loading="lazy">
         <div>
-          <h2 class="display">You don’t need to feel <em>ready.</em></h2>
+          <h2 class="display">You don’t have to be particularly good at <em>running.</em></h2>
           <p class="lede">I made this for everyday runners.</p>
         </div>
       </div>
       <div class="card list-card bb-list">
         <ul class="ticks">
-          <li>The ones who signed up after two drinks and a group chat.</li>
-          <li>The overthinkers who’ve read nine plans and started none.</li>
-          <li>The ones coming back after time off, annoyed their legs haven’t remembered.</li>
-          <li>The ones who’ve done a 10K and want to know if there’s a half in them.</li>
-          <li>And the ones who just want to finish without it being a medical event.</li>
+          <li>The ones who signed up for a half marathon after two drinks and an enthusiastic group chat.</li>
+          <li>The ones who can run 5km but genuinely cannot comprehend doing that another three times.</li>
+          <li>The ones coming back after time off, wondering where the hell their fitness went.</li>
+          <li>The ones chasing a personal best but have never really followed a structured training block.</li>
+          <li>And the ones who simply want to cross the finish line feeling proud of themselves.</li>
         </ul>
-        <p class="bb-after">You don’t need a fancy watch. Every session has an effort out of 10 and the talk test.</p>
-        <p>If you can chat, you’re easy. If you’re breathing like you’re inflating a lilo, you’re not.</p>
-        <p class="bb-note">You need to be able to cover 5km, walk breaks included. Not there yet? Start with <a href="/base-builder">The Base Builder Bible</a>. This isn’t personalised coaching either. It’s the plan I’d hand you first.</p>
+        <p class="bb-after">You don’t need a fancy running watch, a particular pace or a wardrobe full of carbon-plated shoes.</p>
+        <p>Every session uses an effort rating out of 10 and the talk test.</p>
+        <p>If you can comfortably hold a conversation, you’re probably running easy. If you’re breathing like you’re trying to inflate a jumping castle, probably not.</p>
+        <p class="bb-note">You do need to be able to cover 5km, with walk breaks if needed. Not quite there yet? Spend a little more time building your running base before jumping into half marathon training.</p>
+        <a class="btn btn-ghost pp-bb-link" href="/base-builder" data-track="Cross Sell" data-what="21K page to Base Builder">Explore the Base Builder Bible <span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -621,13 +655,14 @@
     <div class="photo bb-ph"><img src="/assets/bb-ph-park.webp" alt="Ben running across a park at golden hour" loading="lazy"></div>
     <div class="card t-mint bb-promise">
       <div>
-        <h2 class="display">Run the first two weeks.</h2>
+        <h2 class="display">Give me two weeks.</h2>
         <p class="bb-promise-sub">If it’s not for you, it’s on me.</p>
       </div>
       <div class="bb-promise-body">
         <p>Follow the plan for two weeks.</p>
-        <p>If it isn’t the clearest half marathon plan you’ve ever opened, email hello@sparkies.app and I’ll refund you. No form, no questions, keep the PDF.</p>
-        <p>I’d rather you gave it a proper go than spent another fortnight comparing plans.</p>
+        <p>If it isn’t the clearest half marathon training plan you’ve ever opened, email me at hello@sparkies.app and I’ll refund you.</p>
+        <p>No forms. No awkward questions. You can even keep the PDF.</p>
+        <p>I’d much rather you gave structured training a go than spent another fortnight wondering which running plan to follow.</p>
       </div>
     </div>
     </div>
@@ -643,15 +678,16 @@
     </div>
     <div class="bb-faq">
       <details id="pp-watch-q" hidden><summary>Can I get the plan on my watch?</summary><div><p>Yes. After checkout you can add the watch version: the plan shared to your TrainingPeaks account, so every session syncs to your Garmin, Apple Watch, COROS, Suunto, Polar or Wahoo. It’s optional, and the PDF works fine without it.</p></div></details>
-      <details><summary>I’ve never run a half. Is this for me?</summary><div><p>Yes. The 12-week plan is built for a first half or a comeback. If 27km a week sounds like a lot, start with the 4-week on-ramp. You need to be able to cover 5km, walk breaks included.</p></div></details>
-      <details><summary>My race is sooner than 12 weeks.</summary><div><p>There’s a count-back table in the book. Count the weeks from this Monday to race day and it tells you which plan and which week to start on, right down to under 8 weeks.</p></div></details>
-      <details><summary>Do I need a running watch?</summary><div><p>No. Every session has an effort out of 10 and the talk test. When the watch and the talk test disagree, trust the talk test.</p></div></details>
-      <details><summary>How many days a week is it?</summary><div><p>Five runs, with Monday off and Friday a rest or an optional easy jog. The long run lives on Sunday. Racing a different day? Slide the week so the long run lands on race day.</p></div></details>
-      <details><summary>Why doesn’t the long run go to 21km?</summary><div><p>It doesn’t need to. 18 to 20km in training, plus a taper, plus race-day adrenaline gets you there. Save the full distance for the day it counts.</p></div></details>
-      <details><summary>How fast will I finish?</summary><div><p>I’d be talking out of my arse if I gave you a number.</p><p>The plan never asks you to hit a pace. It asks you to hit an effort, and it gets you to the line with the distance in your legs.</p></div></details>
-      <details><summary>What format is it?</summary><div><p>A 112-page PDF with phone-shaped pages, so it reads like an app. Open it on your phone, tablet or laptop. Print the week if you’re a fridge person.</p><p>It lands in your inbox with The Ultimate Running Bible. No subscriptions. No ongoing fees.</p></div></details>
-      <details><summary>What if I miss a run?</summary><div><p>Skip it and carry on. Don’t stack it onto the next day. There’s no catching up or punishment running.</p></div></details>
-      <details><summary>Is it safe for me?</summary><div><p>It’s general training guidance, not medical advice. If you’re new to exercise, coming back from injury or managing a health condition, check in with your doctor before you start.</p></div></details>
+      <details><summary>I’ve never run a half marathon. Is this for me?</summary><div><p>Absolutely. That’s exactly why I’ve included the four-week on-ramp and the 12-week plan. Your starting point depends on how much running you’re currently doing.</p></div></details>
+      <details><summary>My race is sooner than 12 weeks away.</summary><div><p>The eight-week fast track is included for runners who already have an established running base. The count-back table will help you assess your options. Don’t try to cram missed training into fewer weeks.</p></div></details>
+      <details><summary>Do I need a running watch?</summary><div><p>Nope. Every session is prescribed using distance, perceived effort and the talk test. You don’t need to know your heart rate zones to follow the plan.</p></div></details>
+      <details><summary>How many days a week will I run?</summary><div><p>The half marathon plans are structured around five running days a week, with recovery days built in.</p></div></details>
+      <details><summary>Why don’t I run the full 21.1km in training?</summary><div><p>Because your long run isn’t the only thing preparing you for race day. All those shorter runs and accumulated weeks of training contribute to your endurance. You don’t need to rehearse the entire race.</p></div></details>
+      <details><summary>How fast will I finish?</summary><div><p>That’s going to depend on your current fitness, training history and how your body responds to the plan. I don’t prescribe arbitrary finishing times or pace targets. The goal is to help you get to race day as well prepared as possible.</p></div></details>
+      <details><summary>What format is it?</summary><div><p>A 112-page, mobile-friendly PDF that you can keep forever. Both Bibles are delivered directly to your inbox.</p></div></details>
+      <details><summary>What if I miss a run?</summary><div><p>Life happens. Don’t try to squeeze two sessions into the next day to make up for it. Generally, it’s better to continue with the plan and adjust if you’ve missed a substantial amount of training.</p></div></details>
+      <details><summary>Is this personalised coaching?</summary><div><p>No. It’s a structured training guide built around the same principles I use when coaching runners. It isn’t individually adjusted to your fitness, injury history or medical needs.</p></div></details>
+      <details><summary>Is it safe for me?</summary><div><p>Running always carries some risk of injury. Choose a plan appropriate for your current fitness, respect your recovery and speak to a qualified health professional if you have an injury or health concern.</p></div></details>
     </div>
   </div>
 </section>
@@ -661,14 +697,17 @@
     <div class="card bb-final">
       <img class="bb-final-bg" src="/assets/bb-ph-lamps.webp" alt="" loading="lazy">
       <img class="bb-final-cover" src="/assets/21k-cover.webp" alt="The 21K Bible cover" loading="lazy" width="600" height="1062">
-      <h2 class="display">A plan and a start <em>date.</em></h2>
-      <p>Twelve weeks from now, you could be at the start line hoping your legs have a good day.</p>
-      <p>Or you could be standing there with 20km already in them, knowing exactly how the first five are going to feel.</p>
-      <p>You don’t need to feel ready. You need a plan and a start date.</p>
-      <p class="bb-final-big">The plan is here. The start date is Monday.</p>
+      <h2 class="display">Somewhere in the next few months, you could become a half marathon <em>runner.</em></h2>
+      <p>And I don’t mean just surviving 21.1km.</p>
+      <p>I mean standing at the start line knowing you’ve done the work.</p>
+      <p>Knowing how to pace yourself, when to fuel and how to manage your effort.</p>
+      <p>Crossing the finish line and having one of those little moments where you think:</p>
+      <p class="bb-final-big">Bloody hell. I actually did that.</p>
+      <p>That’s a pretty special feeling.</p>
+      <p>And I’d love for you to experience it.</p>
       <a class="btn btn-volt" href="https://buy.stripe.com/28EdR28d33Qe6HceEvaZi1b" data-checkout data-what="final">Get the 21K Bible · <span data-price>$29</span> <span class="ar" aria-hidden="true">→</span></a>
-      <p class="bb-small">Three plans in one book. 112 pages. Every session written out. The Ultimate Running Bible included free. One payment. Yours forever.</p>
-      <p class="bb-sign">And when you’ve finished, send me your finish photo. I want to see it. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
+      <p class="bb-small">Three training options. 112 pages. Every session written out. The Ultimate Running Bible included free.<br>One payment. Yours forever.</p>
+      <p class="bb-sign">And when you cross that finish line, send me a photo. Seeing everyday runners do things they once thought they couldn’t is one of my favourite parts of being a running coach. <span class="bb-ben">Ben <svg aria-hidden="true"><use href="#i-mark"/></svg></span></p>
     </div>
   </div>
 </section>
@@ -683,12 +722,15 @@ document.addEventListener('DOMContentLoaded', function(){ var k = { '/5k': '5k',
   <div class="wrap">
     <div class="card pp-all">
       <div>
-        <span class="mono">Know you won’t stop at a half?</span>
-        <h2 class="display">Get every plan for <em>$79.</em></h2>
+        <span class="mono">Something tells me you won’t stop at a half.</span>
+        <h2 class="display">Your entire running journey for <em>$79.</em></h2>
       </div>
       <div class="bb-promise-body">
-        <p>Halves are a gateway drug. The 21K Bible plus Base Builder, 5K, 10K and the marathon, for less than the price of three.</p>
-        <a class="btn btn-volt" href="/bundle" data-track="Bundle Upsell" data-what="The 21K Bible page">See all five plans <span class="ar" aria-hidden="true">→</span></a>
+        <p>Running has a funny way of turning a 5km goal into a marathon registration.</p>
+        <p>So if you already suspect that’s where this is going, you can grab all five training Bibles in one bundle.</p>
+        <p><b>Base Builder, 5K, 10K, Half Marathon and Marathon.</b></p>
+
+        <a class="btn btn-volt" href="/bundle" data-track="Bundle Upsell" data-what="The 21K Bible page">Explore all five training plans <span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
