@@ -1,6 +1,9 @@
 // netlify/functions/onboarding.js
 // POST /api/onboarding: the 1:1 coaching onboarding form at /1on1/onboarding.
 //   1. Saves the answers to the Supabase table coaching_onboarding (status "new").
+//      The questions added 13 Dec 2026 (numbers, cycle, fuelling, devices) have
+//      their own columns; until that migration has run they are saved inside
+//      "extra" so nothing is lost.
 //   2. Emails Ben a summary: "Onboarding: {name} ({start})".
 //   3. Emails the client a short confirmation from Ben.
 // The submission counts as received if it was saved or Ben was emailed, so a
@@ -57,22 +60,53 @@ function toRow(i) {
   };
 }
 
+// The questions added 13 Dec 2026. Kept apart from toRow so a database that
+// has not had the new columns added yet can still take the rest.
+function toMore(i) {
+  const cycle = oneOf(i.cycle_tracking, ['yes', 'no', 'n/a']);
+  const on = cycle === 'yes';
+  const steps = num(i.avg_steps, 0, 100000), rhr = num(i.resting_hr, 25, 120), len = num(i.cycle_length, 15, 60);
+  return {
+    struggle: text(i.struggle, 2000), week_breakdown: text(i.week_breakdown, 3000), strength_program: text(i.strength_program, 2000),
+    avg_steps: steps === null ? null : Math.round(steps), resting_hr: rhr === null ? null : Math.round(rhr), avg_hrv: num(i.avg_hrv, 5, 300),
+    cycle_tracking: cycle,
+    cycle_last_period: on && /^\d{4}-\d{2}-\d{2}$/.test(String(i.cycle_last_period || '')) ? i.cycle_last_period : null,
+    cycle_length: on && len !== null ? Math.round(len) : null, cycle_notes: on ? text(i.cycle_notes, 2000) : null,
+    food_log: text(i.food_log, 4000), run_fuel: text(i.run_fuel, 2000),
+    hr_monitor: oneOf(i.hr_monitor, ['none', 'chest strap', 'arm band']), other_devices: text(i.other_devices, 200)
+  };
+}
+const MORE_LABELS = {
+  struggle: 'Struggling with', week_breakdown: 'Week, day by day', strength_program: 'Strength training',
+  avg_steps: 'Average daily steps', resting_hr: 'Resting heart rate', avg_hrv: 'Average HRV (ms)',
+  cycle_tracking: 'Plan around cycle', cycle_last_period: 'First day of last period', cycle_length: 'Cycle length (days)', cycle_notes: 'Cycle notes',
+  food_log: 'Eating across a week', run_fuel: 'Before and during runs', hr_monitor: 'Heart rate monitor', other_devices: 'Other devices'
+};
+// The new answers as plain text, for "extra" when their columns are not there.
+function moreAsText(mo) {
+  return Object.keys(MORE_LABELS).filter(k => mo[k] !== null && mo[k] !== '').map(k => MORE_LABELS[k] + ': ' + mo[k]).join('\n');
+}
+
 function startLabel(r) {
   if (r.start_when === 'later') return 'held spot' + (r.start_month ? ': ' + r.start_month : '');
   return 'start now';
 }
 
 // The summary for Ben, section by section, skipping anything left blank.
-function summary(r) {
+function summary(r, mo) {
+  const L = k => [MORE_LABELS[k], mo[k]];
   const other = Object.keys(r.other_training).map(k => k + ' ' + r.other_training[k] + ' a week').join(', ');
   return [
     ['About', [['Name', r.name], ['Email', r.email], ['Instagram', r.instagram], ['Age', r.age], ['Location', r.location], ['Time zone', r.timezone]]],
     ['Goals', [['Main goal', r.goal], ['Race', r.race_name], ['Race date', r.race_date], ['Goal time', r.goal_time]]],
-    ['Running now', [['Weekly km', r.weekly_km], ['Longest run, last month (km)', r.longest_run_km], ['Easy pace (min/km)', r.easy_pace], ['Recent results', r.recent_results]]],
-    ['Schedule', [['Days', r.run_days.join(', ')], ['Time of day', r.time_of_day], ['Weekday max', r.weekday_max], ['Weekend max', r.weekend_max], ['Notes', r.schedule_notes]]],
+    ['Running now', [['Weekly km', r.weekly_km], ['Longest run, last month (km)', r.longest_run_km], ['Easy pace (min/km)', r.easy_pace], ['Recent results', r.recent_results], L('struggle')]],
+    ['Schedule', [['Days', r.run_days.join(', ')], ['Time of day', r.time_of_day], ['Weekday max', r.weekday_max], ['Weekend max', r.weekend_max], ['Notes', r.schedule_notes], L('week_breakdown')]],
     ['Health', [['Current injuries or niggles', r.injuries_current], ['Past injuries', r.injuries_past], ['Medical', r.medical], ['Fit to train or cleared', r.fit_to_train ? 'Yes' : 'NOT CONFIRMED']]],
-    ['Other training', [['Each week', other || 'None']]],
-    ['Tech', [['Watch', r.watch], ['TrainingPeaks', r.trainingpeaks]]],
+    ['Numbers, last two weeks', [L('avg_steps'), L('resting_hr'), L('avg_hrv')]],
+    ['Cycle', [L('cycle_tracking'), L('cycle_last_period'), L('cycle_length'), L('cycle_notes')]],
+    ['Other training', [['Each week', other || 'None'], L('strength_program')]],
+    ['Fuelling', [L('food_log'), L('run_fuel')]],
+    ['Tech', [['Watch', r.watch], ['TrainingPeaks', r.trainingpeaks], L('hr_monitor'), L('other_devices')]],
     ['Coaching style', [['Feedback', r.feedback_style], ['Check-ins', r.checkin_freq]]],
     ['Start', [['When', startLabel(r)]]],
     ['Anything else', [['', r.extra]]]
@@ -116,7 +150,8 @@ exports.handler = async (event) => {
   if (!r.fit_to_train) return reply(400, { ok: false, error: 'Tick the box to confirm you are fit to train or have medical clearance.' });
 
   const first = r.name.split(/\s+/)[0];
-  const sections = summary(r);
+  const mo = toMore(input);
+  const sections = summary(r, mo);
   const html = '<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111">' +
     '<p style="margin:0 0 14px"><strong>New 1:1 onboarding</strong> from boltin.io/1on1/onboarding. Hit Reply to answer ' + esc(first) + ' directly. It is also in the admin, Coaching tab.</p>' +
     sections.map(([title, rows]) => '<h3 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#666;margin:18px 0 6px">' + esc(title) + '</h3>' +
@@ -126,7 +161,15 @@ exports.handler = async (event) => {
   const plain = 'New 1:1 onboarding\n\n' + sections.map(([title, rows]) => title.toUpperCase() + '\n' + rows.map(([k, v]) => (k ? k + ': ' : '') + v).join('\n')).join('\n\n');
 
   let saved = { ok: false, reason: 'not tried' }, toBen = { ok: false, reason: 'not tried' }, toClient = { ok: false, reason: 'not tried' };
-  try { saved = await save(Object.assign({ status: 'new' }, r)); } catch (e) { saved = { ok: false, reason: e && e.message }; }
+  try {
+    saved = await save(Object.assign({ status: 'new' }, r, mo));
+    if (!saved.ok && process.env.SUPABASE_SERVICE_KEY) {
+      // Most likely the new columns are not in the table yet: keep the answers in "extra".
+      console.error('[onboarding] save with new columns:', saved.reason);
+      const more = moreAsText(mo);
+      saved = await save(Object.assign({ status: 'new' }, r, { extra: [r.extra, more].filter(Boolean).join('\n\n').slice(0, 12000) || null }));
+    }
+  } catch (e) { saved = { ok: false, reason: e && e.message }; }
   try {
     toBen = await resend({ from: FROM_SITE, to: [TO], reply_to: r.email, subject: 'Onboarding: ' + r.name + ' (' + startLabel(r) + ')', html, text: plain });
   } catch (e) { toBen = { ok: false, reason: e && e.message }; }

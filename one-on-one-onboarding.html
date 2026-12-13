@@ -43,10 +43,10 @@
       <span class="mono">1:1 coaching</span>
       <h1 class="display">Welcome to 1:1 coaching <em>with Ben.</em></h1>
       <p class="ob-lede">A few quick questions so I can build your plan around your life.</p>
-      <p class="ob-hint">Ten short screens, about three minutes. Your answers are saved on this phone as you go.</p>
+      <p class="ob-hint">Thirteen short screens, about six minutes. Have your watch app handy for a couple of numbers. Your answers are saved on this phone as you go.</p>
     </section>
     <section class="ob-step" data-step="1" hidden>
-      <span class="mono">Step 1 of 10</span>
+      <span class="mono">Step 1 of 13</span>
       <h2 class="display">About you</h2>
       <p class="ob-lede">So I know who I am writing for.</p>
 
@@ -60,7 +60,7 @@
       <div class="f"><label for="ob-tz">Time zone</label><input id="ob-tz" name="timezone" autocomplete="off" placeholder="e.g. Australia/Sydney" required><p class="ob-hint">Filled in from your phone. Change it if it looks wrong.</p></div>
     </section>
     <section class="ob-step" data-step="2" hidden>
-      <span class="mono">Step 2 of 10</span>
+      <span class="mono">Step 2 of 13</span>
       <h2 class="display">Your goals</h2>
       <p class="ob-lede">What we are building towards.</p>
 
@@ -76,7 +76,7 @@
       </div>
     </section>
     <section class="ob-step" data-step="3" hidden>
-      <span class="mono">Step 3 of 10</span>
+      <span class="mono">Step 3 of 13</span>
       <h2 class="display">Your running now</h2>
       <p class="ob-lede">Where you are starting from. Rough is fine.</p>
 
@@ -86,9 +86,10 @@
       </div>
       <div class="f"><label for="ob-pace">Easy pace, min/km <span class="opt">(optional)</span></label><input id="ob-pace" name="easy_pace" autocomplete="off" placeholder="e.g. 6:30"></div>
       <div class="f"><label for="ob-results">Recent race results <span class="opt">(optional)</span></label><textarea id="ob-results" name="recent_results" placeholder="Race, distance, time. Or none yet."></textarea></div>
+      <div class="f"><label for="ob-struggle">What are you struggling with most right now? <span class="opt">(optional)</span></label><textarea id="ob-struggle" name="struggle" placeholder="e.g. easy runs feel hard, I fade late in races, I can't stay consistent"></textarea></div>
     </section>
     <section class="ob-step" data-step="4" hidden>
-      <span class="mono">Step 4 of 10</span>
+      <span class="mono">Step 4 of 13</span>
       <h2 class="display">Your week</h2>
       <p class="ob-lede">So the plan fits your life, not the other way round.</p>
 
@@ -101,9 +102,10 @@
           <select id="ob-wemax" name="weekend_max" required><option value="">Choose</option><option>45 min</option><option>60 min</option><option>90 min</option><option>2 hours</option><option>2.5 hours or more</option></select></div>
       </div>
       <div class="f"><label for="ob-snotes">Shift work, travel or anything else <span class="opt">(optional)</span></label><textarea id="ob-snotes" name="schedule_notes" placeholder="e.g. rotating shifts, away every second week"></textarea></div>
+      <div class="f"><label for="ob-week">Your week now, day by day <span class="opt">(optional)</span></label><textarea id="ob-week" name="week_breakdown" style="min-height:150px" placeholder="Mon: gym, legs&#10;Tue: easy 6 km&#10;Wed: rest&#10;..."></textarea><p class="ob-hint">Runs, gym, sport, rest days, work and family. Rough is fine.</p></div>
     </section>
     <section class="ob-step" data-step="5" hidden>
-      <span class="mono">Step 5 of 10</span>
+      <span class="mono">Step 5 of 13</span>
       <h2 class="display">Your health</h2>
       <p class="ob-lede">Honest answers keep you running. This stays between us.</p>
 
@@ -113,7 +115,33 @@
       <label class="ob-check"><input type="checkbox" id="ob-fit" name="fit_to_train"><span>I'm fit to train, or I have clearance from a doctor to start a running program.</span></label>
     </section>
     <section class="ob-step" data-step="6" hidden>
-      <span class="mono">Step 6 of 10</span>
+      <span class="mono">Step 6 of 13</span>
+      <h2 class="display">Your numbers</h2>
+      <p class="ob-lede">Your average over the last two weeks, from your watch or phone. Skip any you don't track.</p>
+
+      <div class="f"><label for="ob-steps">Average daily steps <span class="opt">(optional)</span></label><input id="ob-steps" name="avg_steps" type="number" inputmode="numeric" min="0" max="100000" placeholder="e.g. 8500"></div>
+      <div class="ob-row">
+        <div class="f"><label for="ob-rhr">Resting heart rate <span class="opt">(optional)</span></label><input id="ob-rhr" name="resting_hr" type="number" inputmode="numeric" min="25" max="120" placeholder="e.g. 52"></div>
+        <div class="f"><label for="ob-hrv">Average HRV, ms <span class="opt">(optional)</span></label><input id="ob-hrv" name="avg_hrv" type="number" inputmode="decimal" min="5" max="300" step="0.1" placeholder="e.g. 48"></div>
+      </div>
+      <p class="ob-hint">Garmin: Health Stats. Apple: the Health app, under Heart and Activity. Whoop and Oura show all three.</p>
+    </section>
+    <section class="ob-step" data-step="7" hidden>
+      <span class="mono">Step 7 of 13</span>
+      <h2 class="display">Your cycle</h2>
+      <p class="ob-lede">If you have a menstrual cycle, I can plan your lighter weeks around the days you're least primed to push. Your call, and it stays between us.</p>
+
+      <div class="f"><span class="ob-label">Plan around my cycle?</span><div class="ob-chips "><label class="ob-chip"><input type="radio" name="cycle_tracking" value="yes"><span>Yes please</span></label><label class="ob-chip"><input type="radio" name="cycle_tracking" value="no"><span>No thanks</span></label><label class="ob-chip"><input type="radio" name="cycle_tracking" value="n/a"><span>Doesn't apply to me</span></label></div></div>
+      <div id="ob-cycle-wrap" hidden>
+        <div class="ob-row">
+          <div class="f"><label for="ob-cdate">First day of your last period <span class="opt">(optional)</span></label><input id="ob-cdate" name="cycle_last_period" type="date"></div>
+          <div class="f"><label for="ob-clen">Usual cycle length, days <span class="opt">(optional)</span></label><input id="ob-clen" name="cycle_length" type="number" inputmode="numeric" min="15" max="60" placeholder="e.g. 28"></div>
+        </div>
+        <div class="f"><label for="ob-cnotes">Anything that helps me plan <span class="opt">(optional)</span></label><textarea id="ob-cnotes" name="cycle_notes" placeholder="e.g. irregular, on the pill, the days you usually feel flat, postpartum, perimenopause"></textarea></div>
+      </div>
+    </section>
+    <section class="ob-step" data-step="8" hidden>
+      <span class="mono">Step 8 of 13</span>
       <h2 class="display">Other training</h2>
       <p class="ob-lede">Anything else in your week. Leave it at none if not.</p>
       <div class="ob-other"><label for="ob-o-strength">Strength</label>
@@ -124,33 +152,44 @@
         <select id="ob-o-swimming" data-other="swimming"><option value="0">None</option><option value="1">1 a week</option><option value="2">2 a week</option><option value="3">3 a week</option><option value="4">4 a week</option><option value="5">5 a week</option><option value="6">6 a week</option><option value="7">7 a week</option></select></div>
       <div class="ob-other"><label for="ob-o-team-sports">Team sports</label>
         <select id="ob-o-team-sports" data-other="team sports"><option value="0">None</option><option value="1">1 a week</option><option value="2">2 a week</option><option value="3">3 a week</option><option value="4">4 a week</option><option value="5">5 a week</option><option value="6">6 a week</option><option value="7">7 a week</option></select></div>
+      <div class="f"><label for="ob-strength">What does your strength training look like? <span class="opt">(optional)</span></label><textarea id="ob-strength" name="strength_program" placeholder="e.g. 2 full body sessions with a coach, legs on Monday, upper on Thursday"></textarea></div>
     </section>
-    <section class="ob-step" data-step="7" hidden>
-      <span class="mono">Step 7 of 10</span>
+    <section class="ob-step" data-step="9" hidden>
+      <span class="mono">Step 9 of 13</span>
+      <h2 class="display">Your fuelling</h2>
+      <p class="ob-lede">So I can see if you're eating enough to back up the training, carbs most of all. No judgement.</p>
+
+      <div class="f"><label for="ob-food">What you eat across a normal week <span class="opt">(optional)</span></label><textarea id="ob-food" name="food_log" style="min-height:170px" placeholder="A normal day: breakfast, lunch, dinner, snacks.&#10;What changes on long run days or weekends."></textarea><p class="ob-hint">A rough example is plenty. A screenshot of a food log sent to me later works too.</p></div>
+      <div class="f"><label for="ob-runfuel">Before and during your runs <span class="opt">(optional)</span></label><textarea id="ob-runfuel" name="run_fuel" placeholder="e.g. banana before, a gel every 40 min on long runs, nothing on easy runs"></textarea></div>
+    </section>
+    <section class="ob-step" data-step="10" hidden>
+      <span class="mono">Step 10 of 13</span>
       <h2 class="display">Your tech</h2>
       <p class="ob-lede">How your sessions get to you.</p>
 
       <div class="f"><label for="ob-watch">Watch brand and model</label><input id="ob-watch" name="watch" autocomplete="off" placeholder="e.g. Garmin Forerunner 265, or no watch" required></div>
       <div class="f"><span class="ob-label">Happy to connect TrainingPeaks?</span><div class="ob-chips "><label class="ob-chip"><input type="radio" name="trainingpeaks" value="yes"><span>Yes</span></label><label class="ob-chip"><input type="radio" name="trainingpeaks" value="no"><span>No</span></label><label class="ob-chip"><input type="radio" name="trainingpeaks" value="not sure"><span>Not sure</span></label></div><p class="ob-hint">It is free, and it sends every session straight to your watch.</p></div>
+      <div class="f"><span class="ob-label">Heart rate monitor, apart from your watch</span><div class="ob-chips "><label class="ob-chip"><input type="radio" name="hr_monitor" value="None"><span>None</span></label><label class="ob-chip"><input type="radio" name="hr_monitor" value="Chest strap"><span>Chest strap</span></label><label class="ob-chip"><input type="radio" name="hr_monitor" value="Arm band"><span>Arm band</span></label></div></div>
+      <div class="f"><label for="ob-devices">Anything else you track with <span class="opt">(optional)</span></label><input id="ob-devices" name="other_devices" autocomplete="off" placeholder="e.g. Whoop, Oura ring, smart scale, Strava"></div>
     </section>
-    <section class="ob-step" data-step="8" hidden>
-      <span class="mono">Step 8 of 10</span>
+    <section class="ob-step" data-step="11" hidden>
+      <span class="mono">Step 11 of 13</span>
       <h2 class="display">Coaching style</h2>
       <p class="ob-lede">How you like to hear from me.</p>
 
       <div class="f"><span class="ob-label">How do you like feedback?</span><div class="ob-chips "><label class="ob-chip"><input type="radio" name="feedback_style" value="Straight up"><span>Straight up</span></label><label class="ob-chip"><input type="radio" name="feedback_style" value="Encouraging"><span>Encouraging</span></label><label class="ob-chip"><input type="radio" name="feedback_style" value="Data heavy"><span>Data heavy</span></label></div></div>
       <div class="f"><span class="ob-label">How often do you want check-ins?</span><div class="ob-chips "><label class="ob-chip"><input type="radio" name="checkin_freq" value="After key sessions"><span>After key sessions</span></label><label class="ob-chip"><input type="radio" name="checkin_freq" value="A few times a week"><span>A few times a week</span></label><label class="ob-chip"><input type="radio" name="checkin_freq" value="Weekly"><span>Weekly</span></label><label class="ob-chip"><input type="radio" name="checkin_freq" value="Every two weeks"><span>Every two weeks</span></label></div></div>
     </section>
-    <section class="ob-step" data-step="9" hidden>
-      <span class="mono">Step 9 of 10</span>
+    <section class="ob-step" data-step="12" hidden>
+      <span class="mono">Step 12 of 13</span>
       <h2 class="display">When to start</h2>
       <p class="ob-lede">Start now, or hold your spot for later.</p>
 
       <div class="f"><div class="ob-chips "><label class="ob-chip"><input type="radio" name="start_when" value="now"><span>Start now</span></label><label class="ob-chip"><input type="radio" name="start_when" value="later"><span>Hold my spot for later</span></label></div></div>
       <div class="f" id="ob-month-wrap" hidden><label for="ob-month">Which month?</label><select id="ob-month" name="start_month"><option value="">Choose a month</option></select></div>
     </section>
-    <section class="ob-step" data-step="10" hidden>
-      <span class="mono">Step 10 of 10</span>
+    <section class="ob-step" data-step="13" hidden>
+      <span class="mono">Step 13 of 13</span>
       <h2 class="display">Anything else</h2>
       <p class="ob-lede">Last one. Then I will take it from here.</p>
 
@@ -174,7 +213,7 @@
 
 <script>
 (function () {
-  var TOTAL = 10, KEY = 'bb_onboarding_v1', ARROW = ' <span class="ar" aria-hidden="true">&rarr;</span>';
+  var TOTAL = 13, KEY = 'bb_onboarding_v2', ARROW = ' <span class="ar" aria-hidden="true">&rarr;</span>';
   var form = document.getElementById('ob-form'), next = document.getElementById('ob-next'), back = document.getElementById('ob-back');
   var bar = document.getElementById('ob-bar'), msg = document.getElementById('ob-msg');
   var step = 0, started = false;
@@ -227,6 +266,7 @@
   function monthToggle() {
     var later = (form.querySelector('input[name=start_when]:checked') || {}).value === 'later';
     document.getElementById('ob-month-wrap').hidden = !later;
+    document.getElementById('ob-cycle-wrap').hidden = (form.querySelector('input[name=cycle_tracking]:checked') || {}).value !== 'yes';
   }
   form.addEventListener('change', function () { monthToggle(); store(); });
   form.addEventListener('input', store);
@@ -258,9 +298,9 @@
       4: function () { if (!a.run_days.length) return [null, 'Pick at least one day you can run.']; if (!a.time_of_day) return [null, 'Pick a time of day.'];
                       if (!a.weekday_max) return ['ob-wdmax', 'Pick your longest weekday session.']; if (!a.weekend_max) return ['ob-wemax', 'Pick your longest weekend session.']; },
       5: function () { if (!a.fit_to_train) return ['ob-fit', 'Tick the box to confirm you are fit to train or have clearance.']; },
-      7: function () { if (!a.watch.trim()) return ['ob-watch', 'Add your watch, or write no watch.']; if (!a.trainingpeaks) return [null, 'Pick yes, no or not sure for TrainingPeaks.']; },
-      8: function () { if (!a.feedback_style) return [null, 'Pick how you like feedback.']; if (!a.checkin_freq) return [null, 'Pick how often you want check-ins.']; },
-      9: function () { if (!a.start_when) return [null, 'Pick start now or hold your spot.']; if (a.start_when === 'later' && !a.start_month) return ['ob-month', 'Pick the month you want to start.']; }
+      10: function () { if (!a.watch.trim()) return ['ob-watch', 'Add your watch, or write no watch.']; if (!a.trainingpeaks) return [null, 'Pick yes, no or not sure for TrainingPeaks.']; },
+      11: function () { if (!a.feedback_style) return [null, 'Pick how you like feedback.']; if (!a.checkin_freq) return [null, 'Pick how often you want check-ins.']; },
+      12: function () { if (!a.start_when) return [null, 'Pick start now or hold your spot.']; if (a.start_when === 'later' && !a.start_month) return ['ob-month', 'Pick the month you want to start.']; }
     }[n];
     var r = need && need();
     if (r) { say(r[1]); if (r[0]) document.getElementById(r[0]).focus(); return false; }
