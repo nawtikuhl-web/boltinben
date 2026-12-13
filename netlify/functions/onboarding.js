@@ -177,8 +177,9 @@ function numbered(items) {
 }
 
 // Things Ben should see before anything else.
-function flags(r, mo) {
+function flags(r, mo, saved) {
   const f = [];
+  if (saved && !saved.ok) f.push('NOT saved to the database, so it will not show in admin. Reason: ' + String(saved.reason || 'unknown').slice(0, 220));
   if (!r.fit_to_train) f.push('Fit to train is NOT confirmed.');
   if (r.injuries_current) f.push('Has a current injury or niggle.');
   if (r.medical) f.push('Listed something medical.');
@@ -188,9 +189,9 @@ function flags(r, mo) {
 }
 
 // The email to Ben.
-function benEmail(r, mo, sections) {
+function benEmail(r, mo, sections, saved) {
   const first = r.name.split(/\s+/)[0];
-  const fl = flags(r, mo);
+  const fl = flags(r, mo, saved);
   const race = [r.race_name, r.race_date, r.goal_time].filter(Boolean).join(' · ');
   const inner =
     headTile({ eyebrow: 'New 1:1 onboarding', title: r.name, lede: [r.goal, race].filter(Boolean).join('. ') || 'No goal given.',
@@ -265,7 +266,6 @@ exports.handler = async (event) => {
   const first = r.name.split(/\s+/)[0];
   const mo = toMore(input);
   const sections = summary(r, mo);
-  const html = benEmail(r, mo, sections);
   const plain = 'New 1:1 onboarding\n\n' + sections.map(([title, rows]) => title.toUpperCase() + '\n' + rows.map(([k, v]) => (k ? k + ': ' : '') + v).join('\n')).join('\n\n');
 
   let saved = { ok: false, reason: 'not tried' }, toBen = { ok: false, reason: 'not tried' }, toClient = { ok: false, reason: 'not tried' };
@@ -279,7 +279,9 @@ exports.handler = async (event) => {
     }
   } catch (e) { saved = { ok: false, reason: e && e.message }; }
   try {
-    toBen = await resend({ from: FROM_SITE, to: [TO], reply_to: r.email, subject: 'Onboarding: ' + r.name + ' (' + startLabel(r) + ')', html, text: plain });
+    const html = benEmail(r, mo, sections, saved);
+    toBen = await resend({ from: FROM_SITE, to: [TO], reply_to: r.email, subject: 'Onboarding: ' + r.name + ' (' + startLabel(r) + ')', html,
+      text: (saved.ok ? '' : 'NOT SAVED TO THE DATABASE: ' + saved.reason + '\n\n') + plain });
   } catch (e) { toBen = { ok: false, reason: e && e.message }; }
 
   if (!saved.ok) console.error('[onboarding] save:', saved.reason);
