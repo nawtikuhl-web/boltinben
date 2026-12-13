@@ -5,7 +5,8 @@
 //      their own columns; until that migration has run they are saved inside
 //      "extra" so nothing is lost.
 //   2. Emails Ben a summary: "Onboarding: {name} ({start})".
-//   3. Emails the client a short confirmation from Ben.
+//   3. Emails the client what happens next and a copy of their answers.
+// Both emails are in the Boltin Ben brand (13 Dec 2026).
 // The submission counts as received if it was saved or Ben was emailed, so a
 // client is never told to try again when Ben already has their answers.
 //
@@ -113,6 +114,118 @@ function summary(r, mo) {
   ].map(([title, rows]) => [title, rows.filter(([, v]) => v !== null && v !== '' && v !== undefined)]).filter(([, rows]) => rows.length);
 }
 
+// ── the emails, in the Boltin Ben brand: black, Barlow, yellow uppercase
+// headline, tiles with rounded corners. Tables and inline styles only, so
+// they hold up in Gmail, Apple Mail and Outlook. No emoji, no em dashes.
+const SITE = 'https://boltin.io';
+const FONT = "'Barlow','Arial Narrow',Helvetica,Arial,sans-serif";
+const YELLOW = '#F5E215', TILE = '#1e1e1e', TILE2 = '#2b2b2b', MUTE = '#a8a8a8';
+const GAP = '<tr><td height="12" style="font-size:0;line-height:0">&nbsp;</td></tr>';
+
+function button(label, href, dark) {
+  return '<table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="' + (dark ? TILE2 : YELLOW) + '" style="border-radius:8px">' +
+    '<a href="' + esc(href) + '" style="display:block;padding:16px 20px;font-family:' + FONT + ';font-size:17px;font-weight:600;color:' + (dark ? '#ffffff' : '#000000') + ';text-decoration:none">' + esc(label) + ' &rarr;</a></td></tr></table>';
+}
+function shell(preheader, inner, foot) {
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">' +
+    '<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"></head>' +
+    '<body style="margin:0;padding:0;background:#000000;color:#ffffff;font-family:' + FONT + '">' +
+    '<div style="display:none;max-height:0;overflow:hidden">' + esc(preheader) + '</div>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" bgcolor="#000000"><tr><td align="center" style="padding:28px 14px 36px">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px">' +
+    '<tr><td style="padding:0 6px 22px"><img src="' + SITE + '/assets/logo.png" alt="Boltin Ben" width="165" style="display:block;border:0;height:auto"></td></tr>' +
+    inner +
+    '<tr><td style="padding:22px 8px 0"><p style="margin:0;font-family:' + FONT + ';font-size:13.5px;line-height:1.5;color:#777777">' + foot +
+    '<br>Boltin Ben &middot; Sydney &middot; <a href="' + SITE + '" style="color:#777777">boltin.io</a></p></td></tr>' +
+    '</table></td></tr></table></body></html>';
+}
+function headTile(o) {
+  return (o.hero ? '<tr><td><img src="' + SITE + o.hero + '" alt="" width="560" style="display:block;width:100%;height:auto;border:0;border-radius:18px 18px 0 0"></td></tr>' : '') +
+    '<tr><td bgcolor="' + TILE + '" style="padding:28px 26px 26px;border-radius:' + (o.hero ? '0 0 18px 18px' : '18px') + '">' +
+    (o.eyebrow ? '<p style="margin:0 0 10px;font-family:' + FONT + ';font-size:14px;font-weight:500;color:' + MUTE + '">' + esc(o.eyebrow) + '</p>' : '') +
+    '<p style="margin:0 0 14px;font-family:' + FONT + ';font-size:34px;line-height:1.02;font-weight:600;text-transform:uppercase;color:' + YELLOW + '">' + esc(o.title) + '</p>' +
+    '<p style="margin:0;font-family:' + FONT + ';font-size:18px;line-height:1.5;color:#ffffff">' + esc(o.lede) + '</p>' + (o.after || '') + '</td></tr>';
+}
+// Up to four big numbers in a row. Mono is for numbers only.
+function statRow(stats) {
+  const st = stats.filter(x => x[1] !== null && x[1] !== undefined && x[1] !== '').slice(0, 4);
+  if (!st.length) return '';
+  const w = Math.floor(100 / st.length);
+  return '<tr><td><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>' + st.map((x, n) =>
+    '<td width="' + w + '%" valign="top" style="padding:0 ' + (n < st.length - 1 ? '8px' : '0') + ' 0 0"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>' +
+    '<td bgcolor="' + TILE + '" style="padding:16px 14px;border-radius:14px">' +
+    '<p style="margin:0 0 4px;font-family:\'DM Mono\',Menlo,Consolas,monospace;font-size:24px;line-height:1.1;color:#ffffff">' + esc(x[1]) + '</p>' +
+    '<p style="margin:0;font-family:' + FONT + ';font-size:13px;line-height:1.3;color:' + MUTE + '">' + esc(x[0]) + '</p></td></tr></table></td>').join('') +
+    '</tr></table></td></tr>' + GAP;
+}
+// One tile per section of answers.
+function answerTiles(sections) {
+  return sections.map(([title, rows]) =>
+    '<tr><td bgcolor="' + TILE + '" style="padding:22px 24px 14px;border-radius:18px">' +
+    '<p style="margin:0 0 12px;font-family:' + FONT + ';font-size:20px;line-height:1.05;font-weight:600;text-transform:uppercase;color:#ffffff">' + esc(title) + '</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" width="100%">' + rows.map(([k, v]) =>
+      '<tr><td style="padding:0 0 12px">' +
+      (k ? '<p style="margin:0 0 2px;font-family:' + FONT + ';font-size:13.5px;font-weight:500;color:' + MUTE + '">' + esc(k) + '</p>' : '') +
+      '<p style="margin:0;font-family:' + FONT + ';font-size:16.5px;line-height:1.45;color:#ffffff;white-space:pre-wrap">' + esc(v) + '</p></td></tr>').join('') +
+    '</table></td></tr>').join(GAP);
+}
+function numbered(items) {
+  return '<table role="presentation" cellpadding="0" cellspacing="0" width="100%">' + items.map((t, n) =>
+    '<tr><td style="padding:0 0 8px"><table role="presentation" cellpadding="0" cellspacing="0" width="100%" bgcolor="' + TILE2 + '" style="border-radius:12px"><tr>' +
+    '<td width="62" valign="top" style="padding:16px 0 16px 18px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="36" height="36" align="center" bgcolor="' + YELLOW + '" style="border-radius:18px;font-family:\'DM Mono\',Menlo,Consolas,monospace;font-size:16px;color:#000000">' + (n + 1) + '</td></tr></table></td>' +
+    '<td valign="middle" style="padding:16px 18px 16px 0;font-family:' + FONT + ';font-size:16.5px;line-height:1.45;color:#ffffff">' + esc(t) + '</td></tr></table></td></tr>').join('') + '</table>';
+}
+
+// Things Ben should see before anything else.
+function flags(r, mo) {
+  const f = [];
+  if (!r.fit_to_train) f.push('Fit to train is NOT confirmed.');
+  if (r.injuries_current) f.push('Has a current injury or niggle.');
+  if (r.medical) f.push('Listed something medical.');
+  if (mo.cycle_tracking === 'yes') f.push('Wants the plan built around her cycle.');
+  if (r.race_date) { const d = Math.round((new Date(r.race_date + 'T00:00:00Z') - Date.now()) / 86400000); if (d >= 0 && d <= 70) f.push('Race is ' + d + ' days away.'); }
+  return f;
+}
+
+// The email to Ben.
+function benEmail(r, mo, sections) {
+  const first = r.name.split(/\s+/)[0];
+  const fl = flags(r, mo);
+  const race = [r.race_name, r.race_date, r.goal_time].filter(Boolean).join(' · ');
+  const inner =
+    headTile({ eyebrow: 'New 1:1 onboarding', title: r.name, lede: [r.goal, race].filter(Boolean).join('. ') || 'No goal given.',
+      after: '<p style="margin:10px 0 0;font-family:' + FONT + ';font-size:15.5px;line-height:1.5;color:' + MUTE + '">' + esc(startLabel(r).replace(/^./, c => c.toUpperCase())) + (r.location ? ' &middot; ' + esc(r.location) : '') + (r.age ? ' &middot; ' + esc(r.age) : '') + '</p>' }) + GAP +
+    statRow([['km a week', r.weekly_km], ['Longest run, km', r.longest_run_km], ['Resting HR', mo.resting_hr], ['HRV, ms', mo.avg_hrv]]) +
+    (fl.length ? '<tr><td bgcolor="' + YELLOW + '" style="padding:20px 24px;border-radius:18px">' +
+      '<p style="margin:0 0 8px;font-family:' + FONT + ';font-size:20px;line-height:1.05;font-weight:600;text-transform:uppercase;color:#000000">Read these first</p>' +
+      fl.map(t => '<p style="margin:0 0 4px;font-family:' + FONT + ';font-size:16.5px;line-height:1.45;color:#000000">' + esc(t) + '</p>').join('') + '</td></tr>' + GAP : '') +
+    '<tr><td><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>' +
+    '<td width="50%" style="padding:0 6px 0 0">' + button('Reply to ' + first, 'mailto:' + r.email) + '</td>' +
+    '<td width="50%" style="padding:0 0 0 6px">' + button('Open in admin', 'https://sparkies.app/admin', true) + '</td></tr></table></td></tr>' + GAP +
+    answerTiles(sections);
+  return shell(first + ': ' + [r.goal, r.weekly_km != null ? r.weekly_km + ' km a week' : ''].filter(Boolean).join(', '), inner, 'Sent from the form at boltin.io/1on1/onboarding. Reply goes straight to ' + esc(first) + '.');
+}
+
+// The email to the client: what happens next, then a copy of their answers.
+function clientEmail(r, sections) {
+  const first = r.name.split(/\s+/)[0];
+  const held = r.start_when === 'later';
+  const inner =
+    headTile({ hero: '/assets/email-1on1.jpg', eyebrow: '1:1 coaching', title: 'Got it, ' + first + '.',
+      lede: held ? "I've got everything, and your spot is held" + (r.start_month ? ' for ' + r.start_month : '') + ". I'll be in touch before then to get you set up."
+                 : "I've got everything. I'll be in touch within 48 hours with your plan and next steps." }) + GAP +
+    '<tr><td bgcolor="' + TILE + '" style="padding:26px 24px 18px;border-radius:18px">' +
+    '<p style="margin:0 0 16px;font-family:' + FONT + ';font-size:24px;line-height:1.05;font-weight:600;text-transform:uppercase;color:#ffffff">What happens next</p>' +
+    numbered(['I read every answer and build your first block around your week.',
+      r.trainingpeaks === 'no' ? 'I send your plan in a way that works without TrainingPeaks.' : 'I connect you on TrainingPeaks, so each session lands on your watch.',
+      'You run, I review your week, and we adjust as we go.']) + '</td></tr>' + GAP +
+    '<tr><td style="padding:14px 8px 12px"><p style="margin:0;font-family:' + FONT + ';font-size:24px;line-height:1.05;font-weight:600;text-transform:uppercase;color:#ffffff">Your answers</p>' +
+    '<p style="margin:6px 0 0;font-family:' + FONT + ';font-size:15.5px;line-height:1.5;color:' + MUTE + '">A copy for you. If anything changes, reply and tell me.</p></td></tr>' +
+    answerTiles(sections) +
+    '<tr><td style="padding:22px 8px 0"><p style="margin:0;font-family:' + FONT + ';font-size:17px;font-weight:600;color:#ffffff">Ben</p></td></tr>';
+  return shell("I've got your answers. Here's what happens next, and a copy for you.", inner, 'Something wrong, or forgot to mention something? Reply to this email.');
+}
+
 async function resend(payload) {
   if (!process.env.RESEND_API_KEY) return { ok: false, reason: 'RESEND_API_KEY is not set' };
   const res = await fetch('https://api.resend.com/emails', {
@@ -152,12 +265,7 @@ exports.handler = async (event) => {
   const first = r.name.split(/\s+/)[0];
   const mo = toMore(input);
   const sections = summary(r, mo);
-  const html = '<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111">' +
-    '<p style="margin:0 0 14px"><strong>New 1:1 onboarding</strong> from boltin.io/1on1/onboarding. Hit Reply to answer ' + esc(first) + ' directly. It is also in the admin, Coaching tab.</p>' +
-    sections.map(([title, rows]) => '<h3 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#666;margin:18px 0 6px">' + esc(title) + '</h3>' +
-      '<table style="border-collapse:collapse">' + rows.map(([k, v]) =>
-        '<tr>' + (k ? '<td style="padding:4px 14px 4px 0;color:#666;vertical-align:top;white-space:nowrap">' + esc(k) + '</td>' : '') +
-        '<td style="padding:4px 0;white-space:pre-wrap">' + esc(v) + '</td></tr>').join('') + '</table>').join('') + '</div>';
+  const html = benEmail(r, mo, sections);
   const plain = 'New 1:1 onboarding\n\n' + sections.map(([title, rows]) => title.toUpperCase() + '\n' + rows.map(([k, v]) => (k ? k + ': ' : '') + v).join('\n')).join('\n\n');
 
   let saved = { ok: false, reason: 'not tried' }, toBen = { ok: false, reason: 'not tried' }, toClient = { ok: false, reason: 'not tried' };
@@ -179,11 +287,13 @@ exports.handler = async (event) => {
   if (!saved.ok && !toBen.ok) return reply(502, { ok: false, error: 'Something went wrong on our side. Try again in a minute, or email ben@sparkies.app.' });
 
   try {
+    // Their copy: the same sections without the headings only Ben needs.
+    const theirs = sections.map(([t, rows]) => [t, t === 'Health' ? rows.filter(([k]) => k !== 'Fit to train or cleared') : rows]).filter(([, rows]) => rows.length);
     const line = "Thanks " + first + ", I've got everything. I'll be in touch within 48 hours with your plan and next steps.";
     toClient = await resend({
       from: FROM_BEN, to: [r.email], reply_to: REPLY_BEN, subject: "Got it, " + first + ". Your 1:1 coaching starts here",
-      html: '<div style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#111"><p>' + esc(line) + '</p><p>Ben</p></div>',
-      text: line + '\n\nBen'
+      html: clientEmail(r, theirs),
+      text: line + '\n\nYOUR ANSWERS\n\n' + theirs.map(([title, rows]) => title.toUpperCase() + '\n' + rows.map(([k, v]) => (k ? k + ': ' : '') + v).join('\n')).join('\n\n') + '\n\nBen'
     });
   } catch (e) { toClient = { ok: false, reason: e && e.message }; }
   if (!toClient.ok) console.error('[onboarding] email to client:', toClient.reason);

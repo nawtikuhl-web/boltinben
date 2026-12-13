@@ -18,6 +18,37 @@
 <link rel="stylesheet" href="/site.css">
 <script src="/analytics.js" defer></script>
 <meta name="robots" content="noindex">
+<style>
+/* 1:1 onboarding, 13 Dec 2026: a photo on every screen, sounds, and a send sequence. */
+.ob-card{overflow:hidden}
+.ob-photo{position:relative;height:200px;margin:-20px -20px 0;background:#111;overflow:hidden}
+.ob-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease,transform 6s ease-out;transform:scale(1.06)}
+.ob-photo img.on{opacity:1;transform:scale(1)}
+.ob-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,30,30,0) 45%,rgba(30,30,30,1) 100%)}
+@media (min-width:641px){.ob-photo{height:270px;margin:-28px -28px 0}}
+.ob-step:not([hidden]){animation:ob-in .38s ease both}
+@keyframes ob-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ob-sound{margin-left:auto;font:500 14px var(--body);color:var(--mute);background:var(--tile);border:0;border-radius:8px;padding:9px 13px;cursor:pointer}
+.ob-sound:hover{color:var(--fg)}
+.ob-sound:focus-visible{outline:3px solid var(--volt);outline-offset:2px}
+/* the send sequence */
+.ob-send{display:grid;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.ob-send li{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:12px;background:var(--tile-2);font-size:17px;color:var(--mute);opacity:.45;transition:opacity .3s ease,color .3s ease}
+.ob-send li.now,.ob-send li.ok{opacity:1;color:var(--fg)}
+.ob-send i{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid #555;display:grid;place-items:center}
+.ob-send li.now i{border-color:var(--volt);border-top-color:transparent;animation:ob-spin .7s linear infinite}
+.ob-send li.ok i{border-color:var(--volt);background:var(--volt)}
+.ob-send li.ok i::after{content:"";width:10px;height:6px;border-left:2.5px solid #000;border-bottom:2.5px solid #000;transform:translateY(-1.5px) rotate(-45deg)}
+@keyframes ob-spin{to{transform:rotate(360deg)}}
+.ob-brew{height:8px;border-radius:99px;background:var(--tile-2);overflow:hidden}
+.ob-brew b{display:block;height:100%;width:0;border-radius:99px;background:var(--volt);transition:width .9s ease}
+#ob-confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){
+  .ob-step:not([hidden]){animation:none}
+  .ob-photo img{transition:opacity .2s;transform:none}
+  .ob-send li.now i{animation:none}
+}
+</style>
 </head>
 <body>
 
@@ -32,6 +63,7 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="Boltin Ben, home"><svg class="mark"><use href="#i-mark"/></svg><svg class="word"><use href="#i-word"/></svg></a>
+    <button type="button" class="ob-sound" id="ob-sound" aria-pressed="true">Sound on</button>
   </div>
 </header>
 
@@ -39,6 +71,7 @@
   <div class="ob-progress" aria-hidden="true"><div class="ob-bar" id="ob-bar"></div></div>
 
   <form class="card ob-card" id="ob-form" novalidate>
+    <div class="ob-photo" aria-hidden="true"><img id="ob-ph-a" alt=""><img id="ob-ph-b" alt=""></div>
     <section class="ob-step" data-step="0">
       <span class="mono">1:1 coaching</span>
       <h1 class="display">Welcome to 1:1 coaching <em>with Ben.</em></h1>
@@ -195,6 +228,17 @@
 
       <div class="f"><label for="ob-extra">Anything else I should know <span class="opt">(optional)</span></label><textarea id="ob-extra" name="extra" style="min-height:140px" placeholder="What has worked before, what has not, what you are nervous about."></textarea></div>
     </section>
+    <section class="ob-step" data-step="sending" hidden>
+      <span class="mono">Nearly there</span>
+      <h2 class="display">Sending it <em>to Ben.</em></h2>
+      <div class="ob-brew"><b id="ob-brew"></b></div>
+      <ul class="ob-send" id="ob-send" aria-live="polite">
+        <li><i></i>Packing up your answers</li>
+        <li><i></i>Checking your numbers</li>
+        <li><i></i>Lining up your week</li>
+        <li><i></i>Handing it to Ben</li>
+      </ul>
+    </section>
     <section class="ob-step" data-step="done" hidden>
       <span class="mono">All done</span>
       <h2 class="display" id="ob-thanks">Thanks, <em>I've got everything.</em></h2>
@@ -210,6 +254,7 @@
     </div>
   </form>
 </main>
+<canvas id="ob-confetti" aria-hidden="true" hidden></canvas>
 
 <script>
 (function () {
@@ -220,6 +265,66 @@
   function $(s) { return form.querySelector(s); }
   function say(t) { msg.textContent = t || ''; msg.className = 'form-msg' + (t ? ' bad' : ''); }
   function track(n, p) { try { window.plausible(n, p ? { props: p } : undefined); } catch (e) {} }
+  var CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // a photo for every screen: [file, vertical focus]
+  var PHOTOS = { 0: ['smile', 22], 1: ['arch', 58], 2: ['opera', 30], 3: ['brick', 58], 4: ['lane', 52], 5: ['skip', 42], 6: ['towers', 34], 7: ['skyline', 50],
+    8: ['skip2', 48], 9: ['wharf', 52], 10: ['door', 62], 11: ['quay', 45], 12: ['roundabout', 62], 13: ['pilot', 42], sending: ['bend', 60], done: ['ship', 45] };
+  var phA = document.getElementById('ob-ph-a'), phB = document.getElementById('ob-ph-b'), phTop = phA;
+  function photo(n) {
+    var ph = PHOTOS[n]; if (!ph) return;
+    var src = '/assets/run-' + ph[0] + '.webp';
+    if (phTop.getAttribute('src') === src) return;
+    var el = phTop === phA ? phB : phA, old = phTop;
+    el.style.objectPosition = '50% ' + ph[1] + '%';
+    el.onload = function () { el.classList.add('on'); old.classList.remove('on'); };
+    el.src = src; phTop = el;
+    var nx = PHOTOS[typeof n === 'number' ? n + 1 : '']; if (nx) { var pre = new Image(); pre.src = '/assets/run-' + nx[0] + '.webp'; }
+  }
+
+  // sounds, made in the browser so there is nothing to download
+  var SKEY = 'bb_onboarding_sound', soundOn = true, ctx = null, sbtn = document.getElementById('ob-sound');
+  try { if (localStorage.getItem(SKEY) === 'off') soundOn = false; } catch (e) {}
+  function paintSound() { sbtn.textContent = soundOn ? 'Sound on' : 'Sound off'; sbtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); }
+  function tone(freq, at, len, vol, type) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + len + 0.02);
+  }
+  var SOUNDS = {
+    tap:  function () { tone(880, 0, 0.07, 0.05, 'triangle'); },
+    next: function () { tone(523, 0, 0.11, 0.07, 'triangle'); tone(784, 0.07, 0.16, 0.07, 'triangle'); },
+    back: function () { tone(587, 0, 0.1, 0.06, 'triangle'); tone(440, 0.07, 0.14, 0.06, 'triangle'); },
+    oops: function () { tone(196, 0, 0.16, 0.07, 'sine'); tone(185, 0.09, 0.2, 0.07, 'sine'); },
+    tick: function () { tone(660, 0, 0.09, 0.06, 'sine'); tone(990, 0.05, 0.12, 0.04, 'sine'); },
+    done: function () { [523, 659, 784, 1047].forEach(function (f, n) { tone(f, n * 0.09, 0.32, 0.08, 'triangle'); }); tone(1319, 0.42, 0.6, 0.06, 'sine'); }
+  };
+  function sfx(name) {
+    if (!soundOn) return;
+    try {
+      if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; ctx = new AC(); }
+      if (ctx.state === 'suspended') ctx.resume();
+      SOUNDS[name]();
+    } catch (e) {}
+  }
+  sbtn.addEventListener('click', function () { soundOn = !soundOn; try { localStorage.setItem(SKEY, soundOn ? 'on' : 'off'); } catch (e) {} paintSound(); sfx('tap'); });
+  paintSound();
+
+  // a burst of brand colours when it has gone through
+  function confetti() {
+    if (CALM) return;
+    var c = document.getElementById('ob-confetti'), x = c.getContext('2d'); if (!x) return;
+    var W = c.width = innerWidth, H = c.height = innerHeight, cols = ['#F5E215', '#A78BFB', '#8BFBB4', '#FFFFFF'], t0 = Date.now(), bits = [];
+    for (var n = 0; n < 110; n++) bits.push({ x: W / 2 + (Math.random() - .5) * 80, y: H * .42, vx: (Math.random() - .5) * 15, vy: -Math.random() * 15 - 4, s: 5 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[n % 4] });
+    c.hidden = false;
+    (function frame() {
+      var age = Date.now() - t0; x.clearRect(0, 0, W, H);
+      bits.forEach(function (b) { b.vy += .42; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        x.save(); x.translate(b.x, b.y); x.rotate(b.r); x.globalAlpha = Math.max(0, 1 - age / 2600); x.fillStyle = b.c; x.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); x.restore(); });
+      if (age < 2600) requestAnimationFrame(frame); else c.hidden = true;
+    })();
+  }
 
   // next 12 months for a held spot
   var sel = document.getElementById('ob-month'), d = new Date();
@@ -268,14 +373,15 @@
     document.getElementById('ob-month-wrap').hidden = !later;
     document.getElementById('ob-cycle-wrap').hidden = (form.querySelector('input[name=cycle_tracking]:checked') || {}).value !== 'yes';
   }
-  form.addEventListener('change', function () { monthToggle(); store(); });
+  form.addEventListener('change', function (e) { monthToggle(); store(); if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox')) sfx('tap'); });
   form.addEventListener('input', store);
   monthToggle();
 
   function show(n) {
     step = n;
     form.querySelectorAll('.ob-step').forEach(function (s) { s.hidden = String(s.dataset.step) !== String(n); });
-    var done = n === 'done';
+    var done = n === 'done' || n === 'sending';
+    photo(n);
     bar.style.width = done ? '100%' : (Math.max(0, n) / TOTAL * 100) + '%';
     back.hidden = done || n === 0;
     document.getElementById('ob-nav').hidden = done;
@@ -303,29 +409,49 @@
       12: function () { if (!a.start_when) return [null, 'Pick start now or hold your spot.']; if (a.start_when === 'later' && !a.start_month) return ['ob-month', 'Pick the month you want to start.']; }
     }[n];
     var r = need && need();
-    if (r) { say(r[1]); if (r[0]) document.getElementById(r[0]).focus(); return false; }
+    if (r) { say(r[1]); sfx('oops'); if (r[0]) document.getElementById(r[0]).focus(); return false; }
     return true;
   }
 
-  back.addEventListener('click', function () { if (step > 0) { show(step - 1); store(); } });
+  back.addEventListener('click', function () { if (step > 0) { sfx('back'); show(step - 1); store(); } });
+
+  // The send sequence: the four lines tick over while the real send runs
+  // underneath. It ends when both the lines and the send have finished.
+  function brew() {
+    var lines = [].slice.call(document.querySelectorAll('#ob-send li')), fillBar = document.getElementById('ob-brew'), gap = CALM ? 350 : 950;
+    lines.forEach(function (l) { l.className = ''; }); fillBar.style.width = '0';
+    return new Promise(function (res) {
+      (function go(n) {
+        if (n > 0) { lines[n - 1].className = 'ok'; sfx('tick'); }
+        fillBar.style.width = (n / lines.length * 100) + '%';
+        if (n === lines.length) return setTimeout(res, 350);
+        lines[n].className = 'now';
+        setTimeout(function () { go(n + 1); }, gap);
+      })(0);
+    });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (step === 0) { if (!started) { started = true; track('onboarding_start'); } show(saved && saved.step > 0 && saved.step <= TOTAL ? saved.step : 1); saved = null; return; }
+    if (step === 'sending') return;
+    if (step === 0) { sfx('next'); if (!started) { started = true; track('onboarding_start'); } show(saved && saved.step > 0 && saved.step <= TOTAL ? saved.step : 1); saved = null; return; }
     if (!check(step)) return;
-    if (step < TOTAL) { track('onboarding_step', { step: String(step) }); show(step + 1); store(); return; }
+    if (step < TOTAL) { sfx('next'); track('onboarding_step', { step: String(step) }); show(step + 1); store(); return; }
     var a = collect();
     a.source = location.pathname + location.search;
-    next.disabled = true; say(''); next.textContent = 'Sending...';
-    fetch('/api/onboarding', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(a) })
+    sfx('next'); show('sending');
+    var sent = fetch('/api/onboarding', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(a) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { if (!r.ok || !b.ok) throw new Error(b.error || 'Something went wrong. Try again in a minute.'); }); })
-      .then(function () {
+      .then(function () { return null; }, function (err) { return err; });
+    Promise.all([sent, brew()])
+      .then(function (out) {
+        if (out[0]) throw out[0];
         track('onboarding_submit', { start: a.start_when || '', goal: a.goal || '' });
         try { localStorage.removeItem(KEY); } catch (e) {}
         var first = (a.name || '').trim().split(/\s+/)[0].replace(/[<>&"]/g, '');
         document.getElementById('ob-thanks').innerHTML = 'Thanks ' + first + ', <em>I&rsquo;ve got everything.</em>';
-        show('done');
+        show('done'); sfx('done'); confetti();
       })
-      .catch(function (err) { next.disabled = false; next.innerHTML = 'Send it to Ben' + ARROW; say(err.message); });
+      .catch(function (err) { show(TOTAL); sfx('oops'); say(err.message); });
   });
 
   show(0);
