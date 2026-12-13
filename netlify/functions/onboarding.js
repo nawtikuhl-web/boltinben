@@ -201,7 +201,7 @@ function benEmail(r, mo, sections) {
       fl.map(t => '<p style="margin:0 0 4px;font-family:' + FONT + ';font-size:16.5px;line-height:1.45;color:#000000">' + esc(t) + '</p>').join('') + '</td></tr>' + GAP : '') +
     '<tr><td><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr>' +
     '<td width="50%" style="padding:0 6px 0 0">' + button('Reply to ' + first, 'mailto:' + r.email) + '</td>' +
-    '<td width="50%" style="padding:0 0 0 6px">' + button('Open in admin', 'https://sparkies.app/admin', true) + '</td></tr></table></td></tr>' + GAP +
+    '<td width="50%" style="padding:0 0 0 6px">' + button('Open in admin', 'https://sparkies.app/admin#/coaching/onboarding', true) + '</td></tr></table></td></tr>' + GAP +
     answerTiles(sections);
   return shell(first + ': ' + [r.goal, r.weekly_km != null ? r.weekly_km + ' km a week' : ''].filter(Boolean).join(', '), inner, 'Sent from the form at boltin.io/1on1/onboarding. Reply goes straight to ' + esc(first) + '.');
 }
