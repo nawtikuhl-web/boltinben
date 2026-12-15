@@ -302,3 +302,6 @@ exports.handler = async (event) => {
 
   return reply(200, { ok: true });
 };
+
+// The email parts, shared with the weekly check-in (checkin.js).
+exports.kit = { shell, headTile, statRow, answerTiles, button, resend, esc, GAP, FONT, YELLOW, TILE, TILE2, MUTE, SUPABASE_URL, TO, FROM_SITE, FROM_BEN, REPLY_BEN, EMAIL };

@@ -29,6 +29,8 @@
 
 # Every page answers at /name and /name/
 /1on1/onboarding         /one-on-one-onboarding.html  200
+/1on1/check-in           /one-on-one-checkin.html     200
+/1on1/checkin            /1on1/check-in               301
 /1on1                    /plans                       302
 /one-on-one              /plans                       302
 /fuel/guide              /fuel-guide.html             200
@@ -38,6 +40,7 @@
 /api/contact             /.netlify/functions/contact  200
 /api/apply               /.netlify/functions/apply    200
 /api/onboarding          /.netlify/functions/onboarding 200
+/api/checkin             /.netlify/functions/checkin  200
 /api/watch-setup         /.netlify/functions/watch-setup 200
 /api/geo                 /.netlify/functions/geo      200
 /api/checkout-session    /.netlify/functions/checkout-session 200

@@ -8,3 +8,8 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# The Friday check-in email to 1:1 athletes. Thursday 20:00 UTC is Friday
+# 7am in Sydney in summer, 6am in winter.
+[functions."checkin-reminder"]
+  schedule = "0 20 * * 4"
