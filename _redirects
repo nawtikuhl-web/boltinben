@@ -45,6 +45,7 @@
 /api/quiz                /.netlify/functions/quiz     200
 /api/strength            /.netlify/functions/strength 200
 /api/goodies             /.netlify/functions/goodies  200
+/api/free-week           /.netlify/functions/free-week 200
 /about                   /about.html                  200
 /coaching                /about                       301
 /coaching.html           /about                       301
@@ -68,6 +69,8 @@
 /strength                /strength.html               200
 /goodies/thanks          /goodies-thanks.html         200
 /goodies                 /goodies.html                200
+/base-builder/free-week/thanks /base-builder-free-week-thanks.html 200
+/base-builder/free-week  /base-builder-free-week.html 200
 /base-builder/watch      /base-builder-watch.html     200
 /base-builder/thanks     /base-builder-thanks.html    200
 /base-builder            /base-builder.html           200
