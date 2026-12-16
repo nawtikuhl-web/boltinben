@@ -4,8 +4,8 @@
 // of the start the person picked, for an email address.
 //
 // 1. Saves the person in Sender with the "Free week" field (which start, the
-//    date and where they came from). They join the group in
-//    SENDER_GROUP_FREE_WEEK when it is set; the follow-up emails that sell the
+//    date and where they came from). They join the "Base Builder free week"
+//    group (e1DGZR, or SENDER_GROUP_FREE_WEEK); the follow-up emails that sell the
 //    book are a Sender automation triggered by joining that group.
 // 2. Emails them their week through Resend.
 // It counts as done if either worked. The thank-you page shows the week too.
@@ -52,7 +52,7 @@ function sessionTile(s) {
     p('font-size:14px;font-weight:500;color:#a8a8a8;padding-bottom:4px', esc(s.day) + (s.tag ? ' &middot; <span style="color:#F5E215">' + esc(s.tag) + '</span>' : '')) +
     p('font-size:20px;line-height:1.1;font-weight:600;text-transform:uppercase;color:#ffffff;padding-bottom:10px', esc(s.name)) +
     p('font-size:16px;line-height:1.45;color:#ffffff;padding-bottom:8px', esc(s.what)) +
-    p('font-size:15px;line-height:1.45;color:#a8a8a8', esc(s.note)) + '</td>' +
+    (s.note ? p('font-size:15px;line-height:1.45;color:#a8a8a8', esc(s.note)) : '') + '</td>' +
     '<td width="84" valign="top" align="right" style="padding:16px 18px 18px 0">' +
     p('font-size:34px;line-height:1;font-weight:600;color:#F5E215', esc(s.mins)) +
     p('font-size:12.5px;line-height:1.3;color:#a8a8a8;padding-top:4px', esc(s.unit)) + '</td></tr></table></td></tr>';
@@ -60,7 +60,8 @@ function sessionTile(s) {
 
 function weekEmail(first, plan) {
   const test = (plan.test || []).map(function (t, i) {
-    return '<tr><td width="30" valign="top" style="padding:0 0 10px;font-family:' + FONT + ';font-size:16px;font-weight:600;color:#F5E215">' + (i + 1) + '</td>' +
+    if (plan.testSteps === false) return '<tr><td style="padding:0 0 12px;font-family:' + FONT + ';font-size:16px;line-height:1.5;color:#ffffff">' + esc(t) + '</td></tr>';
+    return '<tr><td width="30" valign="top" style=""padding:0 0 10px;font-family:' + FONT + ';font-size:16px;font-weight:600;color:#F5E215">' + (i + 1) + '</td>' +
       '<td style="padding:0 0 10px;font-family:' + FONT + ';font-size:16px;line-height:1.45;color:#ffffff">' + esc(t) + '</td></tr>';
   }).join('');
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">' +
@@ -78,6 +79,8 @@ function weekEmail(first, plan) {
     (test ? '<tr><td height="12" style="font-size:0;line-height:0">&nbsp;</td></tr><tr><td bgcolor="#1e1e1e" style="padding:26px 24px 16px;border-radius:18px">' +
       p('font-size:26px;line-height:1.02;font-weight:600;text-transform:uppercase;color:#ffffff;padding-bottom:16px', 'The Base Test') +
       '<table role="presentation" cellpadding="0" cellspacing="0" width="100%">' + test + '</table></td></tr>' : '') +
+    (WEEK.pdf ? '<tr><td height="12" style="font-size:0;line-height:0">&nbsp;</td></tr><tr><td><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#2b2b2b" style="border-radius:8px"><a href="' + SITE + WEEK.pdf + '" style="display:block;padding:17px 20px;font-family:' + FONT + ';font-size:17px;font-weight:600;color:#ffffff;text-decoration:none">Download week 1 as a PDF &rarr;</a></td></tr></table></td></tr>' +
+      '<tr><td style="padding:10px 8px 0">' + p('font-size:14.5px;line-height:1.45;color:#a8a8a8', 'The PDF has all three starts, how to find your Zone 2 and the Base Test in full.') + '</td></tr>' : '') +
     '<tr><td height="12" style="font-size:0;line-height:0">&nbsp;</td></tr>' +
     '<tr><td bgcolor="#F5E215" style="padding:26px 24px;border-radius:18px">' +
     p('font-size:14px;font-weight:500;color:#000000;padding-bottom:8px', 'When week 1 is done') +
@@ -93,8 +96,9 @@ function weekEmail(first, plan) {
 function weekText(first, plan) {
   return (first ? first + ', here’s' : 'Here’s') + ' week 1 of The Base Builder Bible (' + plan.start + ', ' + plan.name + ', ' + plan.minutes + ' minutes planned).\n\n' +
     (plan.focus ? plan.focus + '\n\n' : '') +
-    plan.sessions.map(s => s.day.toUpperCase() + ': ' + s.name + ' (' + s.mins + ' ' + s.unit + ')\n' + s.what + '\n' + s.note).join('\n\n') +
-    ((plan.test || []).length ? '\n\nTHE BASE TEST\n' + plan.test.map((t, i) => (i + 1) + '. ' + t).join('\n') : '') +
+    plan.sessions.map(s => s.day.toUpperCase() + ': ' + s.name + (s.mins ? ' (' + s.mins + ' ' + s.unit + ')' : '') + '\n' + s.what + (s.note ? '\n' + s.note : '')).join('\n\n') +
+    ((plan.test || []).length ? '\n\nTHE BASE TEST\n' + plan.test.map((t, i) => (plan.testSteps === false ? '' : (i + 1) + '. ') + t).join('\n') : '') +
+    (WEEK.pdf ? '\n\nThe whole week as a PDF: ' + SITE + WEEK.pdf : '') +
     '\n\nWhen week 1 is done, weeks 2 to 8 are in the book: ' + SITE + '/base-builder?from=free-week-email\n\nBen';
 }
 
@@ -116,7 +120,7 @@ exports.handler = async (event) => {
     else {
       const when = new Date().toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric' });
       const fields = { '{$free_week}': (plan.name + ' | ' + when + (source ? ' | ' + source : '')).slice(0, 250) };
-      const group = process.env.SENDER_GROUP_FREE_WEEK || '';
+      const group = process.env.SENDER_GROUP_FREE_WEEK || 'e1DGZR';   // the "Base Builder free week" group
       const created = await sender('POST', '/subscribers', { email, firstname: name || undefined, groups: group ? [group] : undefined, fields, trigger_automation: true });
       const patch = { fields };
       if (group) {

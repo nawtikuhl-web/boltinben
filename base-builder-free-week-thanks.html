@@ -303,6 +303,9 @@
 .fw-test h3{font-family:var(--display);font-weight:600;font-size:30px;text-transform:uppercase;margin-bottom:14px}
 .fw-test ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:t}
 .fw-test li{counter-increment:t;position:relative;padding-left:40px;font-size:17.5px;line-height:1.45;color:var(--fg)}
+.fw-test-p{font-size:17.5px;line-height:1.5;color:var(--fg)!important;margin:0 0 12px!important;max-width:40em}
+.fw-pdf{margin-top:30px}
+.fw-week .bb-small{margin-top:12px!important}
 .fw-test li::before{content:counter(t);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--volt);color:#000;display:grid;place-items:center;font-family:var(--mono);font-size:14px;font-weight:500}
 @media (max-width:640px){.fw-week{padding:26px 22px}.fw-s{padding:18px 18px}.fw-s-min b{font-size:34px}.fw-s h3{font-size:22px}}
 </style>
@@ -447,10 +450,11 @@
       (p.focus ? '<p class="fw-focus">' + esc(p.focus) + '</p>' : '') +
       '<div class="fw-list">' + p.sessions.map(function(s){
         return '<div class="fw-s"><div><span class="fw-s-day">' + esc(s.day) + (s.tag ? ' · <u>' + esc(s.tag) + '</u>' : '') + '</span><h3>' + esc(s.name) + '</h3></div>' +
-          '<div class="fw-s-min"><b>' + esc(s.mins) + '</b><small>' + esc(s.unit) + '</small></div>' +
-          '<div><p class="fw-s-what">' + esc(s.what) + '</p><p class="fw-s-note">' + esc(s.note) + '</p></div></div>';
+          (s.mins ? '<div class="fw-s-min"><b>' + esc(s.mins) + '</b><small>' + esc(s.unit) + '</small></div>' : '') +
+          '<div><p class="fw-s-what">' + esc(s.what) + '</p>' + (s.note ? '<p class="fw-s-note">' + esc(s.note) + '</p>' : '') + '</div></div>';
       }).join('') + '</div>' +
-      ((p.test || []).length ? '<div class="fw-test"><h3>The Base Test</h3><ol>' + p.test.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>' : '');
+      ((p.test || []).length ? '<div class="fw-test"><h3>The Base Test</h3>' + (p.testSteps === false ? p.test.map(function(x){ return '<p class="fw-test-p">' + esc(x) + '</p>'; }).join('') : '<ol>' + p.test.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>') + '</div>' : '') +
+      (W.pdf ? '<a class="btn btn-ghost fw-pdf" href="' + esc(W.pdf) + '" target="_blank" rel="noopener" data-track="Free Week Download">Download week 1 as a PDF <span class="ar" aria-hidden="true">↓</span></a><p class="bb-small">All three starts, how to find your Zone 2 and the Base Test in full.</p>' : '');
   }
   W.order.forEach(function(k){
     var b = document.createElement('button'); b.type = 'button'; b.value = k; b.setAttribute('role', 'tab'); b.textContent = W.plans[k].name;
