@@ -26,7 +26,7 @@
   function when(s) { return s === today() ? 'Today' : s === shift(today(), -1) ? 'Yesterday' : nice(s); }
   function local(ts) { return iso(new Date(ts)); }
   function first(n) { return String(n || '').trim().split(/\s+/)[0]; }
-  function lb() { return get(UNIT) === 'lb'; }
+  function lb() { return !S.coach && get(UNIT) === 'lb'; }   // Ben always sees kilos; weights are stored in kilos
   function kgOut(v) { return v == null ? null : lb() ? Math.round(v * 22.0462) / 10 : Math.round(v * 10) / 10; }
   function safe(u) { return /^https:\/\//i.test(u || '') ? u : ''; }
   function ok(r) { if (r.error) throw r.error; return r.data; }
