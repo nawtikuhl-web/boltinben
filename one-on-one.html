@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1:1 run coaching with Ben · Boltin Ben</title>
-<meta name="description" content="A running plan written for your week, and a coach who changes it when your week changes. A$59 a week, no lock-in.">
+<meta name="description" content="Tell me where your running is now and where you want it to go. I’ll write the bit in the middle. A$59 a week, no lock-in.">
 <meta property="og:title" content="1:1 run coaching with Ben · Boltin Ben">
-<meta property="og:description" content="A running plan written for your week, and a coach who changes it when your week changes. A$59 a week, no lock-in.">
+<meta property="og:description" content="Tell me where your running is now and where you want it to go. I’ll write the bit in the middle. A$59 a week, no lock-in.">
 <meta property="og:image" content="https://boltin.io/assets/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,44 +18,88 @@
 <link rel="stylesheet" href="/site.css">
 <script src="/analytics.js" defer></script>
 <style>
-.co .wrap{max-width:1080px}.co section{padding-block:clamp(44px,7vw,84px)}
+html{scroll-behavior:smooth}
+.co{overflow-x:clip}.co .wrap{max-width:1080px}.co section{padding-block:clamp(48px,7.5vw,92px);position:relative}
 .co .btn{text-transform:none;letter-spacing:.01em;font-size:17px;padding:18px 26px}
-.co h2{font-size:clamp(38px,6vw,72px);margin-bottom:22px}.co h3{font-size:23px;font-weight:600;line-height:1.15}
-.co .eye{font-size:16px;font-weight:500;color:var(--mute);margin-bottom:16px}.co .lede{font-size:clamp(19px,2.3vw,23px);line-height:1.45;max-width:32em}
-.co .mut{color:var(--mute)}.co .sm{font-size:15.5px;line-height:1.5}
-.co section.co-hero{position:relative;min-height:min(780px,92vh);display:flex;align-items:flex-end;overflow:hidden;padding-block:0 52px}
-.co-hero>img{position:absolute;top:0;right:0;width:66%;height:100%;object-fit:cover;object-position:70% 30%}
+.co h2{font-size:clamp(40px,6.6vw,80px);margin-bottom:22px}.co h3{font-size:23px;font-weight:600;line-height:1.15}
+.co .lede{font-size:clamp(19px,2.3vw,23px);line-height:1.45;max-width:30em}.co .lede+.lede{margin-top:14px}.co .mut{color:var(--mute)}.co .sm{font-size:15.5px;line-height:1.5}
+.co .card p{color:var(--mute)}
+/* buttons: a shine runs across, the arrow steps forward */
+.go{position:relative;overflow:hidden}.go::before{content:"";position:absolute;inset:-40% auto -40% -30%;width:22%;background:rgba(255,255,255,.55);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite}.btn-dark.go::before{background:rgba(245,226,21,.35)}
+@keyframes shine{0%,62%{left:-30%}86%,100%{left:130%}}
+.go .ar{display:inline-block;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}.go:hover .ar{transform:translateX(7px)}.co .btn:active{transform:scale(.97)}
+/* the bolt runs along the top as you scroll */
+.run{position:fixed;left:0;right:0;top:66px;height:3px;z-index:25;pointer-events:none}.run i{display:block;height:100%;background:var(--volt);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.run .bolt{position:absolute;top:-10px;left:calc(var(--p,0)*100%);width:26px;height:22px;margin-left:calc(var(--p,0)*-30px);color:var(--volt);opacity:0;transition:opacity .3s}.run.out .bolt{opacity:1}.run.mv .bolt{animation:jog .32s linear infinite}
+@keyframes jog{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-7deg)}}
+.bolt{fill:currentColor}
+/* hero */
+.co section.co-hero{min-height:min(790px,93vh);display:flex;align-items:flex-end;overflow:hidden;padding-block:0 54px}
+.co-hero>.ph{position:absolute;top:0;right:0;width:66%;height:100%;overflow:hidden}.co-hero .ph img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;animation:drift 16s ease-out both}
+@keyframes drift{from{transform:scale(1.16) translateX(3%)}to{transform:none}}
 .co-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 34%,rgba(0,0,0,.35) 58%,rgba(0,0,0,0) 74%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 30%)}
-.co-hero .wrap{position:relative;z-index:1;width:100%}.co-hero .lede{max-width:24em}.co-hero h1{font-size:clamp(44px,6.6vw,84px);max-width:7.6em;margin-bottom:20px}.co-hero .eye{color:#fff}
+.speed{position:absolute;inset:0;z-index:1;pointer-events:none}.speed i{position:absolute;height:3px;border-radius:3px;background:var(--volt);left:100%;opacity:0;animation:zip 3.4s linear infinite}
+.speed i:nth-child(1){top:11%;width:130px;animation-delay:.9s}.speed i:nth-child(2){top:19%;width:70px;animation-delay:1.7s;animation-duration:2.6s}.speed i:nth-child(3){top:82%;width:190px;animation-delay:2.4s;animation-duration:3.9s}.speed i:nth-child(4){top:90%;width:90px;animation-delay:.3s;animation-duration:3s}
+@keyframes zip{0%{transform:none;opacity:0}8%{opacity:.85}45%{opacity:0}46%,100%{transform:translateX(-75vw);opacity:0}}
+.co-hero .wrap{position:relative;z-index:2;width:100%}.co-hero h1{font-size:clamp(46px,7vw,92px);max-width:7.4em;margin-bottom:20px}.co-hero .lede{max-width:23em}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}.wd>span{display:inline-block;animation:up .7s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i)*70ms + 120ms)}
+@keyframes up{from{transform:translateY(110%) rotate(5deg)}to{transform:none}}
+.late{animation:fade .7s ease both .95s}.late+.late,.late+.co-go{animation-delay:1.1s}@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .co-go{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}.co-hero .btn-ghost{background:rgba(0,0,0,.45)}
-.co-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.co-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.co .card p{margin-top:10px;color:var(--mute)}.co .card b{color:var(--fg)}
-.co-stack{display:grid;gap:10px}.co-stack li{display:grid;grid-template-columns:34px 1fr 1fr;gap:8px 22px;align-items:start;background:var(--tile);border-radius:14px;padding:22px 24px}
-.co-stack svg{width:26px;height:26px;color:var(--volt)}.co-stack p{color:var(--mute);font-size:17px}
-.co-week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:w}.co-week .card{counter-increment:w}.co-week .card::before{content:counter(w);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--volt);color:#000;font-family:var(--mono);font-size:17px;margin-bottom:20px}
-.co-proof{display:grid;grid-template-columns:.85fr 1.15fr;gap:12px}.co-proof>img{width:100%;height:100%;min-height:340px;object-fit:cover;border-radius:var(--r)}
-.co-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono)}.co-t s{font-size:24px;color:var(--mute)}.co-t strong{font-weight:500;font-size:clamp(50px,7.4vw,82px);line-height:1;color:var(--volt)}
-.co .co-proof blockquote{margin:22px 0 0;font-size:19px;line-height:1.5;color:var(--fg)}
-.co .co-offer{padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.1fr 1fr;gap:30px 56px;align-items:center}
-.co .co-offer .co-price{color:#000}.co-price{font-weight:600;font-size:clamp(76px,12vw,138px);line-height:.85;letter-spacing:-.03em}.co-price small{display:block;font-size:22px;letter-spacing:0;line-height:1.3;font-weight:500;margin-top:16px}
-.co .co-offer .ticks li{color:#000;font-size:18px}.co-offer .ticks{display:grid;gap:12px}.co .co-offer p{color:rgba(0,0,0,.76)}
-.co .co-offer .btn{width:100%}.co-offer .btn-ghost{color:#000;box-shadow:inset 0 0 0 1.5px #000}.co-offer .btn-ghost:hover{box-shadow:inset 0 0 0 2.5px #000}
-.co-list{display:grid;gap:12px;margin-top:18px}.co-list li{color:var(--mute)}.co .no{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
-.co-faq{display:grid;gap:8px}.co-faq details{background:var(--tile);border-radius:14px}.co-faq summary{cursor:pointer;list-style:none;padding:20px 56px 20px 24px;font-size:19px;font-weight:600;position:relative}.co-faq summary::-webkit-details-marker{display:none}
-.co-faq summary::after{content:"+";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:27px;font-weight:400;color:var(--volt)}.co-faq [open] summary::after{content:"−"}.co-faq p{padding:0 24px 22px;color:var(--mute);max-width:46em}
-.co .co-g{margin-top:12px;display:flex;gap:28px;align-items:center;padding:clamp(24px,4vw,40px)}.co-g svg{flex:none;width:clamp(56px,8vw,92px);height:auto;color:var(--volt)}.co .co-g h2{font-size:clamp(30px,4vw,46px);margin:0}.co .co-g p{font-size:18.5px;max-width:36em}
-@media (max-width:640px){.co .co-g{flex-direction:column;align-items:flex-start;gap:16px}}
+/* the things runners say, rolling past */
+.say{overflow:hidden;background:var(--volt);color:#000;transform:rotate(-1.4deg) scale(1.02);padding:15px 0;z-index:3;position:relative}
+.say div{display:flex;width:max-content;animation:roll 46s linear infinite}.say:hover div{animation-play-state:paused}.say span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-size:21px;font-weight:600;white-space:nowrap}.say .bolt{width:21px;height:18px}
+@keyframes roll{to{transform:translateX(-50%)}}
+/* scroll in */
+.js .in{opacity:0;transform:translateY(34px);transition:opacity .6s ease,transform .75s cubic-bezier(.2,1.25,.35,1);transition-delay:calc(var(--d,0)*80ms)}.js .in.l{transform:translateX(-50px) rotate(-2deg)}.js .in.r{transform:translateX(50px) rotate(2deg)}.js .in.on{opacity:1;transform:none}
+/* now and next */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pick>div{display:grid;gap:8px;align-content:start}.pick h3{margin-bottom:8px}
+.pick button{display:flex;align-items:center;gap:14px;text-align:left;font:500 18px/1.3 var(--body);color:var(--fg);background:var(--tile);border:0;border-radius:14px;padding:18px 20px;cursor:pointer;transition:transform .3s cubic-bezier(.3,1.9,.5,1),background .2s,color .2s}
+.pick button svg{flex:none;width:28px;height:28px;color:var(--volt);transition:transform .35s cubic-bezier(.3,1.9,.5,1)}.pick button:hover{background:var(--tile-2);transform:translateX(5px)}.pick button:hover svg{transform:rotate(-10deg) scale(1.15)}
+.pick [aria-pressed=true],.pick [aria-pressed=true]:hover{background:var(--volt);color:#000;transform:scale(1.025)}.pick [aria-pressed=true] svg{color:#000}
+.road{margin-top:14px;background:var(--tile);border-radius:var(--r);padding:clamp(20px,3.5vw,38px)}.road>svg{display:block;width:100%;height:auto;overflow:visible}
+.road .base{fill:none;stroke:#3a3a3a;stroke-width:5;stroke-dasharray:1 15;stroke-linecap:round}.road .lit{fill:none;stroke:var(--volt);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.road.set .lit{animation:draw 1.9s cubic-bezier(.5,0,.3,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.road .end{fill:var(--tile-2);stroke:#4a4a4a;stroke-width:3;transition:fill .3s,stroke .3s}.road.a .e1,.road.done .e2{fill:var(--volt);stroke:var(--volt)}.road .flag{fill:#777;transform-box:fill-box;transform-origin:0 100%}.road.done .flag{fill:var(--volt);animation:wave 1s ease-in-out 3}@keyframes wave{50%{transform:skewY(-9deg) scaleX(.86)}}
+.road .rn{color:var(--fg);opacity:0;offset-path:path("M30 150 C 130 20 210 190 330 120 S 520 10 610 92 S 740 130 770 42");offset-rotate:0deg}.road.set .rn{opacity:1;animation:leg 1.9s cubic-bezier(.5,0,.3,1) forwards}@keyframes leg{from{offset-distance:0%}to{offset-distance:100%}}
+.ans{min-height:150px;margin-top:22px}.ans p{font-size:clamp(20px,2.5vw,26px);line-height:1.4;max-width:30em}.ans p+p{margin-top:12px}.ans .mut{font-size:18px}.ans .pop{animation:fade .5s ease both}.ans .co-go{margin:22px 0 0}
+/* Ben's own clock */
+.me{display:grid;grid-template-columns:1.05fr .95fr;gap:14px 56px;align-items:center}.pace{display:grid;gap:12px}.pace .card{position:relative;overflow:hidden;padding:30px}.co .pace .card .t{font-family:var(--mono);font-weight:500;font-size:clamp(66px,9vw,112px);line-height:1;letter-spacing:-.04em;color:var(--volt)}.pace .t small{font-size:22px;letter-spacing:0;color:var(--mute)}
+.hr{display:flex;align-items:center;gap:16px;font-size:19px}.hr b{font-family:var(--mono);font-weight:500;color:var(--fg)}.hr svg{width:34px;height:34px;color:var(--volt);animation:beat 1.1s ease-in-out infinite}@keyframes beat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.22)}26%{transform:scale(1.08)}}
+/* the week that reshuffles */
+.oops{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 16px}.oops button{font:600 16px var(--body);color:var(--fg);background:var(--tile-2);border:0;border-radius:10px;padding:14px 18px;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.9,.5,1),background .2s}.oops button:hover{transform:translateY(-3px) rotate(-1.5deg)}.oops [aria-pressed=true]{background:var(--volt);color:#000}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.wk>div{background:var(--tile);border-radius:12px;height:250px;padding:12px 8px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}.wk em{font-style:normal;font-size:14.5px;color:var(--mute)}
+.wk i{font-style:normal;width:100%;border-radius:9px;display:grid;place-items:center;height:var(--h);background:var(--c);color:#000;font-size:14.5px;font-weight:600;line-height:1.15;padding:4px;overflow:hidden;transition:height .6s cubic-bezier(.3,1.6,.4,1),background .4s;transition-delay:calc(var(--n)*45ms)}.wk i.off{background:var(--tile-2);color:var(--mute)}.wk.shake>div{animation:shk .4s ease}@keyframes shk{20%{transform:translate(-5px,2px) rotate(-2deg)}45%{transform:translate(5px,-3px) rotate(2deg)}70%{transform:translate(-3px,1px) rotate(-1deg)}}
+.txt{display:flex;gap:14px;align-items:flex-end;margin-top:18px}.txt>img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%}.txt p{background:var(--volt);color:#000;font-size:19px;line-height:1.4;padding:16px 20px;border-radius:20px 20px 20px 5px;max-width:30em;transform-origin:0 100%}.txt p.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1) both .35s}@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+/* what you get */
+.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.get .card{padding:26px;transition:transform .35s cubic-bezier(.3,1.7,.5,1),background .25s,opacity .6s}.js .get .card.on:hover,.get .card:hover{transform:translateY(-7px) rotate(-.9deg);background:var(--tile-2);transition-delay:0s}.get .card:nth-child(even):hover{transform:translateY(-7px) rotate(.9deg)}
+.get svg{width:44px;height:44px;color:var(--volt);margin-bottom:20px}.get p{margin-top:10px}
+.buzz{animation:buzz 4s ease infinite}@keyframes buzz{0%,86%,100%{transform:none}88%,92%,96%{transform:rotate(-9deg)}90%,94%{transform:rotate(9deg)}}
+.swing{transform-origin:50% 50%;animation:swing 3.2s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.bob{animation:bob 2.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}
+/* Igor */
+.co-proof{display:grid;grid-template-columns:.85fr 1.15fr;gap:12px}.co-proof .pic{overflow:hidden;border-radius:var(--r)}.co-proof img{width:100%;height:100%;min-height:340px;object-fit:cover;transition:transform 1.2s ease}.co-proof .pic:hover img{transform:scale(1.06)}
+.co-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono)}.co-t s{font-size:24px;color:var(--mute)}.co-t strong{font-weight:500;font-size:clamp(50px,7.4vw,82px);line-height:1;color:var(--volt);font-variant-numeric:tabular-nums}
+.co-proof .card p{margin-top:12px}.co-proof blockquote{margin:22px 0 0;font-size:20px;line-height:1.5}
+/* price */
+.co .co-offer{padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.1fr 1fr;gap:30px 56px;align-items:center;overflow:hidden;position:relative}
+.co .co-offer .co-price{color:#000}.co-price{font-weight:600;font-size:clamp(84px,13vw,150px);line-height:.85;letter-spacing:-.03em}.co-price small{display:block;font-size:22px;letter-spacing:0;line-height:1.3;font-weight:500;margin-top:16px}.js .co-offer .big{display:inline-block;opacity:0}.js .co-offer.on .big{animation:stamp .55s cubic-bezier(.2,1.6,.4,1) .25s both}@keyframes stamp{from{transform:scale(2.6) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.co .co-offer .ticks{display:grid;gap:12px}.co .co-offer .ticks li{color:#000;font-size:18px}.co .co-offer p{color:rgba(0,0,0,.78)}.co .co-offer .btn{width:100%}.co-offer .btn-ghost{color:#000;box-shadow:inset 0 0 0 1.5px #000}.co-offer .btn-ghost:hover{box-shadow:inset 0 0 0 2.5px #000}
+.co .co-g{margin-top:12px;display:flex;gap:28px;align-items:center;padding:clamp(24px,4vw,40px)}.co-g svg{flex:none;width:clamp(56px,8vw,92px);height:auto;color:var(--volt)}.co-g .tk{stroke-dasharray:1;stroke-dashoffset:1}.co-g.on .tk{animation:draw .6s ease .5s forwards}html:not(.js) .tk{stroke-dashoffset:0}.co .co-g h2{font-size:clamp(30px,4vw,46px);margin:0 0 10px}.co .co-g p{font-size:18.5px;max-width:36em}
+.club{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-bottom:22px}.club li{background:var(--tile);border-radius:14px;padding:22px 24px;font-size:19px;line-height:1.4}
+.co-faq{display:grid;gap:8px}.co-faq details{background:var(--tile);border-radius:14px;transition:background .25s}.co-faq details:hover{background:var(--tile-2)}.co-faq summary{cursor:pointer;list-style:none;padding:20px 56px 20px 24px;font-size:19px;font-weight:600;position:relative}.co-faq summary::-webkit-details-marker{display:none}
+.co-faq summary::after{content:"+";position:absolute;right:24px;top:50%;margin-top:-20px;line-height:40px;font-size:27px;font-weight:400;color:var(--volt);transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.co-faq [open] summary::after{transform:rotate(135deg)}.co-faq p{padding:0 24px 22px;color:var(--mute);max-width:46em}.co-faq [open] p{animation:fade .4s ease both}
 #call{scroll-margin-top:66px}.co-callhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:28px}
 .co-cal{background:var(--tile);border-radius:var(--r);overflow:hidden;min-height:720px;display:grid;place-items:center}.co-cal iframe{width:100%;height:720px;border:0;display:block}
-.co-foot{padding:26px 0 40px;text-align:center;color:var(--mute);font-size:15px}
-.co-bar{display:none}
-@media (max-width:860px){.co-3,.co-2,.co-proof,.co .co-offer{grid-template-columns:minmax(0,1fr)}.co-week{grid-template-columns:1fr 1fr}.co-stack li{grid-template-columns:34px 1fr}.co-stack p{grid-column:2}
-.co section.co-hero{padding-top:270px;min-height:0}.co-hero h1{max-width:none}.co-hero>img{width:100%;height:400px;object-position:64% 0}.co-hero::after{height:401px;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 32%,rgba(0,0,0,0) 62%)}}
-@media (max-width:640px){.co-go .btn{width:100%}.co-cal{min-height:1000px}.co-cal iframe{height:1000px}.co-callhead .btn{width:100%}.co-callhead>div{width:100%}.co-week .card,.co-3 .card{padding:20px}
-.co-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.92);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}.co-bar.on{transform:none;visibility:visible}.co .co-bar .btn,.co-bar .btn{padding:15px 8px;font-size:16px;text-transform:none;letter-spacing:.01em}.co-foot{padding-bottom:100px}}
-@media (max-width:420px){.co-week{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.co-bar{transition:none}}
+.co-foot{padding:26px 0 40px;text-align:center;color:var(--mute);font-size:15px}.co-bar{display:none}
+@media (max-width:860px){.me,.co-proof,.co .co-offer{grid-template-columns:minmax(0,1fr)}.get{grid-template-columns:1fr 1fr}
+.co section.co-hero{padding-top:255px;min-height:0}.co-hero h1{max-width:none}.co-hero>.ph{width:100%;height:400px}.co-hero .ph img{object-position:64% 0}.co-hero::after{height:401px;bottom:auto;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 32%,rgba(0,0,0,0) 62%)}.speed{height:300px}.speed i:nth-child(1){top:12%}.speed i:nth-child(2){top:24%}.speed i:nth-child(n+3){display:none}}
+@media (max-width:640px){.co-go .btn{width:100%}.pick,.club,.get{grid-template-columns:minmax(0,1fr)}.get .card{display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding:22px}.get svg{grid-row:1/3;margin:0}.pick button{padding:16px;font-size:17px}.wk{gap:4px}.wk>div{padding:10px 3px;height:220px;border-radius:9px}.wk i{font-size:11.5px;border-radius:7px;padding:2px}.wk em{font-size:12.5px}.oops button{flex:1 1 45%;padding:13px 10px;font-size:15px}.say span{font-size:18px}
+.co-cal{min-height:1000px}.co-cal iframe{height:1000px}.co-callhead .btn{width:100%}.co-callhead>div{width:100%}.co .co-g{flex-direction:column;align-items:flex-start;gap:16px}
+.co-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.92);transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1),visibility .25s}.co-bar.up{transform:none;visibility:visible}.co .co-bar .btn{padding:15px 8px;font-size:16px}.co-foot{padding-bottom:100px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.co *,.co *::before,.run *{animation:none!important;transition:none!important}.js .in,.js .in.l,.js .in.r,.js .co-offer .big{opacity:1;transform:none}.road.set .lit,.co-g .tk{stroke-dashoffset:0}.road.set .rn{offset-distance:100%}.go::before,.speed{display:none}.say div{flex-wrap:wrap;width:auto;padding:0 18px}.say [aria-hidden]{display:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -73,84 +117,157 @@
   </div>
 </header>
 
+<div class="run" id="run" aria-hidden="true"><i></i><svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></div>
 <main class="co" id="top">
-<section class="co-hero"><img src="/assets/run-opera.webp" alt="Ben running past the Sydney Opera House" fetchpriority="high"><div class="wrap">
-  <p class="eye">1:1 run coaching with Ben</p>
-  <h1 class="display">Get faster without running <em>yourself into the ground.</em></h1>
-  <p class="lede">A plan written for your week, and a coach who changes it when your week changes.</p>
-  <div class="co-go"><a class="btn btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="hero">Get started <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#call" data-track="Coaching Call Clicked" data-what="hero">Book a free call</a></div>
-  <p class="sm">A$59 a week (about US$38). No lock-in, and your first week back if it’s not for you.</p>
+<section class="co-hero"><div class="ph"><img src="/assets/run-opera.webp" alt="Ben running past the Sydney Opera House" fetchpriority="high"></div><div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap">
+  <h1 class="display"><span class="wd"><span style="--i:0">Tired</span></span> <span class="wd"><span style="--i:1">of</span></span> <span class="wd"><span style="--i:2">running</span></span> <span class="wd"><span style="--i:3">like</span></span> <span class="wd"><span style="--i:4">you’re</span></span> <em><span class="wd"><span style="--i:5">being</span></span> <span class="wd"><span style="--i:6">chased?</span></span></em></h1>
+  <p class="lede late">Hey, I’m Ben. Tell me where your running is now and where you want it to go. I’ll write the bit in the middle, and rewrite it when Tuesday goes to sh*t.</p>
+  <div class="co-go late"><a class="btn go btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="hero">Get started <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#call" data-track="Coaching Call Clicked" data-what="hero">Book a free call</a></div>
+  <p class="sm late">A$59 a week, about US$38. Hate week one? You get it back.</p>
+</div></section>
+<div class="say" aria-label="Things every runner has said"><div><span>“My watch says I’m unproductive” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“Legs like wet cardboard” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“I’ll start Monday” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“It’s only a niggle” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“How is this my easy pace?” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“I’ve had worse 5Ks. I think” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“Day 3 of the new plan. Day 3 of ignoring it” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span aria-hidden="true" style="display:contents"><span>“My watch says I’m unproductive” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“Legs like wet cardboard” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“I’ll start Monday” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“It’s only a niggle” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“How is this my easy pace?” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“I’ve had worse 5Ks. I think” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span><span>“Day 3 of the new plan. Day 3 of ignoring it” <svg class="bolt" viewBox="0 0 69 59" aria-hidden="true"><use href="#i-mark"/></svg></span></span></div></div>
+
+<section id="map"><div class="wrap"><h2 class="display in">So, where <em>are you?</em></h2><p class="lede mut in" style="margin-bottom:30px">Pick one from each side. Be honest, nobody’s watching.</p>
+  <div class="pick"><div class="in l"><h3>Right now I’m</h3><button type="button" aria-pressed="false" data-now="zero"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V8a2 2 0 012-2h12a2 2 0 012 2v4"/><path d="M2.500 12.500a1.800 1.800 0 013.500 0V15h12v-2.500a1.800 1.800 0 013.500 0V18h-19zM5 18v2M19 18v2"/></svg><span>On the couch, thinking about it</span></button><button type="button" aria-pressed="false" data-now="stuck"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.700-5.600L20 9M20 4v5h-5M20 12a8 8 0 01-13.700 5.600L4 15M4 20v-5h5"/></svg><span>Running plenty, same pace for ages</span></button><button type="button" aria-pressed="false" data-now="sore"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 13.500l9-9a4.200 4.200 0 016 6l-9 9a4.200 4.200 0 01-6-6zM9 9l6 6M12 12h.01M14 9.500h.01M9.500 14h.01"/></svg><span>Fit, then sore, then back to square one</span></button><button type="button" aria-pressed="false" data-now="gym"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 7v10M3.500 9.500v5M17.500 7v10M20.500 9.500v5M6.500 12h11"/></svg><span>Strong in the gym, cooked after 2 km</span></button></div><div class="in r"><h3>I’d love to</h3><button type="button" aria-pressed="false" data-next="race"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 4.500h12l-3 4 3 4H6"/></svg><span>Cross a finish line I’ll brag about</span></button><button type="button" aria-pressed="false" data-next="time"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 2.500h5M12 2.500V6"/></svg><span>Take a proper chunk off my time</span></button><button type="button" aria-pressed="false" data-next="hyrox"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h13l4-9M6 17v-5h7v5M3 20.500h18"/></svg><span>Get through Hyrox in one piece</span></button><button type="button" aria-pressed="false" data-next="love"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg><span>Actually look forward to a run</span></button></div></div>
+  <div class="road in" id="road"><svg viewBox="0 0 800 190" role="img" aria-label="A winding road from where you are now to where you want to be">
+    <path class="base" d="M30 150 C 130 20 210 190 330 120 S 520 10 610 92 S 740 130 770 42"/><path class="lit" pathLength="1" d="M30 150 C 130 20 210 190 330 120 S 520 10 610 92 S 740 130 770 42"/>
+    <circle class="end e1" cx="30" cy="150" r="13"/><circle class="end e2" cx="770" cy="42" r="13"/><path class="flag" d="M768 28V-22h4V-20l26 10-26 11V28z"/>
+    <g class="rn"><svg x="-22" y="-46" width="44" height="38" viewBox="0 0 69 59" color="#fff"><use href="#i-mark"/></svg></g></svg>
+    <div class="ans" id="ans" aria-live="polite"><p class="mut">Your road shows up here. Go on, have a tap.</p></div></div>
 </div></section>
 
-<section><div class="wrap"><h2 class="display">You’re not lazy. Your plan <em>can’t see you.</em></h2>
-  <p class="lede mut" style="margin-bottom:30px">I’ve been the runner who signed up for something, ran a bit further every time, hated it, got hurt and started again. It wasn’t an effort problem. Nobody was steering.</p>
-  <div class="co-3">
-  <div class="card"><h3>You miss two runs and feel like you’ve failed.</h3><p>The app says you’re behind. It doesn’t know you slept four hours or that work blew up.</p></div>
-  <div class="card"><h3>You train hard and stay the same pace.</h3><p>Every run sits in the middle. Too hard to recover from, too easy to get you faster.</p></div>
-  <div class="card"><h3>You get fit, then you get hurt.</h3><p>Two good months, one grumpy calf, back to the start. Nobody told you to ease off.</p></div>
-  </div></div></section>
+<section><div class="wrap me"><div><h2 class="display in">I was the bloke revving a <em>cold engine.</em></h2>
+  <p class="lede mut in">My old training plan went like this. Sign up for a race. Run a bit further every time. Hate every second. Hurt something. Have a lie down. Repeat.</p>
+  <p class="lede mut in">Then I slowed right down. There was a fair bit of walking, and my ego had to wait in the car.</p>
+  <p class="lede in">Six to eight months later I was two minutes a km quicker, with my heart ticking over at the same rate.</p></div>
+  <div class="pace in r"><div class="card"><p>My easy pace</p><p class="t" data-from="420" data-to="300" data-f="ms">5:00</p><p>a km, down from 7:00</p></div><div class="card hr"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0112 6.800 4.500 4.500 0 0120.500 9c0 6-8.500 11-8.500 11z"/></svg><span>Same heart rate the whole way, around <b>130</b></span></div></div>
+</div></section>
 
-<section><div class="wrap"><h2 class="display">Here’s everything <em>you get.</em></h2><ul class="co-stack"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><h3>A plan written for you, week by week</h3><p>So you’re not squeezing your life into someone else’s calendar.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><h3>Every session on your watch</h3><p>TrainingPeaks sends it across. Press start and run.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><h3>I read your runs</h3><p>So you find out you’re running too hard from me, not from your calf.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><h3>A check-in every Friday</h3><p>Sleep, stress, niggles, what’s coming up. Two minutes, and next week is set around it.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><h3>Your own coaching hub</h3><p>Log weight, HRV, sleep and food, and see my notes and your trends in one place.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><h3>Running that fits your strength work</h3><p>Lifting, Hyrox, team sport. Your hard days stop fighting each other.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><h3>Cycle-aware planning, if you want it</h3><p>Lighter weeks when your body wants them, not when a template says so.</p></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><h3>Me, on WhatsApp</h3><p>Ask the question before the run, not three weeks after.</p></li></ul></div></section>
+<section><div class="wrap"><h2 class="display in">Go on, wreck <em>your week.</em></h2><p class="lede mut in">Here’s a pretty normal one. Hit a button and watch what I do with it.</p>
+  <div class="oops in" id="oops"><button type="button" aria-pressed="true" data-w="ok">All good</button><button type="button" aria-pressed="false" data-w="kid">Kid’s sick</button><button type="button" aria-pressed="false" data-w="sleep">Slept like rubbish</button><button type="button" aria-pressed="false" data-w="legs">Legs are cooked</button><button type="button" aria-pressed="false" data-w="fly">Feeling unreal</button></div>
+  <div class="wk in" id="wk"></div>
+  <div class="txt in"><img src="/assets/ben-portrait.webp" alt="Ben" width="52" height="52" loading="lazy"><p id="wm" aria-live="polite"></p></div>
+  <p class="sm mut" style="margin-top:14px">An example week. Yours gets built around you.</p>
+</div></section>
 
-<section><div class="wrap"><h2 class="display">A week <em>with me.</em></h2><div class="co-week">
-  <div class="card"><h3>Your week lands on your watch</h3><p>Built around your work, your kids, your gym days.</p></div>
-  <div class="card"><h3>You run, I read it</h3><p>Pace, heart rate, how it felt. I tell you what to change.</p></div>
-  <div class="card"><h3>Friday, you check in</h3><p>Two minutes on your phone. Be honest, it helps.</p></div>
-  <div class="card"><h3>Next week gets adjusted</h3><p>Good week? We build. Rough week? We back off.</p></div>
+<section><div class="wrap"><h2 class="display in">What’s in <em>the boot.</em></h2><div class="get"><div class="card in" style="--d:0"><svg class="swing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19zM13.500 7l3.500 3.500"/></svg><h3>A plan with your name on it</h3><p>I write it week by week, around school pick-up, night shift, leg day, whatever you’ve got going on.</p></div><div class="card in" style="--d:1"><svg class="buzz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6.500" width="12" height="11" rx="3"/><path d="M9 6.500L9.700 3h4.600l.7 3.500M9 17.500l.7 3.500h4.600l.7-3.500M12 9.500V12l1.800 1.200"/></svg><h3>It turns up on your watch</h3><p>TrainingPeaks sends each session across. Wrist buzzes, you run. Very little thinking required.</p></div><div class="card in" style="--d:2"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg><h3>I read your runs</h3><p>Every one. If your easy run looks like a bank robbery getaway, you’ll hear about it.</p></div><div class="card in" style="--d:0"><svg class="bob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-4.500 4V16H4zM8 9h8M8 12h5"/></svg><h3>Me on WhatsApp</h3><p>Weird calf? Hotel treadmill? Race-week wobbles at 9pm? Send it through.</p></div><div class="card in" style="--d:1"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M7.500 15l3.500-4 3 2.500L19 7.500"/></svg><h3>Your own little HQ</h3><p>Weight, sleep, HRV, food and my notes, all in one spot, so we can see what’s going on under the bonnet.</p></div><div class="card in" style="--d:2"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3.500 15 3.500 9A4.500 4.500 0 0112 6.800 4.500 4.500 0 0120.500 9c0 6-8.500 11-8.500 11z"/></svg><h3>Training that knows your body</h3><p>Lifting, Hyrox, bad sleep, your cycle if you want it in there. We push when there’s petrol in the tank.</p></div></div>
+  <p class="lede in" style="margin-top:28px">And every Friday I ask how your week went. Two minutes on your phone, then I set the next one.</p></div></section>
+
+<section><div class="wrap"><h2 class="display in">Igor found <em>16 minutes.</em></h2><div class="co-proof">
+  <div class="pic in l"><img src="/assets/igor-maybank.webp" alt="Igor running the Maybank Marathon half in Bali, past a temple gate" width="685" height="725" loading="lazy"></div>
+  <div class="card in r"><div class="co-t"><s>1:58:57</s><strong data-from="7137" data-to="6150" data-f="hms">1:42:30</strong></div><p>His first half marathon, then his second. He trains with me from Ubud, where flat roads are basically a rumour.</p>
+  <blockquote>“Big thanks to my running coach @boltinben for guiding me with the right structure and mindset.”</blockquote><p class="sm">@igor.nowhere</p>
+  <p class="sm">Igor put the work in, so that time is his. Yours depends on where you start and how you go.</p></div>
 </div></div></section>
 
-<section><div class="wrap"><h2 class="display">16 minutes off <em>his half.</em></h2><div class="co-proof">
-  <img src="/assets/igor-maybank.webp" alt="Igor running the Maybank Marathon half in Bali, past a temple gate" width="685" height="725" loading="lazy">
-  <div class="card"><div class="co-t"><s>1:58:57</s><strong>1:42:30</strong></div><p>Igor’s first half marathon, then his second. That’s 5:38 a km down to 4:50.</p>
-  <blockquote>“Big thanks to my running coach @boltinben for guiding me with the right structure and mindset.”</blockquote><p class="sm">@igor.nowhere, who trains with me from Ubud</p>
-  <p class="sm">That’s Igor’s result, not a promise. Yours depends on where you start and what you put in.</p></div>
-</div></div></section>
-
-<section id="price"><div class="wrap"><div class="card t-volt co-offer">
-  <div><p class="co-price">A$59<small>a week. About US$38, or A$8.43 a day.</small></p><p style="margin-top:22px">I read every run myself, so I only coach a small number of people at a time.</p></div>
-  <div><ul class="ticks"><li>Everything on the list above</li><li>Billed weekly, cancel any time</li><li>First week refunded if it’s not for you</li><li>Start today: pay, then a six-minute form</li></ul><div class="co-go"><a class="btn btn-dark" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="price">Get started <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#call" data-track="Coaching Call Clicked" data-what="price">Book a free call</a></div><p class="sm">Not sure yet? Talk to me first. It’s free and I won’t give you the hard sell.</p></div>
+<section id="price"><div class="wrap"><div class="card t-volt co-offer in">
+  <div><p class="co-price"><span class="big">A$59</span><small>a week. About US$38, or a coffee and a bit a day.</small></p><p style="margin-top:22px">I read every run myself, so I keep the group small.</p></div>
+  <div><ul class="ticks"><li>The plan, the watch, the check-ins, the WhatsApps</li><li>Billed weekly, stop whenever you like</li><li>Pay, fill in a six-minute form, and we’re off</li></ul><div class="co-go"><a class="btn go btn-dark" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="price">Let’s do it <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#call" data-track="Coaching Call Clicked" data-what="price">Book a free call</a></div><p class="sm">On the fence? Come have a chat first. I’m friendly.</p></div>
 </div>
-<div class="card co-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.600-3.100 8-7.500 9.500-4.400-1.500-7.500-4.900-7.500-9.500V6z"/><path d="M8.700 12l2.300 2.300 4.300-4.600"/></svg><div><h2 class="display">Your first week’s on me if it’s <em>not for you.</em></h2><p>Do your first week. If it’s not what you hoped for, message me before week two and I’ll refund it. No forms, no awkward chat.</p></div></div>
+<div class="card co-g in"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.600-3.100 8-7.500 9.500-4.400-1.500-7.500-4.900-7.500-9.500V6z"/><path class="tk" pathLength="1" d="M8.700 12l2.300 2.300 4.300-4.600"/></svg><div><h2 class="display">Hate week one? <em>It’s on me.</em></h2><p>Do your first week. If it’s missing something for you, message me before week two and I’ll send your money back. We can still be mates.</p></div></div>
 </div></section>
 
-<section><div class="wrap"><div class="co-2">
-  <div class="card"><h2 class="display" style="font-size:38px;margin:0">This is <em>for you if</em></h2><ul class="co-list"><li>You’ve got a race, a time or just a feeling you want back</li><li>You keep ending up cooked, sore or bored</li><li>You’ve got a job, a family or a gym habit to fit it around</li><li>You want someone to tell you what to do, and why</li></ul></div>
-  <div class="card no"><h2 class="display" style="font-size:38px;margin:0">It’s not for you if</h2><ul class="co-list"><li>You want a magic six-week fix</li><li>You won’t slow down when I ask you to</li><li>You’d rather follow a plan on your own. <a href="/plans">Mine start at US$19</a></li></ul></div>
-</div></div></section>
+<section><div class="wrap"><h2 class="display in">We’ll get on <em>if…</em></h2><ul class="club"><li class="in l">You’ve got a race, a time or an old version of yourself you’d like to catch</li><li class="in r">Your diary looks like a game of Tetris and running keeps losing</li><li class="in l">You’ll go slow when I ask, even with your mates flying past</li><li class="in r">You like knowing why you’re doing a session before you lace up</li></ul>
+  <p class="mut in">Happy to steer your own ship? Grab <a href="/plans">one of my plans</a>, they start at US$19.</p></div></section>
 
-<section><div class="wrap"><h2 class="display">Before <em>you ask.</em></h2><div class="co-faq"><details><summary>I’m a beginner. Is this for me?</summary><p>Yes. If you can walk, we can start. Beginners often get the most out of it, because we skip the year of doing too much too soon.</p></details><details><summary>What watch do I need?</summary><p>Most Garmin, Apple Watch, COROS and Suunto watches work with TrainingPeaks. No watch? Your sessions are in the app on your phone.</p></details><details><summary>I already lift or train for Hyrox. Will this clash?</summary><p>That’s exactly what I plan around. Tell me your strength days and the running gets built to fit them.</p></details><details><summary>What if I get sick, hurt or busy?</summary><p>You tell me and I change the plan. That’s the whole point of having a coach. I’m not a physio though, so if something needs looking at, I’ll tell you to get it looked at.</p></details><details><summary>Can I cancel?</summary><p>Yes. It’s billed weekly with no lock-in. Message me and I’ll stop it. If you tell me before your second week starts, I’ll refund the first one too. I’d give it 12 weeks if you want to see what you can really do.</p></details><details><summary>I’m not in Australia. Can I still join?</summary><p>Yes, it’s all online. You’re charged A$59 a week and your bank converts it. That’s roughly US$38, depending on the day.</p></details><details><summary>What happens after I sign up?</summary><p>You go straight to a short onboarding form, about six minutes. Then I message you, get you set up on TrainingPeaks and write your first week.</p></details><details><summary>What’s the call for?</summary><p>Thirty minutes on Zoom to talk about where you are and where you want to be. If I’m not the right coach for you, I’ll say so.</p></details></div></div></section>
+<section><div class="wrap"><h2 class="display in">Stuff people <em>ask me.</em></h2><div class="co-faq in"><details><summary>I’m properly unfit. Will you laugh at me?</summary><p>Only with you. If you can walk to the letterbox, we’ve got somewhere to start. Week one is usually shorter than people expect.</p></details><details><summary>What watch do I need?</summary><p>Most Garmin, Apple Watch, COROS and Suunto watches talk to TrainingPeaks. No watch? Your sessions live in the app on your phone and we go by feel.</p></details><details><summary>I lift four days a week. Is that a problem?</summary><p>It’s my favourite kind of puzzle. Tell me your gym days and I’ll fit the running in around them, so leg day and hill day stop sharing a bed.</p></details><details><summary>What happens when I get sick or life blows up?</summary><p>You message me, I move things around. That’s half the job. If something hurts properly, I’ll send you to a physio, because I’m a run coach and I know my lane.</p></details><details><summary>Can I cancel?</summary><p>Any week you like. Message me and I’ll stop it. Tell me before week two starts and you get week one back as well. If you want to see what you’re really made of, give it about 12 weeks.</p></details><details><summary>I’m overseas. Does it still work?</summary><p>Yep, it’s all online. Igor’s in Ubud and we make it work. You’re charged A$59 a week and your bank does the maths. It’s roughly US$38, depending on the day.</p></details><details><summary>What happens the second I sign up?</summary><p>A six-minute form pops up. Fill it in, I read it with a coffee, then I message you, get you set up on TrainingPeaks and write your first week.</p></details><details><summary>What’s the call like?</summary><p>Thirty minutes on Zoom. You tell me where you’re at, I ask a few nosy questions, and if I think someone else would suit you better I’ll tell you who to look for.</p></details></div></div></section>
 
-<section id="call"><div class="wrap"><div class="co-callhead"><div><h2 class="display">Let’s <em>talk first.</em></h2><p class="lede mut">Thirty minutes on Zoom, free. Pick a time that suits you, and we’ll work out if I’m the right coach for you.</p></div><div><p class="mut" style="margin-bottom:12px">Already sure?</p><a class="btn btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="call section">Get started <span class="ar" aria-hidden="true">→</span></a></div></div>
+<section id="call"><div class="wrap"><div class="co-callhead"><div><h2 class="display in">Let’s have <em>a yarn.</em></h2><p class="lede mut in">Thirty minutes on Zoom, free. Bring your goal, your excuses and a cuppa.</p></div><div><p class="mut" style="margin-bottom:12px">Keen already?</p><a class="btn go btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="call section">Get started <span class="ar" aria-hidden="true">→</span></a></div></div>
   <div class="co-cal" id="cal" data-url="https://calendly.com/55knots/1-1-run-coaching"><p class="mut">Loading the calendar…</p></div>
-  <p class="sm mut" style="margin-top:14px">Calendar not showing? <a href="https://calendly.com/55knots/1-1-run-coaching" target="_blank" rel="noopener" data-track="Coaching Calendar Opened">Open it in a new tab</a>.</p></div></section>
+  <p class="sm mut" style="margin-top:14px">Calendar playing up? <a href="https://calendly.com/55knots/1-1-run-coaching" target="_blank" rel="noopener" data-track="Coaching Calendar Opened">Open it in a new tab</a>.</p></div></section>
 <footer class="co-foot">© Boltin Ben · Sydney · <a href="/">boltin.io</a></footer>
-<div class="co-bar" id="bar"><a class="btn btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="bar">Get started <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#call" data-track="Coaching Call Clicked" data-what="bar">Book a free call</a></div>
+<div class="co-bar" id="bar"><a class="btn go btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="bar">Get started <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#call" data-track="Coaching Call Clicked" data-what="bar">Book a free call</a></div>
 </main>
 <script>
 // /1on1: "Book a free call" is Ben's Calendly, shown on the page. "Get started"
 // is the A$59 a week Stripe link, which sends people on to /1on1/onboarding.
 (function () {
-  var cal = document.getElementById('cal'), frame;
+  var $ = function (s) { return document.querySelector(s); }, all = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, io = 'IntersectionObserver' in window;
+  function track(n, p) { try { window.plausible(n, { props: p }); } catch (e) {} }
+
+  // things arrive as you reach them, and the clocks run when you can see them
+  function clock(el) {
+    var a = +el.dataset.from, b = +el.dataset.to, hms = el.dataset.f === 'hms', t0;
+    function two(n) { return ('0' + n).slice(-2); }
+    function put(s) { s = Math.round(s); el.textContent = hms ? Math.floor(s / 3600) + ':' + two(Math.floor(s / 60) % 60) + ':' + two(s % 60) : Math.floor(s / 60) + ':' + two(s % 60); }
+    requestAnimationFrame(function go(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 2200), e = 1 - Math.pow(1 - k, 3); put(a + (b - a) * e); if (k < 1) requestAnimationFrame(go); });
+  }
+  if (io && !still) {
+    var see = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; see.unobserve(e.target); e.target.classList.add('on'); }); }, { rootMargin: '0px 0px -8% 0px' });
+    all('.in').forEach(function (e) { see.observe(e); });
+    var tick = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { tick.unobserve(e.target); clock(e.target); } }); }, { threshold: .6 });
+    all('[data-from]').forEach(function (e) { tick.observe(e); });
+  } else all('.in').forEach(function (e) { e.classList.add('on'); });
+
+  // the bolt jogs along the top
+  var run = $('#run'), rest, due;
+  function prog() { due = 0; var h = document.documentElement.scrollHeight - innerHeight; run.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0); }
+  addEventListener('scroll', function () { if (!due) due = requestAnimationFrame(prog); run.classList.toggle('out', scrollY > 120); run.classList.add('mv'); clearTimeout(rest); rest = setTimeout(function () { run.classList.remove('mv'); }, 160); }, { passive: true });
+
+  // where are you, where to next
+  var NOW = { zero: 'Love it. Blank canvas, zero bad habits. We start with run-walks so short you’ll wonder if I’m taking the piss.', stuck: 'Ah, the beige zone. Every run’s a 6 out of 10, so your legs never get a rest or a proper poke. We pull those apart.', sore: 'You’re a sports car on a flat tyre. We bring the load up slowly enough that your body keeps up with your enthusiasm.', gym: 'Big engine, borrowed gearbox. We slot short easy runs around your lifting until your lungs catch up with your quads.' };
+  var NEXT = { race: 'Then the long run grows a little at a time, until the start line feels like just another Saturday.', time: 'Then we add some speed on top, and you practise race pace until it feels like an old pair of trackies.', hyrox: 'Then we practise running on jelly legs, because that’s about half of Hyrox.', love: 'Then one day you’ll get home and realise you forgot to look at your watch. That’s the good stuff.' };
+  var pick = {}, road = $('#road'), ans = $('#ans'), wait;
+  all('.pick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.now ? 'now' : 'next'; pick[k] = b.dataset[k]; pick[k + 'T'] = b.textContent;
+      all('.pick [data-' + k + ']').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      clearTimeout(wait); road.classList.remove('set', 'done'); void road.offsetWidth;
+      if (pick.now) road.classList.add('a');
+      if (!pick.now || !pick.next) { ans.innerHTML = '<p class="pop">' + (pick.now ? NOW[pick.now] : 'Good choice.') + '</p><p class="pop mut">' + (pick.now ? 'And where would you love to end up?' : 'Now tell me where you’re starting from.') + '</p>'; return; }
+      road.classList.add('set');
+      ans.innerHTML = '<p class="pop">' + NOW[pick.now] + '</p>';
+      wait = setTimeout(function () {
+        road.classList.add('done');
+        ans.innerHTML += '<p class="pop">' + NEXT[pick.next] + '</p><div class="co-go pop"><a class="btn btn-volt go" href="#call">Let’s talk about it <span class="ar" aria-hidden="true">→</span></a></div>';
+      }, still ? 0 : 1700);
+      if (innerWidth < 641) road.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      track('Coaching Route Picked', { now: pick.now, next: pick.next });
+    });
+  });
+
+  // the week: [label, height %, kind] for each day
+  var Y = '#F5E215', P = '#A78BFB', M = '#8BFBB4', DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], R = ['Rest', 16, 0];
+  var W = {
+    ok: [[R, ['Easy', 44, M], ['Gym', 36, P], ['Hard', 54, Y], R, ['Long', 82, Y], ['Easy', 32, M]], 'Looking tidy. One hard day, one long one, and plenty of cruising in between. Off you go.'],
+    kid: [[R, R, ['Easy', 30, M], ['Gym', 36, P], R, ['Easy', 44, M], ['Long', 62, Y]], 'Go be a parent. Tuesday’s gone, the hard one can wait, and your long run’s moved to Sunday. Hope the little one’s okay.'],
+    sleep: [[R, ['Easy', 30, M], ['Gym', 26, P], ['Easy', 34, M], R, ['Long', 66, Y], R], 'Rough. Your hard session just became a shuffle with a podcast. Bed by 9:30, please and thank you.'],
+    legs: [[R, ['Walk', 24, M], R, ['Easy', 30, M], ['Gym', 24, P], ['Long', 52, Y], R], 'Wet cardboard, hey? We’re cruising this week. Take a walk, eat some carbs, and we’ll go again when there’s petrol in the tank.'],
+    fly: [[R, ['Easy', 48, M], ['Gym', 36, P], ['Hard', 62, Y], R, ['Long', 88, Y], ['Easy', 32, M]], 'Ooh, hello. I’ve given you a smidge more, and only a smidge. Everyone feels ten foot tall the week before they do something silly.']
+  };
+  var wk = $('#wk'), wm = $('#wm');
+  wk.innerHTML = DAY.map(function (d, n) { return '<div><em>' + d + '</em><i style="--n:' + n + '"></i></div>'; }).join('');
+  function week(k, quiet) {
+    all('#wk i').forEach(function (e, n) { var x = W[k][0][n]; e.textContent = x[0]; e.style.setProperty('--h', x[1] + '%'); e.style.setProperty('--c', x[2] || 'transparent'); e.classList.toggle('off', !x[2]); });
+    wm.textContent = W[k][1];
+    if (quiet) return;
+    wk.classList.remove('shake'); wm.classList.remove('pop'); void wk.offsetWidth; if (k !== 'ok' && k !== 'fly') wk.classList.add('shake'); wm.classList.add('pop');
+    track('Coaching Week Tapped', { week: k });
+  }
+  week('ok', true);
+  all('#oops button').forEach(function (b) { b.addEventListener('click', function () { all('#oops button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); week(b.dataset.w); }); });
+
+  // the calendar, loaded just before it is needed. What they picked above goes
+  // into its "anything that will help" question.
+  var cal = $('#cal'), frame;
   function load() {
     if (frame) return;
-    frame = document.createElement('iframe');
-    frame.title = 'Pick a time for your call with Ben';
-    frame.src = cal.dataset.url + '?embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname) + '&background_color=1e1e1e&text_color=ffffff&primary_color=f5e215&utm_source=boltin.io';
+    frame = document.createElement('iframe'); frame.title = 'Pick a time for your call with Ben';
+    var said = [pick.nowT && 'Right now: ' + pick.nowT, pick.nextT && 'I’d love to: ' + pick.nextT].filter(Boolean).join('. ');
+    frame.src = cal.dataset.url + '?embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname) + '&background_color=1e1e1e&text_color=ffffff&primary_color=f5e215&utm_source=boltin.io' + (said ? '&a1=' + encodeURIComponent(said) : '');
     cal.textContent = ''; cal.appendChild(frame);
   }
-  window.addEventListener('message', function (e) {
+  addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !frame || e.source !== frame.contentWindow || !e.data) return;
     if (e.data.event === 'calendly.page_height' && e.data.payload) { var h = parseInt(e.data.payload.height, 10); if (h > 300 && h < 3000) frame.style.height = h + 'px'; }
-    if (e.data.event === 'calendly.event_scheduled') {
-      try { window.plausible('Coaching Call Booked'); } catch (x) {}
-      try { window.bbPx && bbPx('Lead', { content_name: '1:1 coaching call' }); } catch (x) {}
-    }
+    if (e.data.event === 'calendly.event_scheduled') { try { window.plausible('Coaching Call Booked'); } catch (x) {} try { window.bbPx && bbPx('Lead', { content_name: '1:1 coaching call' }); } catch (x) {} }
   });
-  // loaded just before it is needed, so it never slows the top of the page
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es.some(function (x) { return x.isIntersecting; })) { o.disconnect(); load(); } }, { rootMargin: '1200px' }).observe(cal); else load();
-  // the phone bar: after the hero, and out of the way of the offer and the form
-  var bar = document.getElementById('bar'), seen = {};
-  if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id || 'hero'] = e.isIntersecting; }); bar.classList.toggle('on', !seen.hero && !seen.price && !seen.call); }); document.querySelectorAll('.co-hero,#price,#call').forEach(function (e) { o.observe(e); }); }
+  if (io) new IntersectionObserver(function (es, o) { if (es.some(function (x) { return x.isIntersecting; })) { o.disconnect(); load(); } }, { rootMargin: '900px' }).observe(cal); else load();
+
+  // the phone bar: after the hero, and out of the way of the offer and the calendar
+  var bar = $('#bar'), seen = {};
+  if (io) { var o = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id || 'hero'] = e.isIntersecting; }); bar.classList.toggle('up', !seen.hero && !seen.map && !seen.price && !seen.call); }); all('.co-hero,#map,#price,#call').forEach(function (e) { o.observe(e); }); }
 })();
 </script>
 </body>
