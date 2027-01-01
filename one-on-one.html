@@ -43,14 +43,13 @@
 .co-list{display:grid;gap:12px;margin-top:18px}.co-list li{color:var(--mute)}.co .no{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
 .co-faq{display:grid;gap:8px}.co-faq details{background:var(--tile);border-radius:14px}.co-faq summary{cursor:pointer;list-style:none;padding:20px 56px 20px 24px;font-size:19px;font-weight:600;position:relative}.co-faq summary::-webkit-details-marker{display:none}
 .co-faq summary::after{content:"+";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:27px;font-weight:400;color:var(--volt)}.co-faq [open] summary::after{content:"−"}.co-faq p{padding:0 24px 22px;color:var(--mute);max-width:46em}
-#call{scroll-margin-top:66px}.co-call{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px 50px;align-items:start}
-.co form{padding:28px;background:var(--tile);border-radius:var(--r);grid-template-columns:1fr 1fr;gap:16px}.co form .w{grid-column:1/-1}.co form label{font-family:var(--body);text-transform:none;letter-spacing:.01em;font-size:15.5px;font-weight:500;color:var(--mute)}.co textarea{min-height:92px}.co form .btn{width:100%}
-.co-msg{color:var(--volt)}.co-msg:empty{display:none}
+#call{scroll-margin-top:66px}.co-callhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:28px}
+.co-cal{background:var(--tile);border-radius:var(--r);overflow:hidden;min-height:720px;display:grid;place-items:center}.co-cal iframe{width:100%;height:720px;border:0;display:block}
 .co-foot{padding:26px 0 40px;text-align:center;color:var(--mute);font-size:15px}
 .co-bar{display:none}
-@media (max-width:860px){.co-3,.co-2,.co-proof,.co .co-offer,.co-call{grid-template-columns:minmax(0,1fr)}.co-week{grid-template-columns:1fr 1fr}.co-stack li{grid-template-columns:34px 1fr}.co-stack p{grid-column:2}
+@media (max-width:860px){.co-3,.co-2,.co-proof,.co .co-offer{grid-template-columns:minmax(0,1fr)}.co-week{grid-template-columns:1fr 1fr}.co-stack li{grid-template-columns:34px 1fr}.co-stack p{grid-column:2}
 .co section.co-hero{padding-top:270px;min-height:0}.co-hero h1{max-width:none}.co-hero>img{width:100%;height:400px;object-position:64% 0}.co-hero::after{height:401px;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 32%,rgba(0,0,0,0) 62%)}}
-@media (max-width:640px){.co-go .btn{width:100%}.co form{grid-template-columns:minmax(0,1fr);padding:22px}.co-week .card,.co-3 .card{padding:20px}
+@media (max-width:640px){.co-go .btn{width:100%}.co-cal{min-height:1000px}.co-cal iframe{height:1000px}.co-callhead .btn{width:100%}.co-callhead>div{width:100%}.co-week .card,.co-3 .card{padding:20px}
 .co-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.92);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}.co-bar.on{transform:none;visibility:visible}.co .co-bar .btn,.co-bar .btn{padding:15px 8px;font-size:16px;text-transform:none;letter-spacing:.01em}.co-foot{padding-bottom:100px}}
 @media (max-width:420px){.co-week{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.co-bar{transition:none}}
@@ -115,46 +114,36 @@
   <div class="card no"><h2 class="display" style="font-size:38px;margin:0">It’s not for you if</h2><ul class="co-list"><li>You want a magic six-week fix</li><li>You won’t slow down when I ask you to</li><li>You’d rather follow a plan on your own. <a href="/plans">Mine start at US$19</a></li></ul></div>
 </div></div></section>
 
-<section><div class="wrap"><h2 class="display">Before <em>you ask.</em></h2><div class="co-faq"><details><summary>I’m a beginner. Is this for me?</summary><p>Yes. If you can walk, we can start. Beginners often get the most out of it, because we skip the year of doing too much too soon.</p></details><details><summary>What watch do I need?</summary><p>Most Garmin, Apple Watch, COROS and Suunto watches work with TrainingPeaks. No watch? Your sessions are in the app on your phone.</p></details><details><summary>I already lift or train for Hyrox. Will this clash?</summary><p>That’s exactly what I plan around. Tell me your strength days and the running gets built to fit them.</p></details><details><summary>What if I get sick, hurt or busy?</summary><p>You tell me and I change the plan. That’s the whole point of having a coach. I’m not a physio though, so if something needs looking at, I’ll tell you to get it looked at.</p></details><details><summary>Can I cancel?</summary><p>Yes. It’s billed weekly with no lock-in. Message me and I’ll stop it. I’d give it 12 weeks if you want to see what you can really do.</p></details><details><summary>I’m not in Australia. Can I still join?</summary><p>Yes, it’s all online. You’re charged A$59 a week and your bank converts it. That’s roughly US$38, depending on the day.</p></details><details><summary>What happens after I sign up?</summary><p>You go straight to a short onboarding form, about six minutes. Then I message you, get you set up on TrainingPeaks and write your first week.</p></details><details><summary>What’s the call for?</summary><p>Fifteen minutes to talk about where you are and where you want to be. If I’m not the right coach for you, I’ll say so.</p></details></div></div></section>
+<section><div class="wrap"><h2 class="display">Before <em>you ask.</em></h2><div class="co-faq"><details><summary>I’m a beginner. Is this for me?</summary><p>Yes. If you can walk, we can start. Beginners often get the most out of it, because we skip the year of doing too much too soon.</p></details><details><summary>What watch do I need?</summary><p>Most Garmin, Apple Watch, COROS and Suunto watches work with TrainingPeaks. No watch? Your sessions are in the app on your phone.</p></details><details><summary>I already lift or train for Hyrox. Will this clash?</summary><p>That’s exactly what I plan around. Tell me your strength days and the running gets built to fit them.</p></details><details><summary>What if I get sick, hurt or busy?</summary><p>You tell me and I change the plan. That’s the whole point of having a coach. I’m not a physio though, so if something needs looking at, I’ll tell you to get it looked at.</p></details><details><summary>Can I cancel?</summary><p>Yes. It’s billed weekly with no lock-in. Message me and I’ll stop it. I’d give it 12 weeks if you want to see what you can really do.</p></details><details><summary>I’m not in Australia. Can I still join?</summary><p>Yes, it’s all online. You’re charged A$59 a week and your bank converts it. That’s roughly US$38, depending on the day.</p></details><details><summary>What happens after I sign up?</summary><p>You go straight to a short onboarding form, about six minutes. Then I message you, get you set up on TrainingPeaks and write your first week.</p></details><details><summary>What’s the call for?</summary><p>Thirty minutes on Zoom to talk about where you are and where you want to be. If I’m not the right coach for you, I’ll say so.</p></details></div></div></section>
 
-<section id="call"><div class="wrap co-call"><div><h2 class="display">Let’s <em>talk first.</em></h2><p class="lede mut">Fifteen minutes, free. Tell me where you’re at and I’ll message you to lock in a time.</p><p class="mut" style="margin-top:22px">Already sure?</p><div class="co-go" style="margin-top:12px"><a class="btn btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="call section">Get started <span class="ar" aria-hidden="true">→</span></a></div></div>
-  <form id="cf" novalidate>
-    <div class="f"><label for="c-n">First name</label><input id="c-n" name="firstName" autocomplete="given-name"></div>
-    <div class="f"><label for="c-e">Email</label><input id="c-e" name="email" type="email" autocomplete="email" inputmode="email"></div>
-    <div class="f w"><label for="c-p">WhatsApp number, with country code</label><input id="c-p" name="phone" type="tel" autocomplete="tel" placeholder="+61"></div>
-    <div class="f w"><label for="c-g">What do you want to do in 2027?</label><textarea id="c-g" name="goal" placeholder="A race, a time, or just running without hating it"></textarea></div>
-    <div class="f w"><label for="c-s">What’s been getting in the way?</label><textarea id="c-s" name="extra"></textarea></div>
-    <div class="f w"><label for="c-t">Best days and times for a call</label><input id="c-t" name="times" placeholder="e.g. weekday mornings"></div>
-    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;padding:0">
-    <p class="co-msg w" id="c-m" role="status"></p><button class="btn btn-volt w" type="submit">Book my free call <span class="ar" aria-hidden="true">→</span></button>
-  </form></div></section>
+<section id="call"><div class="wrap"><div class="co-callhead"><div><h2 class="display">Let’s <em>talk first.</em></h2><p class="lede mut">Thirty minutes on Zoom, free. Pick a time that suits you, and we’ll work out if I’m the right coach for you.</p></div><div><p class="mut" style="margin-bottom:12px">Already sure?</p><a class="btn btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="call section">Get started <span class="ar" aria-hidden="true">→</span></a></div></div>
+  <div class="co-cal" id="cal" data-url="https://calendly.com/55knots/1-1-run-coaching"><p class="mut">Loading the calendar…</p></div>
+  <p class="sm mut" style="margin-top:14px">Calendar not showing? <a href="https://calendly.com/55knots/1-1-run-coaching" target="_blank" rel="noopener" data-track="Coaching Calendar Opened">Open it in a new tab</a>.</p></div></section>
 <footer class="co-foot">© Boltin Ben · Sydney · <a href="/">boltin.io</a></footer>
 <div class="co-bar" id="bar"><a class="btn btn-volt" href="https://buy.stripe.com/8x228k1OFfyW5D83ZRaZi1d" data-track="Coaching Get Started" data-what="bar">Get started <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="#call" data-track="Coaching Call Clicked" data-what="bar">Book a free call</a></div>
 </main>
 <script>
-// /1on1: the call form goes to netlify/functions/apply.js. "Get started" is the
-// A$59 a week Stripe link, which sends people on to /1on1/onboarding.
+// /1on1: "Book a free call" is Ben's Calendly, shown on the page. "Get started"
+// is the A$59 a week Stripe link, which sends people on to /1on1/onboarding.
 (function () {
-  function track(n, p) { try { window.plausible(n, p ? { props: p } : undefined); } catch (e) {} }
-  var f = document.getElementById('cf'), m = document.getElementById('c-m'), b = f.querySelector('button'), zone = '';
-  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  f.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var d = {}; new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
-    if (!d.firstName) { m.textContent = 'Add your first name.'; f.firstName.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { m.textContent = 'That email does not look right.'; f.email.focus(); return; }
-    d.zone = zone; d.source = (new URLSearchParams(location.search).get('from') || document.referrer.replace(/^https?:\/\//, '').split('/')[0] || 'direct').slice(0, 80);
-    b.disabled = true; m.textContent = 'Sending…';
-    fetch('/api/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (x) { if (!r.ok || !x.ok) throw new Error(x.error || 'Something went wrong. Try again in a minute.'); }); })
-      .then(function () {
-        track('Coaching Call Request', { source: d.source });
-        try { window.bbPx && bbPx('Lead', { content_name: '1:1 coaching call' }); } catch (e) {}
-        var box = document.createElement('div'); box.className = 'card'; box.setAttribute('role', 'status'); box.tabIndex = -1;
-        box.innerHTML = '<h3></h3><p>I’ll message you to lock in a time. Check your spam folder if you don’t hear from me in a couple of days.</p>';
-        box.firstChild.textContent = 'Got it, ' + d.firstName + '.'; f.replaceWith(box); box.focus();
-      }).catch(function (e) { b.disabled = false; m.textContent = e.message; });
+  var cal = document.getElementById('cal'), frame;
+  function load() {
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.title = 'Pick a time for your call with Ben';
+    frame.src = cal.dataset.url + '?embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname) + '&background_color=1e1e1e&text_color=ffffff&primary_color=f5e215&utm_source=boltin.io';
+    cal.textContent = ''; cal.appendChild(frame);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !frame || e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.event === 'calendly.page_height' && e.data.payload) { var h = parseInt(e.data.payload.height, 10); if (h > 300 && h < 3000) frame.style.height = h + 'px'; }
+    if (e.data.event === 'calendly.event_scheduled') {
+      try { window.plausible('Coaching Call Booked'); } catch (x) {}
+      try { window.bbPx && bbPx('Lead', { content_name: '1:1 coaching call' }); } catch (x) {}
+    }
   });
+  // loaded just before it is needed, so it never slows the top of the page
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es.some(function (x) { return x.isIntersecting; })) { o.disconnect(); load(); } }, { rootMargin: '1200px' }).observe(cal); else load();
   // the phone bar: after the hero, and out of the way of the offer and the form
   var bar = document.getElementById('bar'), seen = {};
   if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.id || 'hero'] = e.isIntersecting; }); bar.classList.toggle('on', !seen.hero && !seen.price && !seen.call); }); document.querySelectorAll('.co-hero,#price,#call').forEach(function (e) { o.observe(e); }); }
