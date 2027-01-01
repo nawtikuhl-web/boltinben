@@ -43,6 +43,7 @@
 /api/onboarding          /.netlify/functions/onboarding 200
 /api/checkin             /.netlify/functions/checkin  200
 /api/hub-notify          /.netlify/functions/hub-notify 200
+/api/food-read           https://sparkies.app/.netlify/functions/food-read 200
 /api/watch-setup         /.netlify/functions/watch-setup 200
 /api/geo                 /.netlify/functions/geo      200
 /api/checkout-session    /.netlify/functions/checkout-session 200

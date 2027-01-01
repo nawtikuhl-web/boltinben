@@ -1,7 +1,9 @@
 // /1on1/hub: the 1:1 coaching hub (29 Dec 2026).
 // Clients log their day, see their trends and check-ins, and read notes from
 // Ben. Ben signs in at the same address and sees everyone.
-// Tables and access rules: sparkies-running/_supabase_migrations/coaching_hub.sql.
+// Tables and access rules: sparkies-running/_supabase_migrations/coaching_hub.sql,
+// and coaching_food.sql for the Food tab. Until that second one has been run
+// there is no Food tab, and food stays a box on the Log screen.
 // The database decides who sees what; nothing here is relied on for that.
 // Everything typed by a person goes through esc() before it reaches the page.
 // House rule: no em dashes.
@@ -13,8 +15,8 @@
   var APP = window.HUB_IN_APP === true;
   var SB = supabase.createClient('https://ysbufbmeamjujrqfgsam.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzYnVmYm1lYW1qdWpycWZnc2FtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NDE0NjUsImV4cCI6MjA5MTExNzQ2NX0.q6rkHvsjMSCb-8O5QSB4VQxzRDpFuq52n0WT-gRpDNM');
   var app = document.getElementById('app'), out = document.getElementById('hub-out');
-  var S = { coach: false, clients: [], c: null, daily: [], notes: [], checks: [], priv: null, onb: null, tab: 'today', day: today(), days: 30 };
-  var WANT = (location.search.match(/[?&]tab=(notes|trends|checks)/) || [])[1];
+  var S = { coach: false, clients: [], c: null, daily: [], notes: [], checks: [], meals: null, goal: null, draft: null, pics: {}, priv: null, onb: null, tab: 'today', day: today(), days: 30 };
+  var WANT = (location.search.match(/[?&]tab=(notes|trends|checks|food)/) || [])[1];
   var INV = 'bb_hub_invite', UNIT = 'bb_hub_unit';
 
   // ── small helpers ──
@@ -48,17 +50,23 @@
 
   // ── data ──
   function table(t, cols) { return SB.from(t).select(cols || '*'); }
+  var BACK = 120;   // days of meals kept to hand
+  function noTable(e) { if (e && (e.code === 'PGRST205' || e.code === '42P01' || /schema cache|does not exist|no table/i.test(e.message || ''))) return null; throw e; }
   function loadClient(c) {
+    if (!S.c || S.c.id !== c.id) S.draft = null;
     S.c = c;
     var since = shift(today(), -180), jobs = [
       table('coaching_daily').eq('client_id', c.id).gte('log_date', since).order('log_date', { ascending: false }).then(ok),
       table('coaching_notes').eq('client_id', c.id).order('created_at', { ascending: false }).limit(200).then(ok),
-      table('coaching_checkins').ilike('email', c.email.replace(/([\\%_])/g, '\\$1')).order('created_at', { ascending: false }).limit(60).then(ok)
+      table('coaching_checkins').ilike('email', c.email.replace(/([\\%_])/g, '\\$1')).order('created_at', { ascending: false }).limit(60).then(ok),
+      // null means coaching_food.sql has not been run: everything else carries on
+      table('coaching_meals').eq('client_id', c.id).gte('log_date', shift(today(), -BACK)).order('log_date', { ascending: false }).order('created_at', { ascending: false }).then(ok).then(null, noTable),
+      table('coaching_targets').eq('client_id', c.id).maybeSingle().then(ok).then(null, noTable)
     ];
     if (S.coach) jobs.push(
       table('coaching_private', 'notes').eq('client_id', c.id).maybeSingle().then(ok),
       table('coaching_onboarding').ilike('email', c.email.replace(/([\\%_])/g, '\\$1')).order('created_at', { ascending: false }).limit(1).then(ok));
-    return Promise.all(jobs).then(function (r) { S.daily = r[0]; S.notes = r[1]; S.checks = r[2]; S.priv = r[3] || null; S.onb = (r[4] || [])[0] || null; });
+    return Promise.all(jobs).then(function (r) { S.daily = r[0]; S.notes = r[1]; S.checks = r[2]; S.meals = r[3]; S.goal = r[4] || {}; S.priv = r[5] || null; S.onb = (r[6] || [])[0] || null; });
   }
 
   // ── start ──
@@ -128,9 +136,10 @@
   }
 
   // ── one client: the same screens for them and for Ben ──
-  var TABS = [['today', 'Log'], ['notes', 'Notes'], ['trends', 'Trends'], ['checks', 'Check-ins']];
+  var TABS = [['today', 'Log'], ['food', 'Food'], ['notes', 'Notes'], ['trends', 'Trends'], ['checks', 'Check-ins']];
   function client() {
-    var c = S.c, tabs = S.coach ? [['about', 'Overview'], ['notes', 'Notes'], ['trends', 'Trends'], ['checks', 'Check-ins']] : TABS;
+    var c = S.c, tabs = S.coach ? [['about', 'Overview'], ['food', 'Food'], ['notes', 'Notes'], ['trends', 'Trends'], ['checks', 'Check-ins']] : TABS;
+    if (!S.meals) tabs = tabs.filter(function (t) { return t[0] !== 'food'; });
     if (!tabs.some(function (t) { return t[0] === S.tab; })) S.tab = tabs[0][0];
     var un = S.notes.filter(function (n) { return !n.read_at && n.from_coach !== S.coach; }).length;
     var race = c.race_date && c.race_date >= today() ? gap(today(), c.race_date) : null;
@@ -140,7 +149,7 @@
       '<div class="h-tabs" role="tablist">' + tabs.map(function (t) { return '<button role="tab" data-t="' + t[0] + '" aria-selected="' + (t[0] === S.tab) + '">' + t[1] + (t[0] === 'notes' && un ? ' <b class="h-n">' + un + '</b>' : '') + '</button>'; }).join('') + '</div><div id="pane"></div>';
     if ($('#back')) $('#back').onclick = function () { location.hash = ''; };
     $$('[data-t]').forEach(function (b) { b.onclick = function () { S.tab = b.dataset.t; client(); }; });
-    ({ today: logPane, notes: notesPane, trends: trendsPane, checks: checksPane, about: aboutPane })[S.tab]($('#pane'));
+    ({ today: logPane, food: foodPane, notes: notesPane, trends: trendsPane, checks: checksPane, about: aboutPane })[S.tab]($('#pane'));
   }
 
   function row(d) { return S.daily.filter(function (x) { return x.log_date === d; })[0] || {}; }
@@ -151,7 +160,7 @@
       '<p class="h-small">Fill in what you’ve got. All of it is optional.</p><div class="h-two">' +
       num('w', 'Weight, ' + w, w, kgOut(r.weight_kg)) + num('h', 'HRV, ms', 'ms', r.hrv) + num('r', 'Resting heart rate', 'bpm', r.resting_hr, '1') + num('s', 'Sleep, hours', 'e.g. 7.5', r.sleep_hours) + '</div>' +
       '<fieldset class="h-energy"><legend>Energy</legend><div>' + [1, 2, 3, 4, 5].map(function (n) { return '<label><input type="radio" name="en" value="' + n + '"' + (r.energy === n ? ' checked' : '') + '><span>' + n + '</span></label>'; }).join('') + '</div><p><span>Flat</span><span>Full of it</span></p></fieldset>' +
-      '<div class="f"><label for="l-f">What you ate</label><textarea id="l-f" maxlength="4000" placeholder="Breakfast, lunch, dinner, snacks, and anything on the run. Rough is fine.">' + esc(r.food) + '</textarea></div>' +
+      (S.meals && !r.food ? '' : '<div class="f"><label for="l-f">What you ate</label><textarea id="l-f" maxlength="4000" placeholder="Breakfast, lunch, dinner, snacks, and anything on the run. Rough is fine.">' + esc(r.food) + '</textarea></div>') +
       '<div class="f"><label for="l-n">Anything else</label><textarea id="l-n" class="h-short" maxlength="2000" placeholder="Niggles, stress, how the run felt">' + esc(r.note) + '</textarea></div>' +
       '<p class="h-msg" id="l-m" role="status"></p><button class="btn btn-volt" type="submit"' + (shut ? ' disabled' : '') + '>Save ' + (d === today() ? 'today' : 'this day') + '</button>' +
       '<button type="button" class="h-link" id="l-u">Use ' + (lb() ? 'kilos' : 'pounds') + ' instead</button></form>';
@@ -165,12 +174,170 @@
       var en = $('[name=en]:checked'), kg = n('w');
       // an untouched weight goes back exactly as it was, so switching units never nudges it
       if (kg != null) kg = kg === kgOut(r.weight_kg) ? r.weight_kg : lb() ? Math.round(kg / 2.20462 * 100) / 100 : kg;
-      var x = { client_id: S.c.id, log_date: d, updated_at: new Date().toISOString(), weight_kg: kg, hrv: n('h'), resting_hr: n('r') == null ? null : Math.round(n('r')), sleep_hours: n('s'), energy: en ? +en.value : null, food: $('#l-f').value.trim() || null, note: $('#l-n').value.trim() || null };
+      var x = { client_id: S.c.id, log_date: d, updated_at: new Date().toISOString(), weight_kg: kg, hrv: n('h'), resting_hr: n('r') == null ? null : Math.round(n('r')), sleep_hours: n('s'), energy: en ? +en.value : null, food: $('#l-f') ? $('#l-f').value.trim() || null : r.food || null, note: $('#l-n').value.trim() || null };
       var b = $('[type=submit]'); busy(b, true); $('#l-m').textContent = 'Saving…';
       SB.from('coaching_daily').upsert(x, { onConflict: 'client_id,log_date' }).then(ok).then(function () {
         S.daily = [x].concat(S.daily.filter(function (y) { return y.log_date !== d; })).sort(function (a, z) { return a.log_date < z.log_date ? 1 : -1; });
         dirty = false; r = x; busy(b, false); $('#l-m').textContent = 'Saved. Nice one.';
       }).catch(function (e) { busy(b, false); $('#l-m').textContent = oops(e); });
+    };
+  }
+
+  // ── food: meals from a photo or typed in, against the targets Ben set ──
+  var NUT = [['kcal', 'Calories', ''], ['protein_g', 'Protein', ' g'], ['carbs_g', 'Carbs', ' g'], ['fat_g', 'Fat', ' g']];
+  var MEAL = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['snack', 'Snack'], ['run', 'On the run']];
+  function mealName(k) { return (MEAL.filter(function (m) { return m[0] === k; })[0] || MEAL[3])[1]; }
+  function hides() { return !S.coach && S.goal.hide_numbers === true; }
+  function mealsOn(d) { return S.meals.filter(function (m) { return m.log_date === d; }).sort(function (a, b) { return a.created_at < b.created_at ? -1 : 1; }); }
+  function total(list, k) { return list.reduce(function (t, m) { return t + (m[k] || 0); }, 0); }
+  function big(n) { return Math.round(n).toLocaleString('en-AU'); }
+  function macros(m) { return NUT.filter(function (n) { return m[n[0]] != null; }).map(function (n) { return n[0] === 'kcal' ? big(m.kcal) + '\u00a0calories' : m[n[0]] + '\u00a0g\u00a0' + n[1].toLowerCase(); }).join(' · '); }
+  function box() { return SB.storage.from('coaching-food'); }
+  function foodCss() {
+    if (document.getElementById('food-css')) return;
+    var s = document.createElement('style'); s.id = 'food-css';
+    s.textContent = '.h-tabs{overflow-x:auto;scrollbar-width:none}.h-tabs::-webkit-scrollbar{display:none}.h-tabs button{flex:1 0 auto;padding-left:8px;padding-right:8px}' +
+      '#f-d{scroll-margin-top:84px}.fd-bars{display:grid;gap:16px}.fd-bar{display:grid;gap:7px}.fd-bar p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;color:var(--mute)}.fd-bar b{font-family:var(--mono);font-weight:500;font-size:21px;color:var(--fg)}' +
+      '.fd-bar i{display:block;height:10px;border-radius:5px;background:var(--tile-2);overflow:hidden}.fd-bar i u{display:block;height:100%;border-radius:5px;background:var(--volt)}' +
+      '.fd-add{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fd-add .btn{position:relative;overflow:hidden;width:100%;color:#000}.fd-add .btn-ghost{color:var(--fg)}.fd-add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.fd-add .btn:focus-within{outline:3px solid var(--fg);outline-offset:2px}' +
+      '.fd-meal{display:flex;gap:16px;align-items:flex-start}.fd-meal>div{flex:1;min-width:0;display:grid;gap:5px}.fd-meal img,.fd-none{width:84px;height:84px;border-radius:12px;object-fit:cover;background:var(--tile-2);flex:none}.fd-meal button.fd-pic{border:0;padding:0;background:none;cursor:pointer;flex:none;line-height:0}' +
+      '.fd-shot{width:100%;max-height:340px;object-fit:cover;border-radius:14px;display:block}.fd-kind{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0;min-width:0}.fd-kind label{position:relative;cursor:pointer}.fd-kind input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.fd-kind span{display:block;background:var(--tile-2);color:var(--fg);border-radius:100px;padding:11px 16px;font-size:15.5px;font-weight:500}.fd-kind input:checked+span{background:var(--volt);color:#000}.fd-kind input:focus-visible+span{outline:3px solid var(--volt);outline-offset:2px}' +
+      '.fd-four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.fd-four input{font-family:var(--mono)}@media (max-width:560px){.fd-four{grid-template-columns:1fr 1fr}}@media (max-width:340px){.fd-add{grid-template-columns:1fr}}';
+    document.head.appendChild(s);
+  }
+  function bars(get) {
+    return '<div class="fd-bars">' + NUT.map(function (n) {
+      var v = get(n[0]), g = S.goal[n[0]];
+      return '<div class="fd-bar"><p><span>' + n[1] + '</span><span><b>' + big(v) + '</b>' + (g ? ' of ' + big(g) : '') + n[2] + '</span></p>' + (g ? '<i aria-hidden="true"><u style="width:' + Math.min(100, Math.round(v / g * 100)) + '%"></u></i>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function foodPane(p) {
+    foodCss();
+    var d = S.day, list = mealsOn(d), shut = S.coach || S.c.status === 'finished', g = S.goal, hide = hides(), blank = list.filter(function (m) { return m.kcal == null; }).length;
+    var goals = NUT.some(function (n) { return g[n[0]]; }), dr = S.draft, wk = {};
+    S.meals.forEach(function (m) { if (m.log_date > shift(today(), -8) && m.log_date < today() && m.kcal != null) (wk[m.log_date] = wk[m.log_date] || []).push(m); });
+    var days = Object.keys(wk);
+    p.innerHTML = '<div class="card h-stack"><div class="h-day"><button type="button" id="f-p" aria-label="Day before"' + (dr || d <= shift(today(), -BACK) ? ' disabled' : '') + '>←</button><h2>' + when(d) + '</h2><button type="button" id="f-n" aria-label="Day after"' + (dr || d >= today() ? ' disabled' : '') + '>→</button></div>' +
+      (hide ? '<p class="h-small">' + (list.length ? list.length + (list.length === 1 ? ' meal' : ' meals') + ' logged.' : 'Nothing logged yet.') + ' Just snap it or jot it down. I’ll look after the numbers.</p>'
+        : bars(function (k) { return total(list, k); }) + (blank ? '<p class="h-small">' + blank + (blank === 1 ? ' meal has' : ' meals have') + ' no calories yet, so the real total is higher.</p>' : '') + (!goals ? '<p class="h-small">' + (S.coach ? 'No targets set yet. Set them below.' : 'No targets yet. Log a few normal days first and I’ll set them from there.') + '</p>' : '')) +
+      (g.note && !S.coach ? '<p class="h-body">' + esc(g.note) + '</p>' : '') +
+      (shut || dr ? '' : '<div class="fd-add"><label class="btn btn-volt">Add a photo<input type="file" accept="image/*" id="f-f" aria-label="Add a photo of a meal"></label><button type="button" class="btn btn-ghost" id="f-t">Type it in</button></div><p class="h-msg" id="f-m" role="status"></p>') + '</div>' +
+      (dr && !shut ? '<div id="f-d"></div>' : '') +
+      '<div class="h-list">' + (list.map(function (m) {
+        return '<article class="card fd-meal">' + (m.photo_path ? '<button type="button" class="fd-pic" data-pic="' + esc(m.photo_path) + '" aria-label="Open the photo"><img alt="" data-src="' + esc(m.photo_path) + '"></button>' : '') + '<div><p class="h-eye">' + mealName(m.meal) + '</p><p class="h-body">' + esc(m.what || 'Photo only') + '</p>' +
+          (hide ? '' : '<p class="h-small">' + (macros(m) || 'No numbers yet') + (m.estimated && macros(m) ? ' (estimate)' : '') + '</p>') + (shut || dr ? '' : '<div class="h-acts"><button class="h-link" data-ed="' + m.id + '">Edit</button><button class="h-link" data-rm="' + m.id + '">Delete</button></div>') + '</div></article>';
+      }).join('') || (S.coach ? '<div class="card"><p>Nothing logged ' + (d === today() ? 'today' : 'this day') + '.</p></div>' : '')) + '</div>' +
+      (!hide && days.length ? '<div class="card h-stack"><h2>Last 7 days</h2><p class="h-small">Daily average over the ' + (days.length === 1 ? 'one day' : days.length + ' days') + ' with meals logged, not counting today.</p>' + bars(function (k) { return days.reduce(function (t, x) { return t + total(wk[x], k); }, 0) / days.length; }) + '</div>' : '') +
+      (S.coach ? targetsForm() : '');
+    $('#f-p').onclick = function () { S.day = shift(d, -1); client(); }; $('#f-n').onclick = function () { S.day = shift(d, 1); client(); };
+    if ($('#f-f')) { $('#f-f').onchange = function () { if (this.files[0]) fromPhoto(this.files[0]); }; $('#f-t').onclick = function () { S.draft = blankMeal(); client(); $('#m-w').focus(); }; }
+    $$('[data-ed]').forEach(function (b) { b.onclick = function () { var m = S.meals.filter(function (x) { return x.id === b.dataset.ed; })[0]; S.draft = { id: m.id, day: m.log_date, meal: m.meal, what: m.what || '', path: m.photo_path, est: m.estimated, v: { kcal: m.kcal, protein_g: m.protein_g, carbs_g: m.carbs_g, fat_g: m.fat_g } }; client(); $('#f-d').scrollIntoView({ block: 'center' }); }; });
+    $$('[data-rm]').forEach(function (b) { b.onclick = function () {
+      if (!confirm('Delete this meal?')) return;
+      var m = S.meals.filter(function (x) { return x.id === b.dataset.rm; })[0]; busy(b, true);
+      (m.photo_path ? box().remove([m.photo_path]).then(ok) : Promise.resolve()).then(function () { return SB.from('coaching_meals').delete().eq('id', m.id).then(ok); }).then(function () { S.meals = S.meals.filter(function (x) { return x !== m; }); client(); }).catch(function (e) { busy(b, false); alert(oops(e)); });
+    }; });
+    if (S.coach) bindTargets();
+    if ($('#f-d')) draftForm($('#f-d'));
+    pictures();
+  }
+  // private photos: a link that works for an hour, asked for once
+  function pictures() {
+    var want = $$('[data-src]').map(function (i) { return i.dataset.src; }).filter(function (x, i, a) { return a.indexOf(x) === i && !(S.pics[x] && S.pics[x].till > Date.now()); });
+    (want.length ? box().createSignedUrls(want, 3600).then(ok).then(function (r) { (r || []).forEach(function (x) { if (x.signedUrl) S.pics[x.path] = { url: x.signedUrl, till: Date.now() + 33e5 }; }); }) : Promise.resolve()).then(function () {
+      $$('[data-src]').forEach(function (i) { var x = S.pics[i.dataset.src]; if (x) i.src = x.url; });
+      $$('[data-pic]').forEach(function (b) { b.onclick = function () { var x = S.pics[b.dataset.pic]; if (!x) return; var i = b.querySelector('img'), open = i.className === 'fd-shot'; i.className = open ? '' : 'fd-shot'; b.parentNode.style.flexWrap = open ? '' : 'wrap'; b.style.width = open ? '' : '100%'; b.setAttribute('aria-label', open ? 'Open the photo' : 'Make the photo small'); }; });
+    }).catch(function () {});
+  }
+  function blankMeal() { var h = new Date().getHours(); return { day: S.day, meal: S.day !== today() ? 'snack' : h < 11 ? 'breakfast' : h < 15 ? 'lunch' : h >= 17 ? 'dinner' : 'snack', what: '', v: {} }; }
+  // smaller before it leaves the phone; redrawing it also drops the location a phone hides in a photo
+  function shrink(file) {
+    return new Promise(function (yes, no) {
+      var u = URL.createObjectURL(file), i = new Image();
+      i.onerror = function () { URL.revokeObjectURL(u); no(new Error('That photo wouldn’t open. Try another one, or a screenshot of it.')); };
+      i.onload = function () {
+        var k = Math.min(1, 1280 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(i.naturalWidth * k)); c.height = Math.max(1, Math.round(i.naturalHeight * k)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        c.toBlob(function (b) { b ? yes({ blob: b, url: c.toDataURL('image/jpeg', .82) }) : no(new Error('That photo wouldn’t open. Try another one.')); }, 'image/jpeg', .82);
+      };
+      i.src = u;
+    });
+  }
+  function fromPhoto(file) {
+    $('#f-m').textContent = 'Opening your photo…';
+    shrink(file).then(function (x) { var d = S.draft = blankMeal(); d.blob = x.blob; d.url = x.url; readMeal(d); client(); $('#f-d').scrollIntoView({ block: 'start' }); }).catch(function (e) { if ($('#f-m')) $('#f-m').textContent = oops(e); });
+  }
+  var NOREAD = { limit: 'That’s a lot of meals for one day. Type the numbers in, or just save it.', busy: 'The reader is busy. Give it a minute and try again.', timeout: 'That took too long. Try again.', signed_out: 'You’ve been signed out. Open the hub again and sign in.' };
+  function readMeal(d) {
+    d.busy = true; d.say = 'Having a look…'; d.typed = {}; var words = d.what;
+    return SB.auth.getSession().then(function (r) {
+      return fetch(APP ? '/.netlify/functions/food-read' : '/api/food-read', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + r.data.session.access_token }, body: JSON.stringify({ image: d.url || undefined, text: words || undefined }) });
+    }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) throw r;
+      var f = r.food, hide = hides();
+      if (!f.is_food) { d.say = d.url ? 'I can’t spot any food in that one. Tell me what it was.' : 'I can’t work that one out. Add a bit more detail.'; return; }
+      if (!d.what.trim()) d.what = f.what;
+      // anything typed while it was thinking stays as typed
+      NUT.forEach(function (n) { if (!d.typed[n[0]]) d.v[n[0]] = f[n[0]]; }); d.est = !Object.keys(d.typed).length;
+      d.say = hide ? 'Got it. Check I’ve named it right, then save.' : 'Best guess' + (f.confidence === 'low' ? ', and a rough one' : '') + '. Fix anything that looks off.' + (f.check ? ' ' + f.check : '');
+    }).catch(function (e) { d.say = (e && NOREAD[e.reason]) || 'Couldn’t read that one. ' + (hides() ? 'Say what it was and save it.' : 'Type the numbers in, or save it without them.'); })
+      .then(function () { d.busy = false; if (S.draft === d && S.tab === 'food' && $('#f-d')) draftForm($('#f-d')); });
+  }
+  function draftForm(p) {
+    var d = S.draft, hide = hides();
+    p.innerHTML = '<form class="card h-stack" id="mf" novalidate><h2>' + (d.id ? 'Edit this meal' : 'Add a meal') + '</h2>' + (d.url ? '<img class="fd-shot" alt="Your photo" src="' + d.url + '">' : '') +
+      '<fieldset class="fd-kind"><legend class="h-small" style="margin-bottom:8px">Which meal</legend>' + MEAL.map(function (m) { return '<label><input type="radio" name="mk" value="' + m[0] + '"' + (d.meal === m[0] ? ' checked' : '') + '><span>' + m[1] + '</span></label>'; }).join('') + '</fieldset>' +
+      '<div class="f"><label for="m-w">What was it</label><textarea id="m-w" class="h-short" maxlength="1000" placeholder="Two eggs on sourdough, half an avo, flat white">' + esc(d.what) + '</textarea></div>' +
+      (hide ? '' : '<button type="button" class="btn btn-ghost" id="m-r"' + (d.busy ? ' disabled' : '') + '>' + (d.busy ? 'Having a look…' : 'Work out the numbers') + '</button><div class="fd-four">' + NUT.map(function (n) { return '<div class="f"><label for="m-' + n[0] + '">' + n[1] + (n[2] ? ', g' : '') + '</label><input id="m-' + n[0] + '" type="number" inputmode="numeric" min="0" step="1" value="' + (d.v[n[0]] == null ? '' : d.v[n[0]]) + '"></div>'; }).join('') + '</div>') +
+      '<p class="h-msg" id="m-m" role="status">' + esc(d.say) + '</p><button class="btn btn-volt" type="submit"' + (d.busy ? ' disabled' : '') + '>Save</button><button type="button" class="h-link" id="m-x">Cancel</button>' +
+      '<p class="h-small">' + (hide ? '' : 'Numbers from a photo are an estimate. ') + 'AI reads your photo or description to get them. Only you and I can see your meals.</p></form>';
+    var f = $('#mf');
+    f.oninput = function (ev) {
+      var k = ev.target.id.slice(2); d.meal = $('[name=mk]:checked').value; d.what = $('#m-w').value;
+      if (d.v.hasOwnProperty(k) || NUT.some(function (n) { return n[0] === k; })) { var x = Math.round(parseFloat(ev.target.value)); d.v[k] = isFinite(x) ? x : null; d.est = false; if (d.typed) d.typed[k] = true; }
+      else if (hide && k === 'w') d.est = false;
+    };
+    if ($('#m-r')) $('#m-r').onclick = function () { if (!d.what.trim() && !d.url) { $('#m-m').textContent = 'Tell me what it was first.'; return; } readMeal(d); draftForm(p); };
+    $('#m-x').onclick = function () { if (d.path && !d.id) box().remove([d.path]); S.draft = null; client(); };
+    f.onsubmit = function (ev) {
+      ev.preventDefault();
+      if (d.busy) return;
+      var v = d.v, what = d.what.trim();
+      if (!what && !d.blob && !d.path) { $('#m-m').textContent = 'Tell me what it was first.'; return; }
+      d.busy = true; busy($('#mf [type=submit]'), true); $('#m-m').textContent = 'Saving…';
+      // numbers hidden: they still get worked out, for Ben, and a miss never stops the save
+      var ready = hide && !d.est && what ? readMeal(d).then(function () { d.busy = true; }) : Promise.resolve();
+      ready.then(function () {
+        if (v.kcal == null && v.protein_g != null && v.carbs_g != null && v.fat_g != null) v.kcal = v.protein_g * 4 + v.carbs_g * 4 + v.fat_g * 9;
+        if (!d.blob || d.path) return;
+        var to = S.c.id + '/' + crypto.randomUUID() + '.jpg';
+        return box().upload(to, d.blob, { contentType: 'image/jpeg' }).then(ok).then(function () { d.path = to; });
+      }).then(function () {
+        var x = { client_id: S.c.id, log_date: d.day, meal: d.meal, what: what || d.what.trim() || null, kcal: num(v.kcal), protein_g: num(v.protein_g), carbs_g: num(v.carbs_g), fat_g: num(v.fat_g), estimated: !!d.est, photo_path: d.path || null }, q = SB.from('coaching_meals');
+        return (d.id ? q.update(x).eq('id', d.id) : q.insert(x)).select().single().then(ok);
+      }).then(function (m) { S.meals = S.meals.filter(function (y) { return y.id !== m.id; }).concat(m); S.draft = null; S.day = m.log_date; client(); })
+        .catch(function (e) { d.busy = false; d.say = oops(e); if (S.draft === d && $('#f-d')) draftForm($('#f-d')); });
+      function num(y) { return y == null ? null : y; }
+    };
+  }
+  function targetsForm() {
+    var g = S.goal, n = esc(first(S.c.name));
+    return '<form class="card h-stack" id="tg" novalidate><h2>Daily targets</h2><div class="fd-four">' + NUT.map(function (x) { return '<div class="f"><label for="t-' + x[0] + '">' + x[1] + (x[2] ? ', g' : '') + '</label><input id="t-' + x[0] + '" type="number" inputmode="numeric" min="0" step="1" value="' + (g[x[0]] == null ? '' : g[x[0]]) + '"></div>'; }).join('') + '</div><p class="h-small" id="t-s"></p>' +
+      '<div class="f"><label for="t-note">A line for ' + n + ', if it helps</label><textarea id="t-note" class="h-short" maxlength="600" placeholder="Long run days, add another 80 g of carbs">' + esc(g.note) + '</textarea></div>' +
+      '<label class="h-check"><input type="checkbox" id="t-h"' + (g.hide_numbers ? ' checked' : '') + '> Hide the numbers from ' + n + '</label><p class="h-small">They log meals and never see calories, macros or targets. You still see everything. Use it for anyone who’s had a rough time with food or tracking.</p>' +
+      '<p class="h-msg" id="t-m" role="status"></p><button class="btn btn-volt" type="submit">Save targets</button></form>';
+  }
+  function bindTargets() {
+    function v(k) { var x = Math.round(parseFloat($('#t-' + k).value)); return isFinite(x) ? x : null; }
+    function sum() { var a = v('protein_g'), b = v('carbs_g'), c = v('fat_g'); return a == null || b == null || c == null ? null : a * 4 + b * 4 + c * 9; }
+    function show() { var s = sum(); $('#t-s').textContent = s == null ? 'Leave anything blank that you don’t want to set.' : 'Those macros add up to ' + big(s) + ' calories.' + (v('kcal') == null ? ' Leave calories blank and I’ll use that.' : ''); }
+    show(); $('#tg').oninput = function () { $('#t-m').textContent = ''; show(); };
+    $('#tg').onsubmit = function (ev) {
+      ev.preventDefault(); var b = $('#tg [type=submit]');
+      var x = { client_id: S.c.id, updated_at: new Date().toISOString(), kcal: v('kcal') == null ? sum() : v('kcal'), protein_g: v('protein_g'), carbs_g: v('carbs_g'), fat_g: v('fat_g'), note: $('#t-note').value.trim() || null, hide_numbers: $('#t-h').checked };
+      if (x.kcal != null && x.kcal < 1000) { $('#t-m').textContent = 'That’s under 1,000 calories a day, so it won’t save. Check the numbers.'; return; }
+      busy(b, true); $('#t-m').textContent = 'Saving…';
+      SB.from('coaching_targets').upsert(x, { onConflict: 'client_id' }).then(ok).then(function () { S.goal = x; client(); $('#t-m').textContent = 'Saved. ' + first(S.c.name) + (x.hide_numbers ? ' won’t see any numbers.' : ' can see them now.'); }).catch(function (e) { busy(b, false); $('#t-m').textContent = oops(e); });
     };
   }
 
@@ -294,7 +461,8 @@
       table('coaching_daily', 'client_id,log_date,weight_kg,hrv,sleep_hours').gte('log_date', since).order('log_date', { ascending: false }).limit(5000).then(ok),
       table('coaching_checkins', 'email,created_at,week_rating,pain,sessions_done,question').order('created_at', { ascending: false }).limit(500).then(ok),
       table('coaching_notes', 'client_id').eq('from_coach', false).is('read_at', null).then(ok),
-      table('coaching_onboarding', 'name,email,goal,race_name,race_date,created_at').order('created_at', { ascending: false }).limit(100).then(ok)
+      table('coaching_onboarding', 'name,email,goal,race_name,race_date,created_at').order('created_at', { ascending: false }).limit(100).then(ok),
+      table('coaching_meals', 'client_id,log_date').gte('log_date', since).order('log_date', { ascending: false }).then(ok).then(null, noTable)
     ]).then(function (r) {
       S.clients = r[0]; S.c = null;
       var id = (location.hash.match(/c=([0-9a-f-]{36})/) || [])[1], hit = S.clients.filter(function (c) { return c.id === id; })[0];
@@ -303,12 +471,13 @@
       var rank = { active: 0, paused: 1, finished: 2 };
       var list = S.clients.map(function (c) {
         var d = r[1].filter(function (x) { return x.client_id === c.id; }), k = r[2].filter(function (x) { return x.email.toLowerCase() === c.email.toLowerCase(); });
-        return { c: c, d: d, k: k, f: flags(c, d, k), n: r[3].filter(function (x) { return x.client_id === c.id; }).length };
+        var fd = (r[5] || []).filter(function (x) { return x.client_id === c.id; })[0];
+        return { c: c, d: d, k: k, last: [d[0] && d[0].log_date, fd && fd.log_date].filter(Boolean).sort().pop(), f: flags(c, d, k), n: r[3].filter(function (x) { return x.client_id === c.id; }).length };
       }).sort(function (a, b) { return rank[a.c.status] - rank[b.c.status] || (b.n + b.f.length) - (a.n + a.f.length); });
       app.innerHTML = '<div class="h-head"><h1 class="display">Your <em>clients.</em></h1><p>' + list.filter(function (x) { return x.c.status === 'active'; }).length + ' active</p></div>' +
         '<div class="h-list">' + (list.map(function (x) {
           var c = x.c;
-          return '<a class="card h-client" href="#c=' + c.id + '"><b>' + esc(c.name) + '</b><span class="h-small">' + (c.status === 'active' ? '' : c.status[0].toUpperCase() + c.status.slice(1) + ' · ') + 'Last log: ' + (x.d[0] ? when(x.d[0].log_date) : 'none') + ' · Check-in: ' + (x.k[0] ? when(local(x.k[0].created_at)) : 'none') + '</span>' +
+          return '<a class="card h-client" href="#c=' + c.id + '"><b>' + esc(c.name) + '</b><span class="h-small">' + (c.status === 'active' ? '' : c.status[0].toUpperCase() + c.status.slice(1) + ' · ') + 'Last log: ' + (x.last ? when(x.last) : 'none') + ' · Check-in: ' + (x.k[0] ? when(local(x.k[0].created_at)) : 'none') + '</span>' +
             (x.n || x.f.length ? '<span class="h-flags">' + (x.n ? '<i class="hot">' + x.n + (x.n > 1 ? ' new notes' : ' new note') + '</i>' : '') + x.f.map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</span>' : '') + '</a>';
         }).join('') || '<div class="card"><p>No clients yet. Add your first one below.</p></div>') + '</div>' +
         '<form class="card h-stack" id="add" novalidate><h2>Add a client</h2>' +
@@ -361,7 +530,11 @@
     };
     $('#rm').onclick = function () {
       if (prompt('This deletes their logs and notes for good. Check-ins and onboarding stay. Type ' + first(c.name) + ' to confirm.') !== first(c.name)) return;
-      SB.from('coaching_clients').delete().eq('id', c.id).then(ok).then(function () { location.hash = ''; }).catch(function (e) { $('#e-m').textContent = oops(e); });
+      // their food photos first: deleting the client does not reach the photo store
+      var gone = function () {
+        return box().list(c.id, { limit: 100 }).then(ok).then(function (f) { return f && f.length ? box().remove(f.map(function (x) { return c.id + '/' + x.name; })).then(ok).then(function (r) { if (!r || !r.length) throw new Error('Their food photos didn’t delete, so nothing else was. Try again.'); return gone(); }) : null; });
+      };
+      (S.meals ? gone() : Promise.resolve()).then(function () { return SB.from('coaching_clients').delete().eq('id', c.id).then(ok); }).then(function () { location.hash = ''; }).catch(function (e) { $('#e-m').textContent = oops(e); });
     };
   }
   start();
