@@ -5,10 +5,16 @@
 // The database decides who sees what; nothing here is relied on for that.
 // Everything typed by a person goes through esc() before it reaches the page.
 // House rule: no em dashes.
+// Sparkies shows the same hub at sparkies.app/coaching, served this very file
+// (its netlify.toml points /coaching-hub.js here). That page sets HUB_IN_APP,
+// and shares the app's sign-in: there is no Sign out there, because it would
+// sign them out of the whole app.
 (function () {
+  var APP = window.HUB_IN_APP === true;
   var SB = supabase.createClient('https://ysbufbmeamjujrqfgsam.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzYnVmYm1lYW1qdWpycWZnc2FtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NDE0NjUsImV4cCI6MjA5MTExNzQ2NX0.q6rkHvsjMSCb-8O5QSB4VQxzRDpFuq52n0WT-gRpDNM');
   var app = document.getElementById('app'), out = document.getElementById('hub-out');
   var S = { coach: false, clients: [], c: null, daily: [], notes: [], checks: [], priv: null, onb: null, tab: 'today', day: today(), days: 30 };
+  var WANT = (location.search.match(/[?&]tab=(notes|trends|checks)/) || [])[1];
   var INV = 'bb_hub_invite', UNIT = 'bb_hub_unit';
 
   // ── small helpers ──
@@ -63,7 +69,7 @@
     app.innerHTML = '<p class="h-wait">Loading…</p>';
     SB.auth.getSession().then(function (r) {
       var u = r.data && r.data.session && r.data.session.user;
-      out.hidden = !u;
+      if (out) out.hidden = !u;
       if (!u) return signIn();
       return SB.rpc('coaching_is_coach').then(ok).then(function (coach) {
         S.coach = coach === true;
@@ -73,7 +79,7 @@
           put(INV, '');
           return table('coaching_clients').maybeSingle().then(ok).then(function (c) {
             if (!c) return noAccess(u.email, res === 'invalid');
-            S.tab = 'today';
+            S.tab = WANT || 'today';
             return loadClient(c).then(client);
           });
         });
@@ -84,7 +90,7 @@
     app.innerHTML = '<div class="card h-gate"><h1 class="display">That didn’t load.</h1><p>' + esc(oops(e)) + '</p><button class="btn btn-volt" id="again">Try again</button></div>';
     $('#again').onclick = start;
   }
-  out.onclick = function () { SB.auth.signOut({ scope: 'local' }).then(function () { location.hash = ''; S.c = null; start(); }); };
+  if (out) out.onclick = function () { SB.auth.signOut({ scope: 'local' }).then(function () { location.hash = ''; S.c = null; start(); }); };
 
   function signIn(mode) {
     var inv = !!get(INV), make = mode ? mode === 'make' : inv;
@@ -255,7 +261,7 @@
   var DONE = { all: 'All of them', most: 'Most', 'about half': 'About half', 'hardly any': 'Hardly any' }, PAIN = { none: 'Nothing hurting', niggle: 'A niggle', pain: 'Pain that changed the running' }, CYC = { 'period this week': 'Period this week', 'due next week': 'Period due next week' };
   function checksPane(p) {
     function o5(v) { return v == null ? null : v + ' out of 5'; }
-    p.innerHTML = (S.coach ? '' : '<div class="card t-volt h-stack"><h2>Friday check-in</h2><p>Two minutes, so I can set next week around your real week.</p><a class="btn btn-dark" href="/1on1/check-in?' + esc(new URLSearchParams({ n: S.c.name, e: S.c.email }).toString()) + '">Do my check-in →</a></div>') +
+    p.innerHTML = (S.coach ? '' : '<div class="card t-volt h-stack"><h2>Friday check-in</h2><p>Two minutes, so I can set next week around your real week.</p><a class="btn btn-dark" href="' + (APP ? 'https://boltin.io' : '') + '/1on1/check-in?' + esc(new URLSearchParams({ n: S.c.name, e: S.c.email }).toString()) + '">Do my check-in →</a></div>') +
       (S.checks.length ? S.checks.map(function (x, i) {
         var rows = [['Sessions done', DONE[x.sessions_done]], ['Missed', x.missed], ['Win', x.win], ['Struggled with', x.struggle], ['Energy', o5(x.energy)], ['Legs (5 is fresh)', o5(x.legs)], ['Stress (5 is calm)', o5(x.stress)], ['Motivation', o5(x.motivation)], ['Pain', PAIN[x.pain]], ['Where and when', x.pain_notes], ['Resting heart rate', x.resting_hr], ['HRV', x.avg_hrv], ['Easy run heart rate', x.easy_run_hr], ['Sleep a night', x.sleep_hours == null ? null : x.sleep_hours + ' hours'], ['Sleep quality', o5(x.sleep_quality)], ['Fuelling', o5(x.fuelling)], ['Food', x.food_notes], ['Cycle', CYC[x.cycle]], ['Coming up', x.next_week], ['Can’t train', (x.unavailable_days || []).join(', ')], ['Question', x.question]];
         return '<details class="card h-ci"' + (i ? '' : ' open') + '><summary><b>Week of ' + nice(x.week_of) + '</b><span>' + (x.week_rating == null ? '' : x.week_rating + '/5') + '</span></summary>' + dl(rows) + '</details>';
