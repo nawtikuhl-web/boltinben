@@ -32,8 +32,8 @@
 /1on1/check-in           /one-on-one-checkin.html     200
 /1on1/hub                /one-on-one-hub.html         200
 /1on1/checkin            /1on1/check-in               301
-/1on1                    /plans                       302
-/one-on-one              /plans                       302
+/1on1                    /one-on-one.html             200
+/one-on-one              /1on1                        301
 /fuel/guide              /fuel-guide.html             200
 /fuel                    /fuel.html                   200
 /api/subscribe-status    /.netlify/functions/subscribe-status 200

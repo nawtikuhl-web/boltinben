@@ -1,5 +1,5 @@
 // netlify/functions/apply.js
-// POST /api/apply: the 1:1 coaching application on /1on1.
+// POST /api/apply: the "book a free call" form on /1on1 (rebuilt 1 Jan 2027).
 // 1. Emails Ben every answer through Resend, with the applicant as reply-to.
 // 2. Adds them to a Sender group so Ben can email everyone who applied when
 //    spots open (only when that group is configured).
@@ -20,9 +20,8 @@ const FROM = process.env.CONTACT_FROM || 'Boltin Ben website <hello@sparkies.app
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const QUESTIONS = [
-  ['firstName', 'First name'], ['email', 'Email'], ['instagram', 'Instagram'],
-  ['goal', 'Main goal'], ['race', 'Race and date'], ['weekly', 'Running now'],
-  ['start', 'Would start'], ['price', '$149 works'], ['extra', 'Anything else'], ['source', 'Came from']
+  ['firstName', 'First name'], ['email', 'Email'], ['phone', 'WhatsApp'],
+  ['goal', 'Wants to'], ['extra', 'In the way'], ['times', 'Best times'], ['zone', 'Time zone'], ['source', 'Came from']
 ];
 
 function reply(code, body) {
@@ -33,15 +32,14 @@ function clip(s, n) { return String(s == null ? '' : s).trim().slice(0, n); }
 
 async function emailBen(a) {
   if (!process.env.RESEND_API_KEY) return { ok: false, reason: 'RESEND_API_KEY is not set' };
-  const hot = /^yes/i.test(a.price) && /now|month/i.test(a.start);
-  const subject = (hot ? 'Hot lead: ' : '') + '1:1 coaching application from ' + a.firstName + ' (' + (a.start || 'start not given') + ', ' + (a.price || 'price not given') + ')';
+  const subject = '1:1 coaching call: ' + a.firstName + (a.times ? ' (' + a.times + ')' : '');
   const rows = QUESTIONS.filter(([k]) => a[k]).map(([k, label]) =>
     '<tr><td style="padding:6px 14px 6px 0;color:#666;vertical-align:top;white-space:nowrap">' + label + '</td>' +
     '<td style="padding:6px 0;white-space:pre-wrap">' + esc(a[k]) + '</td></tr>').join('');
   const html = '<div style="font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#111">' +
-    '<p style="margin:0 0 12px"><strong>New 1:1 coaching application</strong> from boltin.io/1on1. Hit Reply to answer ' + esc(a.firstName) + ' directly.</p>' +
+    '<p style="margin:0 0 12px"><strong>New 1:1 coaching call request</strong> from boltin.io/1on1. Hit Reply to answer ' + esc(a.firstName) + ' directly.</p>' +
     '<table style="border-collapse:collapse">' + rows + '</table></div>';
-  const text = 'New 1:1 coaching application\n\n' + QUESTIONS.filter(([k]) => a[k]).map(([k, label]) => label + ': ' + a[k]).join('\n');
+  const text = 'New 1:1 coaching call request\n\n' + QUESTIONS.filter(([k]) => a[k]).map(([k, label]) => label + ': ' + a[k]).join('\n');
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
@@ -69,7 +67,7 @@ async function sender(method, path, body) {
 async function saveApplicant(a) {
   if (!process.env.SENDER_API_TOKEN) return { ok: false, reason: 'SENDER_API_TOKEN is not set' };
   const when = new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-  const summary = [when, 'goal: ' + (a.goal || '-'), 'race: ' + (a.race || '-'), 'now: ' + (a.weekly || '-'), 'start: ' + (a.start || '-'), '$149: ' + (a.price || '-'), a.instagram ? 'ig: ' + a.instagram : '', a.extra ? 'note: ' + a.extra : '']
+  const summary = [when, 'call', 'goal: ' + (a.goal || '-'), 'times: ' + (a.times || '-'), a.phone ? 'ph: ' + a.phone : '']
     .filter(Boolean).join(' | ').slice(0, 250);
   const fields = { '{$coaching_application}': summary };
   const created = await sender('POST', '/subscribers', { email: a.email, firstname: a.firstName || undefined, fields, trigger_automation: false });
@@ -85,9 +83,8 @@ exports.handler = async (event) => {
   if (input.website) return reply(200, { ok: true });   // honeypot
 
   const a = {
-    firstName: clip(input.firstName, 60), email: clip(input.email, 200).toLowerCase(), instagram: clip(input.instagram, 60),
-    goal: clip(input.goal, 80), race: clip(input.race, 160), weekly: clip(input.weekly, 40),
-    start: clip(input.start, 60), price: clip(input.price, 60), extra: clip(input.extra, 3000), source: clip(input.source, 200)
+    firstName: clip(input.firstName, 60), email: clip(input.email, 200).toLowerCase(), phone: clip(input.phone, 40),
+    goal: clip(input.goal, 1500), extra: clip(input.extra, 3000), times: clip(input.times, 120).replace(/[\r\n]+/g, ' '), zone: clip(input.zone, 60), source: clip(input.source, 200)
   };
   if (!a.firstName) return reply(400, { ok: false, error: 'Add your first name.' });
   if (!EMAIL.test(a.email)) return reply(400, { ok: false, error: 'That email does not look right. Check it and try again.' });
